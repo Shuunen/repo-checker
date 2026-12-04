@@ -2,12 +2,13 @@
 
 ## [Unreleased]
 
-### Added in Unreleased
+### Added
 
 - Clone forks from the dashboard.
+- `changelog-groups-versioned` check: the `###` headings of a released version end with ` in <version>`, the ones of `[Unreleased]` are bare. It fixes the headings.
 - `manifest-images-exist`, `manifest-assets-generator`, `manifest-assets-config`, `manifest-logo`, `manifest-html-icons`, `manifest-html-old-icons`, `vite-pwa-plugin` and `vite-pwa-icons` checks: PWA icons are made from `logo.svg` by `@vite-pwa/assets-generator` (`build:assets`), the manifest lists the 4 generated icons and `index.html` links the favicon, the svg logo and the apple touch icon.
 
-### Changed in Unreleased
+### Changed
 
 - `manifest-icons` wants exactly the 4 icons made by `build:assets`.
 - `pristine-fork` is a nitpick check.
@@ -15,7 +16,7 @@
 - `fix-git` drops a lone stash locally and proves the clone in parallel.
 - The docs of `outdated-major-dependency` and `changelog-latest-version` explain how to fix them.
 
-### Removed in Unreleased
+### Removed
 
 - The `avoid-main-branch` check.
 
