@@ -64,7 +64,7 @@ What the project depends on, and how current and safe that is.
 
 - ✅ 🟡 `typescript-7`: `typescript` is at `~7` (native `tsc`) and `@typescript/native-preview` (`tsgo`) is gone. Fix: write the latest 7 range, delete the preview package.
 
-- ☑️ 🟡 `outdated-major-dependency`: the version a dependency declares is a major update behind the latest on the npm registry, one finding per dependency. No fix, a major update can break the code and is left to you and to Renovate (`registry.rule.ts`).
+- ☑️ 🟡 `outdated-major-dependency`: the version a dependency declares is a major update behind the latest on the npm registry, one finding per dependency. Fix: run `pnpm up <dependency>@^<latest>` in the project (it keeps the range and updates the lockfile), add a line to the changelog, then `pnpm check`; if it goes red, check that the failure does not also exist without the bump before blaming it (`registry.rule.ts`).
 - ✅ 🔵❔ `outdated-minor-dependency`: the version a dependency declares is a patch or a minor update behind the latest on the npm registry, one finding per dependency. Fixed by bumping it, keeping the range prefix (`registry.rule.ts`). A nitpick check.
 - ☑️ 🟡 `deprecated-dependency`: a dependency whose latest version is marked deprecated on the npm registry. No fix, what replaces it is for you to say (`registry.rule.ts`).
 - ☑️ 🔴 `security-advisory`: the declared version of a dependency has a known vulnerability, from the advisory endpoint of the npm registry, asked once per project with the declared versions (the lowest version of a range, so `~` and exact versions are exact). No fix, `outdated-minor-dependency` fixes most of them (`registry.rule.ts`).
@@ -128,7 +128,7 @@ Content of `package.json`, apart from scripts and publishing.
 - ☑️ 🟡 `package-private`: a `private` property (`package.file.ts`).
 - ☑️ 🟡 `package-files`: a `files` property (`package.file.ts`).
 - ☑️ 🟡 `changelog-exists`: a `CHANGELOG.md` file exists, when the project has a `package.json`. No fix, the entries are yours to write (`changelog.rule.ts`).
-- ☑️ 🟡 `changelog-latest-version`: the top version entry of the changelog (below `[Unreleased]`) equals the `version` of `package.json`. Skipped without an entry. No fix, the entry is yours to write (`changelog.rule.ts`).
+- ☑️ 🟡 `changelog-latest-version`: the top version entry of the changelog (below `[Unreleased]`) equals the `version` of `package.json`. Skipped without an entry. Fix: when `package.json` already holds the version, turn `## [Unreleased]` into `## [<version>] - <date>`, suffix its headings with ` in <version>` like the older sections, and keep an empty `## [Unreleased]` above it; otherwise write the entry yourself (`changelog.rule.ts`).
 - ✅ 🟡 `version-file-exists`: a `VERSION` file exists, when `package.json` has a `version`. Fix: create it with that version (`version-file.rule.ts`).
 - ✅ 🟡 `version-file-in-sync`: `VERSION` holds the `version` of `package.json`. Fix: write the `package.json` version, the one that is bumped (`version-file.rule.ts`).
 - ☑️ 🔵 `package-dependencies-sections`: the `dependencies` and `devDependencies` sections that the other dependency checks rely on. The old tool only used it to skip those checks and never reported it (`package.file.ts`).
