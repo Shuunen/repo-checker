@@ -9,9 +9,9 @@ const previewPort = /^41\d\d$/u
 
 /**
  * Get the project number of the ports of a clone, the NN of 51NN and 41NN
- * @param ports the dev and preview ports
- * @param ports.preview the preview port
- * @param ports.server the dev port
+ * @param ports - the dev and preview ports
+ * @param ports.preview - the preview port
+ * @param ports.server - the dev port
  * @returns the numbers, none for a port out of the scheme
  */
 function numbersOf({ preview, server }: Readonly<{ preview?: number | undefined; server?: number | undefined }>) {

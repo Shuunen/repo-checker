@@ -18,11 +18,11 @@ interface Behavior {
 
 /**
  * A fake gh for the repo `Owner/lib`
- * @param behavior what GitHub does
- * @param behavior.before what GitHub answers for the repo before the PATCH
- * @param behavior.hasRepo false for a repo that is not on GitHub
- * @param behavior.isArchivedAfter true when the repo is archived once the PATCH said ok
- * @param behavior.patch the outcome of the PATCH
+ * @param behavior - what GitHub does
+ * @param behavior.before - what GitHub answers for the repo before the PATCH
+ * @param behavior.hasRepo - false for a repo that is not on GitHub
+ * @param behavior.isArchivedAfter - true when the repo is archived once the PATCH said ok
+ * @param behavior.patch - the outcome of the PATCH
  * @returns the fake runner
  */
 function fakeGh({ before = {}, hasRepo = true, isArchivedAfter = true, patch = { ok: true, stderr: '' } }: Behavior = {}) {
@@ -41,8 +41,8 @@ function fakeGh({ before = {}, hasRepo = true, isArchivedAfter = true, patch = {
 
 /**
  * Run the archive on a folder of projects
- * @param gh the fake gh
- * @param name the repo name
+ * @param gh - the fake gh
+ * @param name - the repo name
  * @returns the result
  */
 function archive(gh: GhRunner, name = 'lib') {

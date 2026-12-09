@@ -16,7 +16,7 @@ const changed = (project = aProject('finga'), remote = 'fresh') => Response.json
 
 /**
  * The calls the page made to watch the project
- * @param fetchMock the fake fetch
+ * @param fetchMock - the fake fetch
  * @returns the addresses
  */
 function liveCalls(fetchMock: ReturnType<typeof stubApi>) {

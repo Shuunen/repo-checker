@@ -15,8 +15,8 @@ const apiRepo = (name: string, fields: Readonly<Record<string, unknown>> = {}) =
 
 /**
  * Run git in a fixture folder, failing the test when git fails
- * @param folder the folder
- * @param args the git arguments
+ * @param folder - the folder
+ * @param args - the git arguments
  */
 async function git(folder: string, ...args: readonly string[]) {
   const result = await run('git', [...identity, ...args], folder)
@@ -25,9 +25,9 @@ async function git(folder: string, ...args: readonly string[]) {
 
 /**
  * Clone the workspace origin, then point the clone's origin to a GitHub url, scans run without fetch
- * @param workspace the workspace
- * @param name the clone folder name
- * @param slug the GitHub `owner/name` of its origin
+ * @param workspace - the workspace
+ * @param name - the clone folder name
+ * @param slug - the GitHub `owner/name` of its origin
  * @returns the clone path
  */
 async function cloneAs(workspace: string, name: string, slug: string) {
@@ -62,7 +62,7 @@ async function makeWorkspace() {
 
 /**
  * A fake gh that answers known `gh api` calls, and fails like gh on anything else
- * @param answers the JSON to return, by joined arguments
+ * @param answers - the JSON to return, by joined arguments
  * @returns the fake runner
  */
 function fakeGh(answers: Readonly<Record<string, unknown>>) {
@@ -78,9 +78,9 @@ const commits = (name: string) => `api repos/owner/${name}/commits?author=owner&
 
 /**
  * A fake gh that holds one call until released, then answers like `fakeGh`
- * @param answers the JSON to return, by joined arguments
- * @param held the joined arguments of the call to hold
- * @param released resolves when the held call may answer
+ * @param answers - the JSON to return, by joined arguments
+ * @param held - the joined arguments of the call to hold
+ * @param released - resolves when the held call may answer
  * @returns the fake runner
  */
 function holdingGh(answers: Readonly<Record<string, unknown>>, held: string, released: Promise<undefined>) {

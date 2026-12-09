@@ -11,7 +11,7 @@ const keptLines = 40
 
 /**
  * Keep the end of a command output, where the errors are
- * @param output the output
+ * @param output - the output
  * @returns the last lines
  */
 function tail(output: string) {
@@ -20,11 +20,11 @@ function tail(output: string) {
 
 /**
  * Commit what the fixes changed, then push it: the files written and the ones the install touched, never the work that was already uncommitted
- * @param where the clone
- * @param where.before the paths that were already changed before the fixes
- * @param where.folder the clone
- * @param where.runGit runs git
- * @param onStage called when the commit is prepared and when it is pushed
+ * @param where - the clone
+ * @param where.before - the paths that were already changed before the fixes
+ * @param where.folder - the clone
+ * @param where.runGit - runs git
+ * @param onStage - called when the commit is prepared and when it is pushed
  * @returns the reason the commit or the push failed, undefined when it worked
  */
 async function commitFixes(where: Readonly<{ before: ReadonlySet<string>; folder: string; runGit: GitRunner }>, onStage: (stage: FixStage) => void) {
@@ -44,9 +44,9 @@ async function commitFixes(where: Readonly<{ before: ReadonlySet<string>; folder
 
 /**
  * Commit and push the fixes when asked, but only if the check of the project passes, or when it has none
- * @param options what to fix
- * @param plan the plan that was written
- * @param onStage called when the fix enters a step
+ * @param options - what to fix
+ * @param plan - the plan that was written
+ * @param onStage - called when the fix enters a step
  * @returns the output of the failing check when it prevented the commit, the reason the commit or the push failed, or nothing when it worked or was not asked
  */
 export async function commitIfAsked(options: Readonly<ApplyOptions>, plan: Readonly<Plan>, onStage: (stage: FixStage) => void): Promise<{ blocked?: string; failure?: string }> {

@@ -10,7 +10,7 @@ const events: ScanEvent[] = [
 
 /**
  * Read every event of a response
- * @param response the response
+ * @param response - the response
  * @returns the events
  */
 async function readAll(response: Readonly<Response>) {

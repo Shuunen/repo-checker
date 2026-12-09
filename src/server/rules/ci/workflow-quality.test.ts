@@ -4,7 +4,7 @@ import { workflowQualityRules } from './workflow-quality.rule.ts'
 
 /**
  * Get a rule of the table
- * @param id the check id
+ * @param id - the check id
  * @returns the rule
  */
 function byId(id: string) {
@@ -15,7 +15,7 @@ function byId(id: string) {
 
 /**
  * Build the text of a file from its lines
- * @param rows the lines
+ * @param rows - the lines
  * @returns the text, with a final new line
  */
 function text(...rows: string[]) {
@@ -24,7 +24,7 @@ function text(...rows: string[]) {
 
 /**
  * Build the files of a project with a workflow
- * @param rows the lines of the workflow
+ * @param rows - the lines of the workflow
  * @returns the files
  */
 function workflow(...rows: string[]) {

@@ -60,7 +60,7 @@ interface DialogOptions {
 
 /**
  * Read the fingerprint of a preview that offers the action, the server refuses the confirmation when what it lists changed
- * @param preview the preview
+ * @param preview - the preview
  * @returns the fingerprint, undefined when the preview has none
  */
 function fingerprintOf(preview: Readonly<AnyPreview> | undefined) {
@@ -69,15 +69,15 @@ function fingerprintOf(preview: Readonly<AnyPreview> | undefined) {
 
 /**
  * Run an action through the server once confirmed: the toast and the scan of the project again when it worked
- * @param name the repo name
- * @param action the action
- * @param options the optional parts, with the fingerprint of the preview the user confirmed
- * @param options.body what the user edited, sent as JSON with the confirmation
- * @param options.fingerprint the fingerprint of the preview the user confirmed
- * @param options.isCommit true to ask the server to commit what the action wrote
- * @param options.onDone called once the action worked
- * @param options.onStage called with each step the server enters
- * @param options.rule only what the findings of this rule need
+ * @param name - the repo name
+ * @param action - the action
+ * @param options - the optional parts, with the fingerprint of the preview the user confirmed
+ * @param options.body - what the user edited, sent as JSON with the confirmation
+ * @param options.fingerprint - the fingerprint of the preview the user confirmed
+ * @param options.isCommit - true to ask the server to commit what the action wrote
+ * @param options.onDone - called once the action worked
+ * @param options.onStage - called with each step the server enters
+ * @param options.rule - only what the findings of this rule need
  * @returns the mutation
  */
 function useRun(name: string, action: PostedAction, { body, fingerprint, isCommit = false, onDone, onStage, rule }: Readonly<DialogOptions & { fingerprint: string | undefined }>) {
@@ -95,14 +95,14 @@ function useRun(name: string, action: PostedAction, { body, fingerprint, isCommi
 /**
  * The confirmation of an action. When the action has a preview, opening the dialog asks the server to prove again that the action is right and say what it would do, and the fingerprint of what was shown is sent back with the confirmation. When it worked the dialog closes and the scan of the project runs again, when it was refused the dialog stays open with the reason
  * @template Preview the shape of the preview
- * @param name the repo name
- * @param action the action
- * @param options the optional parts
- * @param options.body what the user edited, sent as JSON with the confirmation
- * @param options.isCommit true to ask the server to commit what the action wrote
- * @param options.onStage called with each step the server enters
- * @param options.onDone called once the action worked, with the output of the failing check when it prevented the automatic commit
- * @param options.rule only what the findings of this rule need, for the file fixes of one finding
+ * @param name - the repo name
+ * @param action - the action
+ * @param options - the optional parts
+ * @param options.body - what the user edited, sent as JSON with the confirmation
+ * @param options.isCommit - true to ask the server to commit what the action wrote
+ * @param options.onStage - called with each step the server enters
+ * @param options.onDone - called once the action worked, with the output of the failing check when it prevented the automatic commit
+ * @param options.rule - only what the findings of this rule need, for the file fixes of one finding
  * @returns what the button and the dialog need
  * @example const dialog = useActionDialog<DeletePreview>('jozzo', 'delete-clone')
  */
@@ -138,7 +138,7 @@ export const OpensAtOnce = createContext(false)
 
 /**
  * Open the dialog of an action at once, a single time, when it was chosen in the Actions menu
- * @param open opens the dialog
+ * @param open - opens the dialog
  * @returns true when the action was chosen in the menu, its button is then not shown
  * @example const isAtOnce = useOpensAtOnce(dialog.handleOpen)
  */

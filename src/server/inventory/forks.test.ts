@@ -26,7 +26,7 @@ const branches = (...names: readonly string[]) => ({ 'api --paginate --slurp rep
 
 /**
  * A fake gh that answers known `gh api` calls with recorded JSON, and fails like gh on anything else
- * @param answers the JSON to return, by joined arguments
+ * @param answers - the JSON to return, by joined arguments
  * @returns the fake runner
  */
 function fakeGh(answers: Readonly<Record<string, unknown>>) {

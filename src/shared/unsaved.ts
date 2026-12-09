@@ -14,7 +14,7 @@ export interface UnsavedGroup {
 
 /**
  * List what a clone holds that exists nowhere else, item by item: the commit messages, the changed file names, the stash entries and the local-only branch names
- * @param local the clone
+ * @param local - the clone
  * @returns the groups that have an item, in that order
  * @example unsavedGroups(clone) // [{ title: 'Unpushed commits', items: ['master: fix a'] }]
  */

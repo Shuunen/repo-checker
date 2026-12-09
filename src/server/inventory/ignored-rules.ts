@@ -25,8 +25,8 @@ export const neverIgnored: IgnoredRules = { ignore: () => Promise.resolve(), isI
 
 /**
  * Where the ignored rules are saved: in the state folder of the user, so they survive a crash and a restart
- * @param env the environment variables, `XDG_STATE_HOME` moves the folder
- * @param home the home folder of the user
+ * @param env - the environment variables, `XDG_STATE_HOME` moves the folder
+ * @param home - the home folder of the user
  * @returns the path of the file
  * @example ignoredRulesFile({}, '/home/me') // '/home/me/.local/state/repo-checker/ignored-rules.json'
  */
@@ -37,8 +37,8 @@ export function ignoredRulesFile(env: Readonly<Record<string, string | undefined
 
 /**
  * Keep the entries that are still ignored
- * @param expiries every entry
- * @param at the current time in milliseconds
+ * @param expiries - every entry
+ * @param at - the current time in milliseconds
  * @returns the entries that expire after `at`
  */
 function stillIgnored(expiries: Readonly<Expiries>, at: number) {
@@ -52,7 +52,7 @@ function stillIgnored(expiries: Readonly<Expiries>, at: number) {
 
 /**
  * Read the file, an unreadable or broken file is the same as no file: nothing is ignored
- * @param file the path of the file
+ * @param file - the path of the file
  * @returns the entries it holds
  */
 async function readExpiries(file: string) {
@@ -67,8 +67,8 @@ async function readExpiries(file: string) {
 
 /**
  * Open the ignored rules saved on disk. Every change is written at once, to a temporary file that replaces the real one, so a crash never leaves a half written file
- * @param file the path of the file, see `ignoredRulesFile`
- * @param now gives the current time in milliseconds, replaced in tests
+ * @param file - the path of the file, see `ignoredRulesFile`
+ * @param now - gives the current time in milliseconds, replaced in tests
  * @returns the ignored rules
  * @example const ignored = await createIgnoredRules(ignoredRulesFile())
  */

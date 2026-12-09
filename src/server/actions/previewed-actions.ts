@@ -14,8 +14,8 @@ export type PreviewedActions = Pick<Actions, 'deleteBranches' | 'deleteClone' | 
 
 /**
  * Build the actions that show what they would do first, each one proves again before it acts
- * @param options reads what an action needs for a project, the owner is read when an action runs
- * @param rules the rules split by flavor, the file rules plan the file fixes
+ * @param options - reads what an action needs for a project, the owner is read when an action runs
+ * @param rules - the rules split by flavor, the file rules plan the file fixes
  * @returns the actions
  * @example const actions = createPreviewedActions(options, rules)
  */

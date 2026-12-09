@@ -15,7 +15,7 @@ function repoWithSettings() {
 
 /**
  * The scan events of one project whose finding offers to fix the GitHub settings
- * @param hasGithub false for a project that is not on GitHub
+ * @param hasGithub - false for a project that is not on GitHub
  * @returns the events
  */
 function eventsOf(hasGithub: boolean): ScanEvent[] {
@@ -30,7 +30,7 @@ function eventsOf(hasGithub: boolean): ScanEvent[] {
 
 /**
  * Show the page of the project whose finding offers to fix the settings
- * @param hasGithub false for a project that is not on GitHub
+ * @param hasGithub - false for a project that is not on GitHub
  * @returns nothing
  */
 function openProject(hasGithub = true) {

@@ -17,7 +17,7 @@ const groupSuffix = /\s+in\s+(?:v?\d+\.\d+\.\d+\S*|Unreleased)\s*$/iu
 
 /**
  * Read the first changelog that exists
- * @param files the reader of the project files
+ * @param files - the reader of the project files
  * @returns the text, undefined when the project has no changelog
  */
 async function readChangelog(files: Readonly<FileReader>) {
@@ -27,7 +27,7 @@ async function readChangelog(files: Readonly<FileReader>) {
 
 /**
  * Find the file name of the changelog
- * @param files the reader of the project files
+ * @param files - the reader of the project files
  * @returns the name of the first changelog that exists, undefined when there is none
  */
 async function findChangelogName(files: Readonly<FileReader>) {
@@ -47,7 +47,7 @@ interface BadGroup {
 
 /**
  * Get what a group heading must end with in a section: ` in <version>` for a released version, nothing for `[Unreleased]`
- * @param heading the `## ` line of the section
+ * @param heading - the `## ` line of the section
  * @returns the ending, undefined for a section that is neither
  */
 function sectionEnding(heading: string) {
@@ -58,7 +58,7 @@ function sectionEnding(heading: string) {
 
 /**
  * Find the group headings that do not end the way their section wants: `### Added in 1.2.0` in a released version, a bare `### Added` in `[Unreleased]`
- * @param text the changelog
+ * @param text - the changelog
  * @returns the bad headings
  */
 function findBadGroups(text: string) {

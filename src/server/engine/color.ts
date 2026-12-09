@@ -99,7 +99,7 @@ interface Hsl {
 
 /**
  * Normalize a hex color to `#rrggbb` in lower case, so two writings of one color compare equal
- * @param color anything, like `#FFF` or `#024EB8`
+ * @param color - anything, like `#FFF` or `#024EB8`
  * @returns the normalized color, undefined when it is not a hex color of 3 or 6 digits
  * @example normalizeColor('#FA0') // '#ffaa00'
  */
@@ -111,7 +111,7 @@ export function normalizeColor(color: unknown) {
 
 /**
  * Split a normalized hex color in its red, green and blue channels
- * @param color the color like `#024eb8`
+ * @param color - the color like `#024eb8`
  * @returns the three channels, from 0 to 1
  */
 function channels(color: string) {
@@ -120,7 +120,7 @@ function channels(color: string) {
 
 /**
  * Convert a normalized hex color to hsl
- * @param color the color like `#024eb8`
+ * @param color - the color like `#024eb8`
  * @returns the hue, saturation and lightness
  */
 function toHsl(color: string): Hsl {
@@ -138,10 +138,10 @@ function toHsl(color: string): Hsl {
 
 /**
  * Convert a color from hsl to hex
- * @param hsl the color
- * @param hsl.hue the hue, from 0 to 359
- * @param hsl.saturation the saturation in percent
- * @param hsl.lightness the lightness in percent
+ * @param hsl - the color
+ * @param hsl.hue - the hue, from 0 to 359
+ * @param hsl.saturation - the saturation in percent
+ * @param hsl.lightness - the lightness in percent
  * @returns the color like `#024eb8`
  */
 function toHex({ hue, lightness, saturation }: Readonly<Hsl>) {
@@ -159,7 +159,7 @@ function toHex({ hue, lightness, saturation }: Readonly<Hsl>) {
 
 /**
  * Make a color darker, with the same hue and saturation
- * @param color a normalized hex color
+ * @param color - a normalized hex color
  * @returns the darker color, black at the darkest
  * @example darken('#024eb8') // '#012c67'
  */
@@ -170,7 +170,7 @@ export function darken(color: string) {
 
 /**
  * Pick the text color that is the easiest to read on a background
- * @param color a normalized hex color, the background
+ * @param color - a normalized hex color, the background
  * @returns a near white or a near black
  * @example readableText('#024eb8') // '#f9fafb'
  */
@@ -190,7 +190,7 @@ const inactiveAlpha = 'aa'
 
 /**
  * Dim a color, every channel keeps the same share of its value
- * @param color a normalized hex color
+ * @param color - a normalized hex color
  * @returns the dimmer color
  * @example dim('#281840') // '#1a102a'
  */
@@ -206,7 +206,7 @@ function dim(color: string) {
 
 /**
  * The colors of a VS Code window for a theme color: the title bar and the badges are the theme color, the activity bar and the status bar a darker shade of it, the status bar of a window without focus a dimmer one, and the texts are readable on their bar
- * @param themeColor a normalized hex color
+ * @param themeColor - a normalized hex color
  * @returns the `workbench.colorCustomizations` value
  * @example workbenchColors('#024eb8') // { 'activityBar.background': '#012c67', 'titleBar.activeBackground': '#024eb8', ... }
  */

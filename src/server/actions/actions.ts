@@ -21,13 +21,13 @@ interface ActionsContext extends WatchContext {
 
 /**
  * The actions of a server started on a folder. The owner is the gh login unless given, read the first time an action runs and kept: the page watches the open project every few seconds and must not ask GitHub who the user is each time
- * @param context what the actions need
- * @param context.gh runs gh
- * @param context.ignored the rules the user ignored, saved on disk
- * @param context.memory what the server remembers about the projects
- * @param context.owner the GitHub owner given with `--owner`
- * @param context.rules the rules split by flavor
- * @param context.target the folder of projects
+ * @param context - what the actions need
+ * @param context.gh - runs gh
+ * @param context.ignored - the rules the user ignored, saved on disk
+ * @param context.memory - what the server remembers about the projects
+ * @param context.owner - the GitHub owner given with `--owner`
+ * @param context.rules - the rules split by flavor
+ * @param context.target - the folder of projects
  * @returns the actions
  * @example const actions = createActions({ gh: ghCli, memory, owner: undefined, rules, target: '/home/me/projects' })
  */

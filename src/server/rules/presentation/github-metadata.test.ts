@@ -4,7 +4,7 @@ import { missingDescription, missingHomepage, missingLicense, missingTopics } fr
 
 /**
  * The cases where a repo lacks a field but the check does not apply: not an own repo that is alive
- * @param missing the repo fields that make the field missing
+ * @param missing - the repo fields that make the field missing
  * @returns the valid cases
  */
 function notChecked(missing: Readonly<Partial<GithubRepo>>) {
@@ -13,7 +13,7 @@ function notChecked(missing: Readonly<Partial<GithubRepo>>) {
 
 /**
  * The case where a public-only check skips a private repo
- * @param missing the repo fields that make the field missing
+ * @param missing - the repo fields that make the field missing
  * @returns the valid case
  */
 function notCheckedPrivate(missing: Readonly<Partial<GithubRepo>>) {

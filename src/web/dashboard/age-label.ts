@@ -13,8 +13,8 @@ interface Age {
 
 /**
  * Say how long ago a date was, counted in calendar months
- * @param isoDate the date, like `2026-09-18T10:00:00Z`
- * @param now the date to count from
+ * @param isoDate - the date, like `2026-09-18T10:00:00Z`
+ * @param now - the date to count from
  * @returns the label and whether it is a year old or more
  * @example describeAge('2022-04-01T00:00:00Z', new Date('2026-10-14')) // { isStale: true, label: '4 years ago' }
  */

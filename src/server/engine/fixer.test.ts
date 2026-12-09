@@ -143,9 +143,9 @@ describe('fixer config edits', () => {
 
 /**
  * Set a key of the options a config file exports
- * @param code the body of the exported object
- * @param key the key
- * @param value the value
+ * @param code - the body of the exported object
+ * @param key - the key
+ * @param value - the value
  * @returns the code of the file after the change
  */
 function setIn(code: string, key: string, value: unknown) {

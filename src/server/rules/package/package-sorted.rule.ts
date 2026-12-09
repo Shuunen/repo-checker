@@ -18,7 +18,7 @@ interface SortedOptions {
 
 /**
  * Tell if keys are in the order `sortJson` gives: `$schema` first, the others alphabetically
- * @param keys the keys
+ * @param keys - the keys
  * @returns true when they are in order
  * @example isInOrder(['a', 'b']) // true
  */
@@ -28,10 +28,10 @@ function isInOrder(keys: readonly string[]) {
 
 /**
  * A check that parts of the package.json have their keys sorted. The fix sorts the whole file like every fix of a package.json does, the content of `exports`, `imports` and `typesVersions` keeps its order as the conditions are matched in order
- * @param options the check
- * @param options.id the check id
- * @param options.message the message, `{{section}}` is the name of the unsorted part
- * @param options.sections get the parts to look at
+ * @param options - the check
+ * @param options.id - the check id
+ * @param options.message - the message, `{{section}}` is the name of the unsorted part
+ * @param options.sections - get the parts to look at
  * @returns the rule
  */
 function requireSortedKeys({ id, message, sections }: Readonly<SortedOptions>) {

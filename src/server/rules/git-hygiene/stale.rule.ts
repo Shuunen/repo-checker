@@ -24,9 +24,9 @@ interface Candidate {
 
 /**
  * Tell if a branch is untouched for long, and not merged, which `isMerged` already says
- * @param branch the branch
- * @param branch.isMerged true when it is merged into the default branch
- * @param branch.lastCommitAt when its last commit was made
+ * @param branch - the branch
+ * @param branch.isMerged - true when it is merged into the default branch
+ * @param branch.lastCommitAt - when its last commit was made
  * @returns true when its last commit is old enough
  */
 function isUntouched({ isMerged, lastCommitAt }: Readonly<Candidate>) {
@@ -35,7 +35,7 @@ function isUntouched({ isMerged, lastCommitAt }: Readonly<Candidate>) {
 
 /**
  * List the branches with their age, like `old (8 months)`
- * @param branches the branches
+ * @param branches - the branches
  * @returns the text
  */
 function withAge(branches: readonly Candidate[]) {

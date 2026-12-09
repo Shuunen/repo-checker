@@ -21,8 +21,8 @@ const globalNames = new Set(['describe', 'expect', 'it'])
 
 /**
  * Find the test files of a project that contain a pattern, sorted
- * @param files the reader of the project files
- * @param pattern the pattern to look for
+ * @param files - the reader of the project files
+ * @param pattern - the pattern to look for
  * @returns the test files
  */
 export async function findTestFiles(files: Readonly<FileReader>, pattern: RegExp) {
@@ -32,7 +32,7 @@ export async function findTestFiles(files: Readonly<FileReader>, pattern: RegExp
 
 /**
  * Tell if the vitest config makes `describe`, `it` and `expect` globals
- * @param files the reader of the project files
+ * @param files - the reader of the project files
  * @returns true when `globals: true` is set
  */
 async function hasGlobals(files: Readonly<FileReader>) {
@@ -42,7 +42,7 @@ async function hasGlobals(files: Readonly<FileReader>) {
 
 /**
  * Remove `describe`, `it` and `expect` from the vitest imports of a test file, an import that ends up empty is dropped
- * @param text the test file
+ * @param text - the test file
  * @returns the new text
  * @example dropGlobalImports("import { describe, vi } from 'vitest'\n") // "import { vi } from 'vitest'\n"
  */
@@ -89,8 +89,8 @@ const looseTest = /(?:^|\/)(?:app|[^/]*(?:e2e|integration)[^/]*)\.test\.[^/]+$|\
 
 /**
  * Tell if a source file sits next to a test: same folder, same name, optionally followed by a kind like `.rule` or `.utils`
- * @param test the path of the test, like `src/rules/stale.test.ts`
- * @param candidates the paths of every file under `src`
+ * @param test - the path of the test, like `src/rules/stale.test.ts`
+ * @param candidates - the paths of every file under `src`
  * @returns true when `src/rules/stale.ts` or `src/rules/stale.rule.ts` exists
  */
 function hasSource(test: string, candidates: readonly string[]) {

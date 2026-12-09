@@ -17,7 +17,7 @@ interface DeleteProjectButtonProps {
 
 /**
  * The Delete project action: the button opens a confirmation that says what is deleted for good, the repo on GitHub and the local clone, and the delete only runs when it is confirmed. Once it worked the page goes back to the list. The scan runs again after it worked
- * @param props the props
+ * @param props - the props
  * @returns the button and its dialog
  */
 export function DeleteProjectButton({ project }: Readonly<DeleteProjectButtonProps>) {

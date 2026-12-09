@@ -8,7 +8,7 @@ interface UnsavedListProps {
 
 /**
  * The work a clone holds that exists nowhere else, item by item, so a dialog can show exactly what an action concerns
- * @param props the props
+ * @param props - the props
  * @returns the lists
  */
 export function UnsavedList({ groups }: Readonly<UnsavedListProps>) {

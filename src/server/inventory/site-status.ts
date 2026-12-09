@@ -39,8 +39,8 @@ export const realSiteDeps: SiteDeps = {
 
 /**
  * Ask a url for its status, a second time when the first request failed since a timeout or a network hiccup does not mean the site is down
- * @param deps how to reach the outside
- * @param url the url
+ * @param deps - how to reach the outside
+ * @param url - the url
  * @returns the HTTP status, undefined when both requests failed
  */
 async function fetchWithFallback(deps: Readonly<SiteDeps>, url: string) {
@@ -49,7 +49,7 @@ async function fetchWithFallback(deps: Readonly<SiteDeps>, url: string) {
 
 /**
  * Build the probe of the sites, with its cache
- * @param deps how to reach the outside
+ * @param deps - how to reach the outside
  * @returns the probe
  * @example const { statusOf } = createSiteStatus(realSiteDeps)
  */
@@ -58,7 +58,7 @@ export function createSiteStatus(deps: Readonly<SiteDeps>) {
 
   /**
    * Ask a url for its status, once per five minutes
-   * @param url the url
+   * @param url - the url
    * @returns the HTTP status, undefined when the request failed
    */
   function ask(url: string) {
@@ -71,7 +71,7 @@ export function createSiteStatus(deps: Readonly<SiteDeps>) {
 
   /**
    * Tell whether a site answers
-   * @param url the url of the site
+   * @param url - the url of the site
    * @returns its status, undefined when the machine is offline, since nothing can be said then
    */
   async function statusOf(url: string): Promise<WebStatus | undefined> {

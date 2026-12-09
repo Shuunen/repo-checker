@@ -11,7 +11,7 @@ const numberBase = 100
 
 /**
  * Get the project number of a port of the scheme
- * @param port the port, like 5105
+ * @param port - the port, like 5105
  * @returns the number, like 5
  */
 export function projectNumber(port: number) {
@@ -20,8 +20,8 @@ export function projectNumber(port: number) {
 
 /**
  * Read the port of a section of a vite config
- * @param text the text of the config
- * @param section the section, `server` or `preview`
+ * @param text - the text of the config
+ * @param section - the section, `server` or `preview`
  * @returns the port, undefined when the section sets none
  */
 function portOf(text: string, section: string) {
@@ -32,7 +32,7 @@ function portOf(text: string, section: string) {
 
 /**
  * Read the dev and preview ports of a vite config
- * @param text the text of the config
+ * @param text - the text of the config
  * @returns the ports, a section without port is left out
  * @example readVitePorts('server: { port: 5105 }, preview: { port: 4105 }') // { preview: 4105, server: 5105 }
  */

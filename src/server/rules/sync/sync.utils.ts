@@ -2,7 +2,7 @@ import type { LocalClone, Project } from '../../../shared/project.ts'
 
 /**
  * Tell if a project has a clone the git checks can trust: a git repo with an origin
- * @param project the project
+ * @param project - the project
  * @returns true when the clone is usable
  */
 export function hasUsableClone(project: Readonly<Project>) {
@@ -11,7 +11,7 @@ export function hasUsableClone(project: Readonly<Project>) {
 
 /**
  * Tell if a project is an archived repo that is not a fork, an archived fork only gets the pristine-fork rule
- * @param project the project
+ * @param project - the project
  * @returns true when the archive rules apply
  */
 export function isArchivedRepo(project: Readonly<Project>) {
@@ -20,7 +20,7 @@ export function isArchivedRepo(project: Readonly<Project>) {
 
 /**
  * List the work of a clone that exists nowhere else, as short counts
- * @param local the clone
+ * @param local - the clone
  * @returns like `['1 unpushed commit', '2 changed files']`, empty when the clone holds nothing unsaved
  * @example unsavedWork(clone) // ['1 unpushed commit', '3 stashes', '1 local-only branch']
  */

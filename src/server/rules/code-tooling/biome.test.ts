@@ -20,7 +20,7 @@ const sectionsAdded = Object.fromEntries([...Object.entries(withoutVcsNorOverrid
 
 /**
  * Get a rule of the value table
- * @param id the check id
+ * @param id - the check id
  * @returns the rule
  */
 function byId(id: string) {

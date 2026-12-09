@@ -5,8 +5,8 @@ import { hasUsableClone, isArchivedRepo } from '../sync/sync.utils.ts'
 
 /**
  * Tell if the git state of the clone is worth checking: a usable clone that is not another owner's, and not of an archived repo, which has its own checks
- * @param context the project context
- * @param context.project the project
+ * @param context - the project context
+ * @param context.project - the project
  * @returns true when the clone checks apply
  */
 export function isCheckableClone({ project }: Readonly<ProjectContext>) {
@@ -15,8 +15,8 @@ export function isCheckableClone({ project }: Readonly<ProjectContext>) {
 
 /**
  * Tell if what the clone says about its remote can be trusted: the clone has a GitHub repo and its last fetch worked
- * @param context the project context
- * @param context.project the project
+ * @param context - the project context
+ * @param context.project - the project
  * @returns true when the remote refs are fresh
  */
 export function hasFreshRemote(context: Readonly<ProjectContext>) {
@@ -26,8 +26,8 @@ export function hasFreshRemote(context: Readonly<ProjectContext>) {
 
 /**
  * Tell if the clone is not on a side branch: no clone or no GitHub repo to compare with count as on the default branch. On another branch the work in progress is expected
- * @param context the project context
- * @param context.project the project
+ * @param context - the project context
+ * @param context.project - the project
  * @returns true when the default branch is checked out, or when it cannot be told
  */
 export function isOnDefaultBranch({ project }: Readonly<ProjectContext>) {
@@ -36,8 +36,8 @@ export function isOnDefaultBranch({ project }: Readonly<ProjectContext>) {
 
 /**
  * Read the clone in a rule whose appliesTo guarantees it exists
- * @param context the project context
- * @param context.project the project
+ * @param context - the project context
+ * @param context.project - the project
  * @returns the clone
  */
 export function cloneOf({ project }: Readonly<ProjectContext>): LocalClone {

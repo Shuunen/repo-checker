@@ -8,7 +8,7 @@ interface ScanFailureProps {
 
 /**
  * Say why the scan stopped, for example when gh is not logged in
- * @param props the props
+ * @param props - the props
  * @returns the alert
  */
 export function ScanFailure({ message }: Readonly<ScanFailureProps>) {

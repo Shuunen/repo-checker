@@ -17,7 +17,7 @@ interface ActionsCardProps {
 
 /**
  * The actions the findings offer. Each one asks for a confirmation first. Each one asks you to confirm again
- * @param props the props
+ * @param props - the props
  * @returns the card, it always holds the delete of the project
  */
 export function ActionsCard({ findings, project, target }: Readonly<ActionsCardProps>) {

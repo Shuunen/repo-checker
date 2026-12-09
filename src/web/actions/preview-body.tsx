@@ -21,7 +21,7 @@ interface PreviewBodyProps<Preview extends AnyPreview> {
 /**
  * The body of a confirmation that shows what the action would do first: the proof is being redone, the action is refused with its reason, or what it would do, with why it failed once confirmed
  * @template Preview the shape of the preview
- * @param props the props
+ * @param props - the props
  * @returns the body
  */
 export function PreviewBody<Preview extends AnyPreview>({ checking, children, className, dialog, prefix }: Readonly<PreviewBodyProps<Preview>>) {

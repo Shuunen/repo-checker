@@ -14,7 +14,7 @@ interface Choice {
 
 /**
  * What the Actions menu of a project does with a choice: open the project page, open GitHub, or keep the action, whose dialog then opens
- * @param project the project of the menu
+ * @param project - the project of the menu
  * @returns the chosen action, and what handles a choice
  * @example const { choice, handleChoice } = useMenuChoice(project)
  */

@@ -20,7 +20,7 @@ interface ChosenButtonProps {
 
 /**
  * The action chosen in the menu, mounted only once its item is chosen, its dialog opens at once
- * @param props the props
+ * @param props - the props
  * @returns the button, nothing before a choice
  */
 export function ChosenButton({ actions, chosen, project, target }: Readonly<ChosenButtonProps>) {

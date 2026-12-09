@@ -12,9 +12,9 @@ const readers = (clones: LocalClone[]): GitReaders => ({ listClones: () => Promi
 
 /**
  * A GitHub that answers the first read with `before`, accepts or refuses the change, then answers the read back with `after`
- * @param before the repo as GitHub has it
- * @param after the repo once changed, undefined for a 404
- * @param isPatchOk false for a refused change
+ * @param before - the repo as GitHub has it
+ * @param after - the repo once changed, undefined for a 404
+ * @param isPatchOk - false for a refused change
  * @returns the gh runner
  */
 function fakeGh(before: Readonly<Record<string, unknown>> | undefined, after: Readonly<Record<string, unknown>> | undefined = before, isPatchOk = true) {
@@ -28,8 +28,8 @@ function fakeGh(before: Readonly<Record<string, unknown>> | undefined, after: Re
 
 /**
  * Create a folder of projects with a clone whose package.json says the given text
- * @param pkg the package.json text, none when left out
- * @param config the .repo-checker.json text, none when left out
+ * @param pkg - the package.json text, none when left out
+ * @param config - the .repo-checker.json text, none when left out
  * @returns the folder of projects and the clone
  */
 async function makeWorkspace(pkg?: string, config?: string) {

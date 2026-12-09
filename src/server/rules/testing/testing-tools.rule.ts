@@ -7,8 +7,8 @@ import { testOf } from './vitest.utils.ts'
 
 /**
  * Tell if the package.json has a dependency section, the old tool only looked at testing tools then
- * @param context the project context
- * @param context.pkg the package.json
+ * @param context - the project context
+ * @param context.pkg - the package.json
  * @returns true when the testing rules apply
  */
 function hasDependencies({ pkg }: Readonly<Context>) {
@@ -23,8 +23,8 @@ const viteConfigFiles = ['vite.config.mts', 'vite.config.ts', 'vite.config.mjs',
 
 /**
  * Get the test script that runs vitest: a missing script or a placeholder `echo` becomes the vitest one, a vitest script gets the coverage flag when asked, anything else is left as it is
- * @param current the current script, undefined when absent
- * @param hasCoverage true when the script must collect the coverage
+ * @param current - the current script, undefined when absent
+ * @param hasCoverage - true when the script must collect the coverage
  * @returns the new script
  */
 function toTestScript(current: unknown, hasCoverage: boolean) {
@@ -35,7 +35,7 @@ function toTestScript(current: unknown, hasCoverage: boolean) {
 
 /**
  * The text of a new vitest config with the pool and the 100% coverage threshold, merged with the vite config of the project when it has one so its plugins still apply
- * @param viteConfig the vite config file of the project, undefined when it has none
+ * @param viteConfig - the vite config file of the project, undefined when it has none
  * @returns the text
  */
 function newVitestConfig(viteConfig: string | undefined) {
@@ -46,7 +46,7 @@ function newVitestConfig(viteConfig: string | undefined) {
 
 /**
  * Tell if the project already runs its tests with another tool than vitest, then vitest is not forced on it
- * @param pkg the package.json
+ * @param pkg - the package.json
  * @returns true for mocha, uvu or bun test
  */
 function usesOtherTestTool(pkg: Context['pkg']) {

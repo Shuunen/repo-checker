@@ -13,9 +13,9 @@ const scopes = 'HTTP/2.0 200 OK\nX-Oauth-Scopes: repo, delete_repo\n\n{"login":"
 
 /**
  * A fake gh for the repo `Owner/lib`
- * @param answers what to change: the repo (undefined for a 404), the outcome of the DELETE
- * @param answers.deleted the outcome of the DELETE call
- * @param answers.hasRepo false for a repo that is not on GitHub
+ * @param answers - what to change: the repo (undefined for a 404), the outcome of the DELETE
+ * @param answers.deleted - the outcome of the DELETE call
+ * @param answers.hasRepo - false for a repo that is not on GitHub
  * @returns the fake runner
  */
 function fakeGh({ deleted = { ok: true, stderr: '' }, hasRepo = true }: { deleted?: { ok: boolean; stderr: string }; hasRepo?: boolean } = {}) {
@@ -30,7 +30,7 @@ function fakeGh({ deleted = { ok: true, stderr: '' }, hasRepo = true }: { delete
 
 /**
  * A folder of projects with a real clone folder in it, and fake git readers
- * @param fields the fields of the clone, `none` for a project that is not cloned
+ * @param fields - the fields of the clone, `none` for a project that is not cloned
  * @returns the target, the clone folder and the readers
  */
 async function makeWorkspace(fields: Readonly<Partial<LocalClone>> | 'none' = {}) {
@@ -60,9 +60,9 @@ async function makeWorkspace(fields: Readonly<Partial<LocalClone>> | 'none' = {}
 
 /**
  * The fingerprint the dialog would send back, read with a gh that has the delete scope
- * @param git the git readers
- * @param target the folder of projects
- * @param hasRepo false for a repo that is not on GitHub
+ * @param git - the git readers
+ * @param target - the folder of projects
+ * @param hasRepo - false for a repo that is not on GitHub
  * @returns the fingerprint of the preview
  */
 async function shownFingerprint(git: GitReaders, target: string, hasRepo = true) {
@@ -99,7 +99,7 @@ describe(previewDeleteProject, () => {
 
 /**
  * Run a delete with the fingerprint of a preview that was never shown, the refusals come before the fingerprint
- * @param options what to delete
+ * @param options - what to delete
  * @returns the result
  */
 const deleteUnseen = (options: Parameters<typeof previewDeleteProject>[0]) => deleteProject({ ...options, fingerprint: '' })

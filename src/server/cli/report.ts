@@ -31,9 +31,9 @@ interface ReportOptions {
 
 /**
  * Color a text, or leave it plain
- * @param color the color
- * @param text the text
- * @param hasColors false to leave it plain
+ * @param color - the color
+ * @param text - the text
+ * @param hasColors - false to leave it plain
  * @returns the text
  */
 function paint(color: (typeof groups)[number]['color'] | 'bold' | 'dim' | 'green', text: string, hasColors: boolean) {
@@ -42,9 +42,9 @@ function paint(color: (typeof groups)[number]['color'] | 'bold' | 'dim' | 'green
 
 /**
  * Format the lines of one severity group, aligned in columns: project, check id, message
- * @param results the project results
- * @param group the severity group
- * @param hasColors color the output
+ * @param results - the project results
+ * @param group - the severity group
+ * @param hasColors - color the output
  * @returns the lines, empty when the group has no finding
  */
 function groupLines(results: readonly ProjectResult[], group: (typeof groups)[number], hasColors: boolean) {
@@ -58,9 +58,9 @@ function groupLines(results: readonly ProjectResult[], group: (typeof groups)[nu
 
 /**
  * Format the checks with one status, for the verbose report: project and check id in columns
- * @param results the project results
- * @param status the outcome status to list
- * @param hasColors color the output
+ * @param results - the project results
+ * @param status - the outcome status to list
+ * @param hasColors - color the output
  * @returns the lines, empty when no check has this status
  */
 function outcomeLines(results: readonly ProjectResult[], status: Exclude<RuleOutcome['status'], 'failed'>, hasColors: boolean) {
@@ -73,7 +73,7 @@ function outcomeLines(results: readonly ProjectResult[], status: Exclude<RuleOut
 
 /**
  * Sum up the scan in one line: how many checks ran and were skipped, and the findings per severity
- * @param results the project results
+ * @param results - the project results
  * @returns like `58 checks run, 4 skipped · 0 errors · 1 warning · 2 info`
  */
 function summaryLine(results: readonly ProjectResult[]) {
@@ -86,8 +86,8 @@ function summaryLine(results: readonly ProjectResult[]) {
 
 /**
  * Format the scan report: a header, the passed and skipped checks when verbose, the findings grouped by severity, a summary line, then a hint or one line when all is well
- * @param results the project results
- * @param options what to show besides the findings
+ * @param results - the project results
+ * @param options - what to show besides the findings
  * @returns the report text and whether a finding is an error, so the CLI can exit with an error code
  * @example const { hasErrors, text } = formatReport(projects, { durationMs: 1200, hasColors: false, owner: 'Shuunen', target: '/projects' })
  */
@@ -106,8 +106,8 @@ export function formatReport(results: readonly ProjectResult[], options: Readonl
 
 /**
  * The text printed when the command failed: why, then the usage
- * @param error what was thrown
- * @param usage the usage of the command
+ * @param error - what was thrown
+ * @param usage - the usage of the command
  * @returns the text
  * @example failureText(new Error('wrong port'), 'Usage: ...') // 'repo-check failed: wrong port\n\nUsage: ...'
  */

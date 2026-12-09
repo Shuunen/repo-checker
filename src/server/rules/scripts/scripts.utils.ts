@@ -21,7 +21,7 @@ interface ScriptRuleOptions {
 
 /**
  * Replace npm run by pnpm, and drop the -- before flags that pnpm does not need
- * @param script the script command
+ * @param script - the script command
  * @returns the script using pnpm
  */
 export function toPnpm(script: string) {
@@ -30,29 +30,29 @@ export function toPnpm(script: string) {
 
 /**
  * Tell if the project uses ESLint
- * @param context the project context
- * @param context.flags the project flags
+ * @param context - the project context
+ * @param context.flags - the project flags
  * @returns true when it does
  */
 export const isUsingEslint: When = ({ flags }) => flags.isUsingEslint === true
 
 /**
  * Tell if the project uses Bun
- * @param context the project context
- * @param context.flags the project flags
+ * @param context - the project context
+ * @param context.flags - the project flags
  * @returns true when it does
  */
 export const isUsingBun: When = ({ flags }) => flags.isUsingBun === true
 
 /**
  * A rule that requires a script, by name
- * @param options the options
- * @param options.id the check id
- * @param options.message the message
- * @param options.fix get the command to add when fixing, the rule is not fixable when left out
- * @param options.name the script name
- * @param options.severity the severity
- * @param options.when only check when it returns true
+ * @param options - the options
+ * @param options.id - the check id
+ * @param options.message - the message
+ * @param options.fix - get the command to add when fixing, the rule is not fixable when left out
+ * @param options.name - the script name
+ * @param options.severity - the severity
+ * @param options.when - only check when it returns true
  * @returns the rule
  */
 export function requireScript({ fix, id, message, name, severity, when = () => true }: Readonly<ScriptRuleOptions & { fix?: (context: Readonly<Context>) => string | undefined; name: string }>) {
@@ -69,11 +69,11 @@ export function requireScript({ fix, id, message, name, severity, when = () => t
 
 /**
  * A rule that reports a script, by name
- * @param options the options
- * @param options.id the check id
- * @param options.message the message
- * @param options.name the script name
- * @param options.severity the severity
+ * @param options - the options
+ * @param options.id - the check id
+ * @param options.message - the message
+ * @param options.name - the script name
+ * @param options.severity - the severity
  * @returns the rule
  */
 export function forbidScript({ id, message, name, severity }: Readonly<ScriptRuleOptions & { name: string }>) {
@@ -87,13 +87,13 @@ export function forbidScript({ id, message, name, severity }: Readonly<ScriptRul
 
 /**
  * A rule that requires at least one script whose command matches a pattern
- * @param options the options
- * @param options.id the check id
- * @param options.message the message
- * @param options.pattern the pattern, without the `g` flag
- * @param options.severity the severity
- * @param options.skipNamed skip the scripts whose name matches this pattern
- * @param options.when only check when it returns true
+ * @param options - the options
+ * @param options.id - the check id
+ * @param options.message - the message
+ * @param options.pattern - the pattern, without the `g` flag
+ * @param options.severity - the severity
+ * @param options.skipNamed - skip the scripts whose name matches this pattern
+ * @param options.when - only check when it returns true
  * @returns the rule
  */
 export function requireCommand({ id, message, pattern, severity, when }: Readonly<Omit<ScriptRuleOptions, 'when'> & { pattern: RegExp; when: AsyncWhen }>) {
@@ -108,14 +108,14 @@ export function requireCommand({ id, message, pattern, severity, when }: Readonl
 
 /**
  * A rule that reports every script whose command matches a pattern
- * @param options the options
- * @param options.id the check id
- * @param options.message the message, {{name}} is the script name
- * @param options.names only look at these scripts, every script when omitted
- * @param options.pattern the pattern, without the `g` flag
- * @param options.severity the severity
- * @param options.skipNamed skip the scripts whose name matches this pattern
- * @param options.when only check when it returns true
+ * @param options - the options
+ * @param options.id - the check id
+ * @param options.message - the message, {{name}} is the script name
+ * @param options.names - only look at these scripts, every script when omitted
+ * @param options.pattern - the pattern, without the `g` flag
+ * @param options.severity - the severity
+ * @param options.skipNamed - skip the scripts whose name matches this pattern
+ * @param options.when - only check when it returns true
  * @returns the rule
  */
 export function forbidCommand({ id, message, names, pattern, severity, skipNamed, when = () => true }: Readonly<ScriptRuleOptions & { names?: string[]; pattern: RegExp; skipNamed?: RegExp }>) {

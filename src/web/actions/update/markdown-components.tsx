@@ -4,7 +4,7 @@ import type { Components } from 'react-markdown'
 
 /**
  * The items of a list, without the line breaks between them
- * @param children what the list holds
+ * @param children - what the list holds
  * @returns the items
  */
 function itemsOf(children: ReactNode) {
@@ -36,7 +36,7 @@ export const baseComponents: Components = {
 
 /**
  * The renderer of numbered lists: buttons that answer with their number when the answer is open, a plain list otherwise
- * @param onChoose called with the number of the clicked item, undefined when the message cannot be answered by a click
+ * @param onChoose - called with the number of the clicked item, undefined when the message cannot be answered by a click
  * @returns the component of the `ol` tag
  */
 export function listFor(onChoose: ((choice: string) => void) | undefined): NonNullable<Components['ol']> {

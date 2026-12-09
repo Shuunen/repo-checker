@@ -15,7 +15,7 @@ interface UpdateFrameProps {
 
 /**
  * The frame of the update modal, that only its own buttons close: a click beside it or Escape never ends the session by accident
- * @param props the props
+ * @param props - the props
  * @returns the modal
  */
 export function UpdateFrame({ body, footer, heading, isOpen }: Readonly<UpdateFrameProps>) {

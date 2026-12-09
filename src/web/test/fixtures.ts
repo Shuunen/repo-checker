@@ -5,7 +5,7 @@ import type { FetchScan } from '../dashboard/scan-query.ts'
 
 /**
  * A finding, a file warning unless told otherwise
- * @param fields the fields to change
+ * @param fields - the fields to change
  * @returns the finding
  */
 export function aFinding(fields: Readonly<Partial<ScanFinding>> = {}): ScanFinding {
@@ -14,9 +14,9 @@ export function aFinding(fields: Readonly<Partial<ScanFinding>> = {}): ScanFindi
 
 /**
  * A project result: a clone on master of a GitHub repo pushed in October 2026, with the given findings
- * @param name the project name
- * @param findings the findings
- * @param project the project fields to change
+ * @param name - the project name
+ * @param findings - the findings
+ * @param project - the project fields to change
  * @returns the result
  */
 export function aProject(name: string, findings: readonly ScanFinding[] = [], project: Readonly<Partial<ScanProject['project']>> = {}): ScanProject {
@@ -43,8 +43,8 @@ export function aProject(name: string, findings: readonly ScanFinding[] = [], pr
 
 /**
  * Cut a text in chunks
- * @param text the text
- * @param size how many characters per chunk, the whole text in one chunk when infinite
+ * @param text - the text
+ * @param size - how many characters per chunk, the whole text in one chunk when infinite
  * @returns the chunks
  */
 function cut(text: string, size: number) {
@@ -54,8 +54,8 @@ function cut(text: string, size: number) {
 
 /**
  * A server-sent events response, as `GET /api/scan` streams it, cut in chunks of the given size so events can arrive split
- * @param events the events
- * @param chunkSize how many characters per chunk
+ * @param events - the events
+ * @param chunkSize - how many characters per chunk
  * @returns the response
  */
 export function sseResponse(events: readonly (ChatEvent | ScanEvent)[], chunkSize = Number.POSITIVE_INFINITY) {
@@ -73,7 +73,7 @@ export function sseResponse(events: readonly (ChatEvent | ScanEvent)[], chunkSiz
 
 /**
  * A scan request that answers with the given events, a mock to count the scans
- * @param events the events
+ * @param events - the events
  * @returns the request
  */
 export function scanRequest(events: readonly ScanEvent[]) {
@@ -94,11 +94,11 @@ interface ApiAnswers {
 
 /**
  * Replace fetch with a fake server, put the real one back when the test ends. A POST is an action, a GET ending with `/rescan` is the rescan of one project, any other GET is a preview. Each answer can be read again, it is cloned on every call
- * @param answers what the server answers
- * @param answers.action the answer to an action
- * @param answers.live the answer to the watch of one project
- * @param answers.preview the answer to a preview
- * @param answers.rescan the answer to the rescan of one project
+ * @param answers - what the server answers
+ * @param answers.action - the answer to an action
+ * @param answers.live - the answer to the watch of one project
+ * @param answers.preview - the answer to a preview
+ * @param answers.rescan - the answer to the rescan of one project
  * @returns the fake fetch
  */
 export function stubApi({ action = Response.json({ message: 'done', ok: true }), live = Response.json({ changed: false, fingerprint: 'abc', ok: true, remote: 'fresh' }), preview = Response.json(refused('no preview')), rescan = Response.json({ ok: true }) }: Readonly<ApiAnswers> = {}) {

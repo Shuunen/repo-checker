@@ -91,11 +91,11 @@ export const indexHtmlThemeColor = defineRule({
 
 /**
  * Build a rule that checks a tag already written in the pages carries the theme color, and never adds the tag
- * @param options the rule
- * @param options.attribute the attribute that holds the color, like `content`
- * @param options.id the rule id
- * @param options.label what the tag is, for the message
- * @param options.pattern the tag
+ * @param options - the rule
+ * @param options.attribute - the attribute that holds the color, like `content`
+ * @param options.id - the rule id
+ * @param options.label - what the tag is, for the message
+ * @param options.pattern - the tag
  * @returns the rule
  */
 function followThemeColor({ attribute, id, label, pattern }: Readonly<{ attribute: string; id: string; label: string; pattern: RegExp }>) {

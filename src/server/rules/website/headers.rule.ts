@@ -7,8 +7,8 @@ const files = ['public/_headers', 'static/_headers', '_headers']
 
 /**
  * Add a header to the `/*` rules of a `_headers` file, at the end of that section. A file without that section gets one
- * @param text the `_headers` text
- * @param header the header line without indentation, like `X-Frame-Options: DENY`
+ * @param text - the `_headers` text
+ * @param header - the header line without indentation, like `X-Frame-Options: DENY`
  * @returns the new text
  * @example addHeader('/*\n  X-Frame-Options: DENY\n', 'Referrer-Policy: no-referrer') // '/*\n  X-Frame-Options: DENY\n  Referrer-Policy: no-referrer\n'
  */
@@ -36,11 +36,11 @@ interface HeaderCheck {
 
 /**
  * A check that the `_headers` file of a website sets a header, fixed by adding it
- * @param check the check
- * @param check.advice what to tell in the message, after the file name
- * @param check.header the header line to add, like `X-Frame-Options: DENY`
- * @param check.id the check id
- * @param check.pattern the pattern a valid header line matches
+ * @param check - the check
+ * @param check.advice - what to tell in the message, after the file name
+ * @param check.header - the header line to add, like `X-Frame-Options: DENY`
+ * @param check.id - the check id
+ * @param check.pattern - the pattern a valid header line matches
  * @returns the rule
  */
 function requireHeader({ advice, header, id, pattern }: Readonly<HeaderCheck>) {

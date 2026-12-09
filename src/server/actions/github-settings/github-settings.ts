@@ -5,10 +5,10 @@ import type { ActionOptions } from '../action-options.ts'
 
 /**
  * Set the repo settings the checks want on GitHub: the branches deleted once merged, no merge commit, the secret scanning. Only the ones that are not set yet are changed, after proving again that the repo is still there, still the same one and not archived. The repo is read back from GitHub to be sure a call that said ok did something
- * @param options what to change
- * @param options.gh runs gh
- * @param options.name the repo name
- * @param options.owner the GitHub owner
+ * @param options - what to change
+ * @param options.gh - runs gh
+ * @param options.name - the repo name
+ * @param options.owner - the GitHub owner
  * @returns the result, refused with the reason when the proof fails
  * @example const result = await fixGithubSettings({ gh: ghCli, git: realGit, name: 'app', owner: 'Shuunen', target })
  */

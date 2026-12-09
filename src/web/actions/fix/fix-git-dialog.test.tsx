@@ -16,9 +16,9 @@ const filesPreview: FixPreview = { fingerprint: 'abc', installs: [], merged: [],
 
 /**
  * Stub the server: each preview by its route, every post answered with the given answer
- * @param action the answer of the posts
- * @param git the answer of the git preview
- * @param files the answer of the files preview
+ * @param action - the answer of the posts
+ * @param git - the answer of the git preview
+ * @param files - the answer of the files preview
  * @returns the fetch mock
  */
 function stubRoutes(action = Response.json({ message: 'done', ok: true }), git = Response.json(gitPreview), files = Response.json(filesPreview)) {
@@ -36,7 +36,7 @@ function stubRoutes(action = Response.json({ message: 'done', ok: true }), git =
 
 /**
  * The urls the page posted to
- * @param fetchMock the fetch mock
+ * @param fetchMock - the fetch mock
  * @returns the urls, in order
  */
 function postedUrls(fetchMock: ReturnType<typeof stubRoutes>) {

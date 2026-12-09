@@ -19,9 +19,9 @@ export interface SettingFix {
 
 /**
  * List the settings of a repo that are not what the checks want: the branches deleted once merged, no merge commit while another way to merge is left, and the secret scanning with its push protection on a public repo. A setting GitHub did not show is left alone
- * @param repo the repo
- * @param repo.isPrivate true for a private repo
- * @param repo.settings the settings of the repo, undefined when they are not known
+ * @param repo - the repo
+ * @param repo.isPrivate - true for a private repo
+ * @param repo.settings - the settings of the repo, undefined when they are not known
  * @returns the settings to set, empty when the repo is fine or its settings are unknown
  * @example settingFixes({ isPrivate: false, settings: { allowMergeCommit: false, allowRebaseMerge: true, allowSquashMerge: true, deleteBranchOnMerge: false } }) // [{ id: 'delete-branch-on-merge', ... }]
  */

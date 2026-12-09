@@ -9,10 +9,10 @@ const args = ['--print', '--input-format', 'stream-json', '--output-format', 'st
 
 /**
  * Start the real `claude`, the only program other than git, gh and the package manager the tool runs. A fixed binary and an argument array, never a shell string
- * @param cwd the folder to run in, the clone of the project
- * @param handlers what to do with its lines and its end
- * @param handlers.onExit called when it stops or could not start
- * @param handlers.onLine called with each line it prints
+ * @param cwd - the folder to run in, the clone of the project
+ * @param handlers - what to do with its lines and its end
+ * @param handlers.onExit - called when it stops or could not start
+ * @param handlers.onLine - called with each line it prints
  * @returns the running claude
  * @example const claude = spawnClaude('/home/me/app', { onExit: console.log, onLine: console.log })
  */

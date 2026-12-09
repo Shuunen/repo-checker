@@ -15,7 +15,7 @@ interface DiscardButtonProps {
 
 /**
  * The Discard action: the button opens a confirmation that first reads, fresh, exactly what would be thrown away, and the discard only runs when it is confirmed, and only if the clone still holds exactly that. The scan runs again after it worked
- * @param props the props
+ * @param props - the props
  * @returns the button and its dialog
  */
 export function DiscardButton({ project }: Readonly<DiscardButtonProps>) {

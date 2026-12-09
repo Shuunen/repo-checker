@@ -11,9 +11,9 @@ const expectedTexts: Readonly<Record<string, readonly string[]>> = {
 
 /**
  * Get the declared license: `.repo-checker.json` first, then package.json
- * @param context the project context
- * @param context.flags the project flags
- * @param context.pkg the package.json
+ * @param context - the project context
+ * @param context.flags - the project flags
+ * @param context.pkg - the package.json
  * @returns the license, undefined when none is declared
  */
 function declaredLicense({ flags, pkg }: Readonly<Context>) {
@@ -22,7 +22,7 @@ function declaredLicense({ flags, pkg }: Readonly<Context>) {
 
 /**
  * The text of a new MIT LICENSE file
- * @param author the name of the copyright holder
+ * @param author - the name of the copyright holder
  * @returns the text, with the current year
  */
 function mitText(author: string) {
@@ -52,7 +52,7 @@ SOFTWARE.
 
 /**
  * The text of the LICENSE file to create: MIT when no other license is declared, nothing when the author is unknown
- * @param context the project context
+ * @param context - the project context
  * @returns the text, undefined when the file cannot be written
  */
 function newLicenseText(context: Readonly<Context>) {

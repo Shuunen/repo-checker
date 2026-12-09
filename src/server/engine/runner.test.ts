@@ -40,7 +40,7 @@ const renovateRule = defineRule({
 
 /**
  * A confirm callback that records its calls
- * @param answer what the user answers
+ * @param answer - what the user answers
  * @returns the mock
  */
 function mockConfirm(answer: boolean) {

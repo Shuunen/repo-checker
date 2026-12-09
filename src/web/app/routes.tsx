@@ -23,7 +23,7 @@ interface RoutesProps {
 
 /**
  * The two pages: the project of `/project/:name`, and the list everywhere else
- * @param props the props
+ * @param props - the props
  * @returns the page of the current address
  */
 export function Routes({ error, filterId, isScanning, onView, state, view }: Readonly<RoutesProps>) {

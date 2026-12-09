@@ -6,7 +6,7 @@ const schema = 'https://json.schemastore.org/package'
 
 /**
  * Get a rule of the table
- * @param id the check id
+ * @param id - the check id
  * @returns the rule
  */
 function byId(id: string) {

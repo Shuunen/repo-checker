@@ -8,14 +8,14 @@ import type { ScanRunner } from './app.ts'
 
 /**
  * Make the scan the page can ask for: a scan that changes the nitpick mode checks every project again, because the remembered results were checked in the other mode
- * @param context what the scan needs
- * @param context.fetch false with `--no-fetch`
- * @param context.gh runs gh
- * @param context.memory remembers the results
- * @param context.owner the owner given with `--owner`
- * @param context.ruleSet the rules, whose nitpick mode follows the scans
- * @param context.rules the rules of both flavors
- * @param context.target the folder to scan
+ * @param context - what the scan needs
+ * @param context.fetch - false with `--no-fetch`
+ * @param context.gh - runs gh
+ * @param context.memory - remembers the results
+ * @param context.owner - the owner given with `--owner`
+ * @param context.ruleSet - the rules, whose nitpick mode follows the scans
+ * @param context.rules - the rules of both flavors
+ * @param context.target - the folder to scan
  * @returns the scan runner
  */
 export function scanRunner({ fetch, gh, memory, owner, ruleSet, rules, target }: Readonly<{ fetch: boolean | undefined; gh: GhRunner; memory: ProjectMemory; owner: string | undefined; ruleSet: RuleSet; rules: readonly AnyRule[]; target: string }>): ScanRunner {
@@ -29,7 +29,7 @@ export function scanRunner({ fetch, gh, memory, owner, ruleSet, rules, target }:
 
 /**
  * Open what the server keeps between requests: the results of the projects in memory, and the rules the user ignored, read from the disk
- * @param ignoredFile where the ignored rules are saved, the state folder of the user when omitted
+ * @param ignoredFile - where the ignored rules are saved, the state folder of the user when omitted
  * @returns the memory and the ignored rules
  * @example const { ignored, memory } = await openState()
  */

@@ -10,7 +10,7 @@ interface FindingCountsProps {
 
 /**
  * The findings of a project counted by severity, one chip each, nothing when there is no finding
- * @param props the props
+ * @param props - the props
  * @returns the chips
  */
 export function FindingCounts({ findings }: Readonly<FindingCountsProps>) {

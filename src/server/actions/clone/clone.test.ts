@@ -9,7 +9,7 @@ const apiRepo = (fields: Readonly<Record<string, unknown>> = {}) => ({ archived:
 
 /**
  * A fake gh: `api repos/Owner/finga` answers the given repo, or the given failure
- * @param repo the API repo, or the failure text
+ * @param repo - the API repo, or the failure text
  * @returns the fake runner
  */
 function fakeGh(repo: Readonly<Record<string, unknown>> | string) {
@@ -18,7 +18,7 @@ function fakeGh(repo: Readonly<Record<string, unknown>> | string) {
 
 /**
  * A fake git that works, or fails like a clone that cannot read the remote
- * @param isWorking whether `git clone` works
+ * @param isWorking - whether `git clone` works
  * @returns the fake runner
  */
 function fakeGit(isWorking = true) {

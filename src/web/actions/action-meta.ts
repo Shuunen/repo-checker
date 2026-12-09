@@ -12,8 +12,8 @@ interface ActionMeta {
 
 /**
  * The long label and the icon of an action
- * @param action the action
- * @param project the project, its default branch names the checkout
+ * @param action - the action
+ * @param project - the project, its default branch names the checkout
  * @returns the label and the icon
  * @example actionMeta('clone', project).label // 'Clone the repo'
  */

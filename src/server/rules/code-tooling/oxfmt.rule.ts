@@ -22,8 +22,8 @@ const oxfmtConfigContent = `{
 
 /**
  * Tell if the project uses oxfmt
- * @param context the project context
- * @param context.pkg the package.json
+ * @param context - the project context
+ * @param context.pkg - the package.json
  * @returns true when it depends on oxfmt
  */
 function usesOxfmt({ pkg }: Readonly<Context>) {

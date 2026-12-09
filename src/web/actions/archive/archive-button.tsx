@@ -14,7 +14,7 @@ interface ArchiveButtonProps {
 
 /**
  * The Archive or Unarchive action: the button opens a confirmation, the action only runs when it is confirmed. The scan runs again after it worked
- * @param props the props
+ * @param props - the props
  * @returns the button and its dialog
  */
 export function ArchiveButton({ action, project }: Readonly<ArchiveButtonProps>) {

@@ -4,7 +4,7 @@ import { packageDependenciesSorted, packageKeysSorted, packageScriptsSorted } fr
 
 /**
  * Build an object with its keys in the given order, the way a test needs an unsorted package.json
- * @param entries the keys with their values
+ * @param entries - the keys with their values
  * @returns the object
  */
 function unsorted(...entries: readonly (readonly [string, unknown])[]) {
@@ -37,7 +37,7 @@ testRule(packageScriptsSorted, {
 
 /**
  * Build dependencies in the given order
- * @param names the dependency names
+ * @param names - the dependency names
  * @returns the dependencies, all at version 1
  */
 function deps(...names: readonly string[]) {

@@ -1,8 +1,8 @@
 /**
  * Run one slot: take the next item of the shared queue, map it, store the result, until the queue is empty
- * @param queue the items with their index, shared by every slot
- * @param results where each result is stored at its item index
- * @param map the async mapping
+ * @param queue - the items with their index, shared by every slot
+ * @param results - where each result is stored at its item index
+ * @param map - the async mapping
  */
 async function drain<Item, Result>(queue: Iterator<[number, Item]>, results: Result[], map: (item: Item) => Promise<Result>): Promise<void> {
   const entry = queue.next()
@@ -14,9 +14,9 @@ async function drain<Item, Result>(queue: Iterator<[number, Item]>, results: Res
 
 /**
  * Map items with at most `limit` promises running, keeping the order. Each slot takes the next item as soon as it is free, so one slow item never holds back the others
- * @param items the items
- * @param limit the maximum number of running promises
- * @param map the async mapping
+ * @param items - the items
+ * @param limit - the maximum number of running promises
+ * @param map - the async mapping
  * @returns the results, in the items order
  * @example const clones = await mapLimit(folders, 8, folder => readClone(folder, options))
  */

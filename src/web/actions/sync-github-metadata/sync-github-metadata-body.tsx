@@ -17,7 +17,7 @@ interface SyncGithubMetadataBodyProps {
 
 /**
  * What the sync would do: the proof is being redone, it is refused with its reason, or a table of what the package.json and GitHub have per field, and an input per field to edit what is synced
- * @param props the props
+ * @param props - the props
  * @returns the body
  */
 export function SyncGithubMetadataBody({ dialog, onChange, values }: Readonly<SyncGithubMetadataBodyProps>) {

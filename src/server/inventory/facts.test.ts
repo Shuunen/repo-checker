@@ -4,8 +4,8 @@ import { createFacts, realDeps, externalFlags, githubFlags } from './facts.ts'
 
 /**
  * Build fake dependencies
- * @param releases the text nodejs.org answers
- * @param config the git config values
+ * @param releases - the text nodejs.org answers
+ * @param config - the git config values
  * @returns the dependencies
  */
 function fakeDeps(releases: () => Promise<string>, config: Record<string, string> = {}) {
@@ -64,7 +64,7 @@ describe(externalFlags, () => {
 
 /**
  * Answer the registry and the sites like the web would, until the test ends
- * @param statuses the status of each site, a missing one does not answer
+ * @param statuses - the status of each site, a missing one does not answer
  */
 function stubWeb(statuses: Readonly<Record<string, number>>) {
   const previous = globalThis.fetch

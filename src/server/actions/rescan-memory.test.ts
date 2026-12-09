@@ -10,7 +10,7 @@ const git: GitReaders = { listClones: vi.fn<GitReaders['listClones']>(() => Prom
 
 /**
  * A fake gh that answers the repo of the owner, or a 404
- * @param isMissing true for a 404
+ * @param isMissing - true for a 404
  * @returns the fake runner
  */
 function fakeGh(isMissing = false) {

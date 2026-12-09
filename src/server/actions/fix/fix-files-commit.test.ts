@@ -22,7 +22,7 @@ const gh = vi.fn<GhRunner>()
 
 /**
  * Create a folder of projects with a clone `app` that is a real git repo, with one commit and an uncommitted `c.txt`
- * @param changed the file that is uncommitted, `a.txt` makes the file the fix rewrites one of them
+ * @param changed - the file that is uncommitted, `a.txt` makes the file the fix rewrites one of them
  * @returns what an action needs, with the fingerprint of the plan
  */
 async function makeRepo(changed = 'c.txt') {

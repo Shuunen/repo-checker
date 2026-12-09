@@ -14,7 +14,7 @@ interface FactsCardProps {
 
 /**
  * A titled card of facts, like the git state of the local clone. The empty facts (`none`) are left out, there is nothing to warn about. The path comes with an icon that copies it
- * @param props the props
+ * @param props - the props
  * @returns the card
  */
 export function FactsCard({ facts, title }: Readonly<FactsCardProps>) {

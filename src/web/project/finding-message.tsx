@@ -2,8 +2,8 @@ import type { ScanFinding } from '../../shared/scan-event.ts'
 
 /**
  * The message of a finding, a link when the finding has an url
- * @param props the props
- * @param props.finding the finding
+ * @param props - the props
+ * @param props.finding - the finding
  * @returns the message
  */
 export function FindingMessage({ finding }: Readonly<{ finding: ScanFinding }>) {

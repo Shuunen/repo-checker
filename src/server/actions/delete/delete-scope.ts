@@ -5,7 +5,7 @@ export const refreshCommand = 'gh auth refresh -s delete_repo'
 
 /**
  * Tell if the gh token is known to lack the `delete_repo` scope, from the `X-OAuth-Scopes` header GitHub sends back. Fine-grained tokens and anything GitHub does not describe this way give no header: the answer is then unknown, and the delete is tried
- * @param gh runs gh
+ * @param gh - runs gh
  * @returns the reason with the command to run when the scope is missing, undefined when it is there or unknown
  * @example const missing = await missingDeleteScope(ghCli)
  */

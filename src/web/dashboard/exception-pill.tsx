@@ -9,7 +9,7 @@ interface ExceptionPillProps {
 
 /**
  * A pill that only shows when it is an exception: a dash without GitHub repo, nothing for the usual value (public, active), the pill otherwise (private, archived)
- * @param props the props
+ * @param props - the props
  * @returns the pill, a dash or nothing
  */
 export function ExceptionPill({ pill }: Readonly<ExceptionPillProps>) {

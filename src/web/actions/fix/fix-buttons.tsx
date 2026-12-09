@@ -16,7 +16,7 @@ interface FixButtonsProps {
 
 /**
  * The buttons of the fixes: the one that fixes everything, blue because it is the main one, only when both kinds of issue exist, then the two others
- * @param props the props
+ * @param props - the props
  * @returns the buttons
  */
 export function FixButtons({ hasFiles, hasGit, onAll, onFiles, onGit }: Readonly<FixButtonsProps>) {

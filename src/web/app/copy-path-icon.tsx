@@ -15,7 +15,7 @@ interface CopyPathIconProps {
 
 /**
  * A small icon button that copies a path to the clipboard, the icon turns into a check for a moment and a toast says it was copied
- * @param props the props
+ * @param props - the props
  * @returns the button
  */
 export function CopyPathIcon({ path, testId = 'copy-path-icon' }: Readonly<CopyPathIconProps>) {

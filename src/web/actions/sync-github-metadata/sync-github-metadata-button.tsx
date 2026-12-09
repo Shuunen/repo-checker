@@ -13,7 +13,7 @@ interface SyncGithubMetadataButtonProps {
 
 /**
  * The Sync infos action: the button opens a dialog that shows what the project and GitHub have now and the proposed description and homepage (the deployed website), in inputs the user can edit. What is confirmed is written on GitHub and in the project, and Sync is only possible when a value differs from what one of them has. The scan runs again after it worked
- * @param props the props
+ * @param props - the props
  * @returns the button and its dialog
  */
 export function SyncGithubMetadataButton({ project }: Readonly<SyncGithubMetadataButtonProps>) {

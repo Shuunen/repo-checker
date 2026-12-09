@@ -8,7 +8,7 @@ interface HealthFactsProps {
 
 /**
  * The facts about every project that need action apart from the severity: at risk, not cloned, pristine forks
- * @param props the props
+ * @param props - the props
  * @returns the line of facts
  */
 export function HealthFacts({ tiles }: Readonly<HealthFactsProps>) {

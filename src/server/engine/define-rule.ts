@@ -86,7 +86,7 @@ export interface Finding {
 /**
  * Define a rule. It returns the rule as is, it only exists so TypeScript infers the message ids and checks every `report` against `meta.messages`
  * @template MessageId the keys of `meta.messages`, inferred
- * @param rule the rule
+ * @param rule - the rule
  * @returns the same rule
  * @example
  * export const scriptsNoCi = defineRule({
@@ -102,8 +102,8 @@ export function defineRule<MessageId extends string>(rule: Rule<MessageId>) {
 
 /**
  * Fill the `{{placeholders}}` of a message, unknown placeholders are kept as they are
- * @param template the message with placeholders
- * @param data the values to put in
+ * @param template - the message with placeholders
+ * @param data - the values to put in
  * @returns the final message
  * @example formatMessage('{{name}} is {{size}}Ko', { name: 'a.js', size: 3 }) // 'a.js is 3Ko'
  */

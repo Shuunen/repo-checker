@@ -8,7 +8,7 @@ const files = ['knip.json', 'knip.jsonc', '.knip.json', '.knip.jsonc']
 
 /**
  * Find the knip schema that matches the installed major
- * @param spec the knip version range of the package.json
+ * @param spec - the knip version range of the package.json
  * @returns the schema url, undefined when the version is not a plain one
  */
 function schemaFor(spec: string | undefined) {
@@ -18,8 +18,8 @@ function schemaFor(spec: string | undefined) {
 
 /**
  * Find the knip config of the project
- * @param context the project context
- * @param context.files the project files reader
+ * @param context - the project context
+ * @param context.files - the project files reader
  * @returns the file and its text, undefined when there is none
  */
 async function readKnipConfig({ files: reader }: Readonly<Context>) {

@@ -38,10 +38,10 @@ export interface ScanHooks {
 
 /**
  * Scan a target: read the clones and the owner's repos, match them, then check each project, see `checkProjects`
- * @param options the options
- * @param hooks callbacks to follow the scan
- * @param hooks.onProject called as soon as each project is checked, for live output
- * @param hooks.onProgress receives a short line about what the scan is doing
+ * @param options - the options
+ * @param hooks - callbacks to follow the scan
+ * @param hooks.onProject - called as soon as each project is checked, for live output
+ * @param hooks.onProgress - receives a short line about what the scan is doing
  * @returns the owner compared with, whether the target is a single project, and one result per project sorted by name
  * @throws {Error} when gh fails after it answered who is logged in. Without gh, or logged out, the scan still runs on the local checks
  * @example const { projects } = await scan({ gh: ghCli, owner: undefined, rules, shouldFetch: true, target: process.cwd() })

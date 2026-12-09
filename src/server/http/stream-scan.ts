@@ -25,15 +25,15 @@ type SendEvent = (event: Readonly<ScanEvent>) => Promise<void>
 
 /**
  * Run a scan and send its events: progress lines and projects as they come, then done, or failed when the scan throws
- * @param runScan runs the scan
- * @param stream where the scan goes
- * @param stream.send sends one event
- * @param stream.shouldFetch run git fetch first
- * @param stream.shouldReuse reuse the results the server remembers
- * @param stream.ignored the rules the user ignored, left out of the projects
- * @param stream.isNitpick the nitpick mode the page asked for, undefined to keep the current one
- * @param stream.isNitpickNow tells if the nitpick rules run
- * @param stream.target the folder scanned
+ * @param runScan - runs the scan
+ * @param stream - where the scan goes
+ * @param stream.send - sends one event
+ * @param stream.shouldFetch - run git fetch first
+ * @param stream.shouldReuse - reuse the results the server remembers
+ * @param stream.ignored - the rules the user ignored, left out of the projects
+ * @param stream.isNitpick - the nitpick mode the page asked for, undefined to keep the current one
+ * @param stream.isNitpickNow - tells if the nitpick rules run
+ * @param stream.target - the folder scanned
  */
 export async function streamScan(
   runScan: ScanRunner,

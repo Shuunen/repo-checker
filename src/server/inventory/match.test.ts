@@ -3,8 +3,8 @@ import { matchProjects } from './match.ts'
 
 /**
  * Build a clean local clone
- * @param folderName the folder name
- * @param slug the GitHub slug of its origin
+ * @param folderName - the folder name
+ * @param slug - the GitHub slug of its origin
  * @returns the clone
  */
 function clone(folderName: string, slug: string | undefined): LocalClone {
@@ -26,7 +26,7 @@ function clone(folderName: string, slug: string | undefined): LocalClone {
 
 /**
  * Build a GitHub repo of Shuunen
- * @param name the repo name
+ * @param name - the repo name
  * @returns the repo
  */
 function repo(name: string): GithubRepo {

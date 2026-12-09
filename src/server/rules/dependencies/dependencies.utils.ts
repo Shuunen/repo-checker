@@ -16,12 +16,12 @@ interface ForbidDependencyOptions {
 
 /**
  * A rule that reports dependencies, in dependencies or devDependencies
- * @param options the options
- * @param options.id the check id
- * @param options.names the dependency names, any of them is reported
- * @param options.reason why it should go, or what to use instead
- * @param options.severity the severity
- * @param options.when only check when it returns true
+ * @param options - the options
+ * @param options.id - the check id
+ * @param options.names - the dependency names, any of them is reported
+ * @param options.reason - why it should go, or what to use instead
+ * @param options.severity - the severity
+ * @param options.when - only check when it returns true
  * @returns the rule
  */
 export function forbidDependency({ id, names, reason, severity, when = () => true }: Readonly<ForbidDependencyOptions>) {

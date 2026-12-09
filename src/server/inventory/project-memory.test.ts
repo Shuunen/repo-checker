@@ -8,7 +8,7 @@ import { createProjectMemory, fingerprintClone, pauseMs, remoteTtlMs } from './p
 
 /**
  * A checked project
- * @param local the clone of the project
+ * @param local - the clone of the project
  * @returns the result
  */
 function aResult(local: LocalClone | undefined): ProjectResult {
@@ -18,7 +18,7 @@ function aResult(local: LocalClone | undefined): ProjectResult {
 
 /**
  * A clone in a folder
- * @param folder the folder
+ * @param folder - the folder
  * @returns the clone
  */
 function aClone(folder: string): LocalClone {

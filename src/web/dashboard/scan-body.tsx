@@ -27,7 +27,7 @@ interface ScanBodyProps {
 
 /**
  * The page body: the failure when the scan stopped, otherwise the health bar and the table of the selected filter
- * @param props the props
+ * @param props - the props
  * @returns the body
  */
 export function ScanBody({ error, filterId, isScanning, onView, state, view }: Readonly<ScanBodyProps>) {

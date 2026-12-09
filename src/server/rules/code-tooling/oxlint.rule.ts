@@ -14,7 +14,7 @@ const baseConfig = { $schema: schema, categories: { correctness: 'error', ...Obj
 
 /**
  * Build the oxlint config to create, type aware for a TypeScript project
- * @param context the project context
+ * @param context - the project context
  * @returns the config text
  */
 function oxlintConfigContent(context: Readonly<Context>) {
@@ -25,8 +25,8 @@ function oxlintConfigContent(context: Readonly<Context>) {
 
 /**
  * Tell if the project uses oxlint
- * @param context the project context
- * @param context.pkg the package.json
+ * @param context - the project context
+ * @param context.pkg - the package.json
  * @returns true when it depends on oxlint
  */
 function usesOxlint({ pkg }: Readonly<Context>) {
@@ -35,8 +35,8 @@ function usesOxlint({ pkg }: Readonly<Context>) {
 
 /**
  * Tell if the project uses TypeScript
- * @param context the project context
- * @param context.pkg the package.json
+ * @param context - the project context
+ * @param context.pkg - the package.json
  * @returns true when it depends on typescript
  */
 function usesTypescript({ pkg }: Readonly<Context>) {
@@ -45,8 +45,8 @@ function usesTypescript({ pkg }: Readonly<Context>) {
 
 /**
  * Read the oxlint config of the project
- * @param context the project context
- * @param context.files the project files reader
+ * @param context - the project context
+ * @param context.files - the project files reader
  * @returns the file and its parsed config, undefined when there is none
  */
 async function readOxlintConfig({ files: reader }: Readonly<Context>) {
@@ -57,7 +57,7 @@ async function readOxlintConfig({ files: reader }: Readonly<Context>) {
 
 /**
  * Tell if a rule is turned off, alone or followed by options
- * @param setting the value in the config, like `'off'`
+ * @param setting - the value in the config, like `'off'`
  * @returns true when it is off
  */
 function isOff(setting: unknown) {
@@ -66,8 +66,8 @@ function isOff(setting: unknown) {
 
 /**
  * Tell if a rule is set with the error severity and a first option
- * @param setting the value in the config, like `['error', 'multi']`
- * @param option the expected first option, undefined to only check the severity
+ * @param setting - the value in the config, like `['error', 'multi']`
+ * @param option - the expected first option, undefined to only check the severity
  * @returns true when the setting has the error severity and the option
  */
 function isErrorWith(setting: unknown, option?: string) {
@@ -101,11 +101,11 @@ export const oxlintHouseRules = requireJsonValues({
 
 /**
  * Build a rule that asks for oxlint plugins
- * @param options the rule options
- * @param options.id the check id
- * @param options.severity the severity
- * @param options.wanted the plugins the project should enable
- * @param options.countOverrides true when a plugin enabled by an override, like vitest for the tests only, is enough
+ * @param options - the rule options
+ * @param options.id - the check id
+ * @param options.severity - the severity
+ * @param options.wanted - the plugins the project should enable
+ * @param options.countOverrides - true when a plugin enabled by an override, like vitest for the tests only, is enough
  * @returns the rule
  */
 function pluginsRule({ countOverrides = false, id, severity, wanted }: Readonly<{ countOverrides?: boolean; id: string; severity: 'info' | 'warning'; wanted: (context: Readonly<Context>) => string[] }>) {

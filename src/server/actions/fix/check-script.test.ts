@@ -5,7 +5,7 @@ import { realCheck } from './check-script.ts'
 
 /**
  * Create a folder with the given files
- * @param files the file names and their text
+ * @param files - the file names and their text
  * @returns the folder
  */
 async function makeFolder(files: Readonly<Record<string, string>>) {

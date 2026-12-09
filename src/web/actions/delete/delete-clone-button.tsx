@@ -15,7 +15,7 @@ interface DeleteCloneButtonProps {
 
 /**
  * The Delete clone action: the button opens a confirmation that first asks the server to prove again, with a fresh git fetch, that nothing would be lost, and lists the ignored files that would be. The delete only runs when it is confirmed. The scan runs again after it worked
- * @param props the props
+ * @param props - the props
  * @returns the button and its dialog
  */
 export function DeleteCloneButton({ project }: Readonly<DeleteCloneButtonProps>) {

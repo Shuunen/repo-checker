@@ -22,7 +22,7 @@ const preview: DiscardPreview = {
 
 /**
  * Open the project and the discard confirmation, once the server has answered the preview
- * @param request answers the scan request
+ * @param request - answers the scan request
  * @returns the scan request
  */
 async function openConfirmation(request = scanRequest(events)) {

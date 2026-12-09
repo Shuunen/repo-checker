@@ -20,8 +20,8 @@ interface CloneOptions {
 
 /**
  * Prove nothing is in the way: a folder of projects, no folder of that name yet
- * @param target the folder of projects
- * @param folder the folder the clone would create
+ * @param target - the folder of projects
+ * @param folder - the folder the clone would create
  * @returns the reason to refuse, undefined when the way is free
  */
 async function checkFolders(target: string, folder: string) {
@@ -33,8 +33,8 @@ async function checkFolders(target: string, folder: string) {
 
 /**
  * Prove the repo is still one the scan offers to clone: on GitHub, under the owner, not archived, a fork is fine
- * @param gh runs gh
- * @param slug `owner/name`
+ * @param gh - runs gh
+ * @param slug - `owner/name`
  * @returns the reason to refuse, undefined when the repo is still cloneable
  * @throws {Error} when gh fails for a reason other than a 404
  */
@@ -47,12 +47,12 @@ async function checkRepo(gh: GhRunner, slug: string) {
 
 /**
  * Prove the clone is still right, name first, then the folders, then GitHub
- * @param options what to clone and where
- * @param options.gh runs gh
- * @param options.name the repo name
- * @param options.runGit runs git
- * @param options.owner the GitHub owner
- * @param options.target the folder of projects
+ * @param options - what to clone and where
+ * @param options.gh - runs gh
+ * @param options.name - the repo name
+ * @param options.runGit - runs git
+ * @param options.owner - the GitHub owner
+ * @param options.target - the folder of projects
  * @returns the reason to refuse, undefined when everything holds
  * @throws {Error} when gh fails for a reason other than a 404
  */
@@ -62,11 +62,11 @@ async function refusal({ gh, name, owner, target }: Readonly<CloneOptions>) {
 
 /**
  * Clone a repo of the owner into the folder of projects, after proving again that the scan was right: the repo is still on GitHub, not archived, and no folder is in the way.  The clone is made by `git clone` over SSH (`git@github.com:owner/name.git`), always, like the other clones: it needs an SSH key known to GitHub, and the tool never sees a token
- * @param options what to clone and where
- * @param options.gh runs gh
- * @param options.name the repo name
- * @param options.owner the GitHub owner
- * @param options.target the folder of projects
+ * @param options - what to clone and where
+ * @param options.gh - runs gh
+ * @param options.name - the repo name
+ * @param options.owner - the GitHub owner
+ * @param options.target - the folder of projects
  * @returns the result, refused with the reason when the proof fails
  * @example const result = await cloneRepo({ gh: ghCli, name: 'finga', owner: 'Shuunen', target: '/home/me/projects' })
  */

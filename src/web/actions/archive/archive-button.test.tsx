@@ -5,8 +5,8 @@ import { renderApp } from '../../test/render-app.tsx'
 
 /**
  * The scan events of one project
- * @param project the project and what it overrides
- * @param findings the findings of the project
+ * @param project - the project and what it overrides
+ * @param findings - the findings of the project
  * @returns the events
  */
 function eventsOf(project: Parameters<typeof aProject>[2] = {}, findings: Parameters<typeof aProject>[1] = []): ScanEvent[] {

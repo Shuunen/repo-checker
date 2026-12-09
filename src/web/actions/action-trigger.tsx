@@ -13,7 +13,7 @@ interface ActionTriggerProps {
 
 /**
  * The button that opens the confirmation of an action, or nothing when the action was chosen in the Actions menu, which opens it at once
- * @param props the props
+ * @param props - the props
  * @returns the button
  */
 export function ActionTrigger({ children, onPress, testId }: Readonly<ActionTriggerProps>) {

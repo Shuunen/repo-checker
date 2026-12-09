@@ -20,7 +20,7 @@ interface FixAllDialogProps {
 
 /**
  * The confirmation before fixing everything: the plan of the git fixes, then the plan of the file fixes, with the auto commit toggle. Nothing changes until Fix all is pressed
- * @param props the props
+ * @param props - the props
  * @returns the dialog
  */
 export function FixAllDialog({ dialog, files, git, slug }: Readonly<FixAllDialogProps>) {

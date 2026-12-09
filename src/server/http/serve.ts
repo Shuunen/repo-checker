@@ -14,7 +14,7 @@ export type StartServer = (fetch: (request: Request) => Promise<Response> | Resp
 
 /**
  * Close a server, ending its open connections such as the scan stream
- * @param server the node server
+ * @param server - the node server
  * @returns resolves once closed
  */
 function closeServer(server: Readonly<ReturnType<typeof serve>>) {
@@ -27,8 +27,8 @@ function closeServer(server: Readonly<ReturnType<typeof serve>>) {
 
 /**
  * Start the HTTP server, on 127.0.0.1 only because its actions can delete things
- * @param fetch handles each request, like a Hono app's `fetch`
- * @param port the port, 0 picks a free one
+ * @param fetch - handles each request, like a Hono app's `fetch`
+ * @param port - the port, 0 picks a free one
  * @returns the running server
  * @throws {Error} when the port is taken
  * @example const { url } = await startServer(app.fetch, 4747)

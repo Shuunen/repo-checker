@@ -5,7 +5,7 @@ import { echoTasks, endTask, parseTask } from './tasks.utils.ts'
 
 /**
  * Tell if a command keeps running, like a watch mode, so an echo after it would never print
- * @param command the script command
+ * @param command - the script command
  * @returns true when it never ends by itself
  */
 function isWatching(command: string) {

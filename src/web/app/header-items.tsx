@@ -14,7 +14,7 @@ interface HeaderItemsProps {
 
 /**
  * The items of the Actions menu of the app bar: Rescan, Nitpick mode, Restart and About, then Shutdown apart in its own section
- * @param props the props
+ * @param props - the props
  * @returns the sections
  */
 export function HeaderItems({ isNitpick, isScanning }: Readonly<HeaderItemsProps>) {

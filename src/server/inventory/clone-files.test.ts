@@ -5,7 +5,7 @@ import { readCloneFiles } from './clone-files.ts'
 
 /**
  * Read the files of a clone made of the given files
- * @param files the files by name
+ * @param files - the files by name
  * @returns the facts
  */
 async function readWith(files: Readonly<Record<string, string>>) {

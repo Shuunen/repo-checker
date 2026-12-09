@@ -94,6 +94,8 @@
             "withinDescribe": "it"
           }
         ],
+        "vitest/padding-around-all": "off",
+        "vitest/padding-around-expect-groups": "off",
         "vitest/prefer-called-times": "off",
         "vitest/prefer-importing-vitest-globals": "off",
         "vitest/prefer-lowercase-title": "off",

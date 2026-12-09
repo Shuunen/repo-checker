@@ -23,8 +23,8 @@ interface BranchCheck {
 
 /**
  * Run `gh api` and keep the failure instead of throwing, so one failed call marks the fork as not verifiable
- * @param gh the gh runner
- * @param args the arguments after `api`
+ * @param gh - the gh runner
+ * @param args - the arguments after `api`
  * @returns the parsed output, or the failure with the endpoint and the gh error
  */
 async function tryApi<Value>(gh: GhRunner, args: readonly string[]): Promise<Attempt<Value>> {
@@ -35,11 +35,11 @@ async function tryApi<Value>(gh: GhRunner, args: readonly string[]): Promise<Att
 
 /**
  * Compare one branch of a fork with the parent's default branch, and count its open pull requests
- * @param gh the gh runner
- * @param target what to compare
- * @param target.branch the fork branch name
- * @param target.owner the fork owner login
- * @param target.parent the parent repo
+ * @param gh - the gh runner
+ * @param target - what to compare
+ * @param target.branch - the fork branch name
+ * @param target.owner - the fork owner login
+ * @param target.parent - the parent repo
  * @returns the comparison
  */
 async function checkBranch(gh: GhRunner, { branch, owner, parent }: Readonly<{ branch: string; owner: string; parent: ApiParent }>): Promise<BranchCheck> {
@@ -54,8 +54,8 @@ async function checkBranch(gh: GhRunner, { branch, owner, parent }: Readonly<{ b
 
 /**
  * Read how a fork compares with its parent: every branch against the parent's default branch, and the open pull requests
- * @param gh the gh runner
- * @param repo the fork
+ * @param gh - the gh runner
+ * @param repo - the fork
  * @returns the fork status, with every failed call in `failures`
  * @example const status = await readForkStatus(ghCli, fork)
  */
@@ -72,8 +72,8 @@ export async function readForkStatus(gh: GhRunner, repo: Readonly<GithubRepo>): 
 
 /**
  * Add the fork status to a project whose repo is a fork. Other projects are returned as they are
- * @param gh the gh runner
- * @param project the project
+ * @param gh - the gh runner
+ * @param project - the project
  * @returns the project, its fork repo with its `forkStatus`
  * @example const project = await addForkStatus(ghCli, fork)
  */

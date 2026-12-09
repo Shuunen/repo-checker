@@ -2,8 +2,8 @@ import { diffLinesOf } from './diff-lines.ts'
 
 /**
  * Drop the ids, they only exist to be keys
- * @param before the text now
- * @param after the text once fixed
+ * @param before - the text now
+ * @param after - the text once fixed
  * @returns the kind and the text of each line
  */
 function kinds(before: string, after: string) {

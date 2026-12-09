@@ -12,7 +12,7 @@ interface ListToolbarProps {
 
 /**
  * The toolbar above the table: a search field on the project name and how many of the projects of the filter are listed
- * @param props the props
+ * @param props - the props
  * @returns the toolbar
  */
 export function ListToolbar({ onSearch, search, shown, total }: Readonly<ListToolbarProps>) {

@@ -19,7 +19,7 @@ export interface Manifest {
 
 /**
  * Find the web manifests of a project, wherever git sees them. A browser extension manifest (`manifest_version`) and a file that is not a json object are not web manifests
- * @param files the reader of the project files
+ * @param files - the reader of the project files
  * @returns the manifests, in path order, none when the project has no web manifest
  * @example await findManifests(diskIo(folder)) // [{ file: 'public/manifest.json', content: { name: 'app' } }]
  */

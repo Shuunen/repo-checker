@@ -14,8 +14,8 @@ export interface FixFilesDialog extends ActionDialog<FixPreview> {
 
 /**
  * The dialog of the file fixes, with its auto commit toggle (on by default), the step the fix is in while it runs, and the output of the check that prevented the automatic commit, kept until the user closes the notice
- * @param name the repo name
- * @param rule only fix the findings of this rule, every fixable finding when left out
+ * @param name - the repo name
+ * @param rule - only fix the findings of this rule, every fixable finding when left out
  * @returns the dialog, and the notice of a prevented commit
  * @example const fix = useFixFiles('jozzo')
  */

@@ -12,14 +12,14 @@ export interface SingleProject {
 
 /**
  * The cache key of one project scanned alone
- * @param name the project name
+ * @param name - the project name
  * @returns the key
  */
 export const projectQueryKey = (name: string) => ['project', name]
 
 /**
  * Ask the server for one project as it is now
- * @param name the project name
+ * @param name - the project name
  * @returns the answer, a refusal when the server could not be asked or did not answer with JSON
  */
 export async function getRescan(name: string): Promise<RescanResult> {
@@ -29,8 +29,8 @@ export async function getRescan(name: string): Promise<RescanResult> {
 
 /**
  * One project as a query, so a reload on the project page does not wait for the scan of every project
- * @param name the project name
- * @param isEnabled false to not scan the project
+ * @param name - the project name
+ * @param isEnabled - false to not scan the project
  * @returns the query options
  * @example const { data } = useQuery(projectQuery('finga', true))
  */

@@ -8,7 +8,7 @@ const ignoreMs = 86_400_000
 
 /**
  * Run a test with a file in a folder that is removed after it
- * @param run the test
+ * @param run - the test
  */
 async function inFolder(run: (file: string) => Promise<void>) {
   const folder = await mkdtemp(path.join(tmpdir(), 'ignored-rules-'))

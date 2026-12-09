@@ -17,8 +17,8 @@ interface PostOptions {
 
 /**
  * Read one line of a stream of steps: tell the step, or give the result that ends the stream
- * @param line the JSON line
- * @param onStage called with the step
+ * @param line - the JSON line
+ * @param onStage - called with the step
  * @returns the result when the line is the last one
  */
 function readLine(line: string, onStage: ((stage: FixStage) => void) | undefined) {
@@ -29,7 +29,7 @@ function readLine(line: string, onStage: ((stage: FixStage) => void) | undefined
 
 /**
  * Read an answer made of one JSON
- * @param response the response
+ * @param response - the response
  * @returns the result, a refusal when the answer is not JSON
  */
 async function readJson(response: Response): Promise<ActionResult> {
@@ -39,8 +39,8 @@ async function readJson(response: Response): Promise<ActionResult> {
 
 /**
  * Read the answer of an action: one JSON, or the lines of a stream of steps that ends with the result
- * @param response the response
- * @param onStage called with each step the server enters
+ * @param response - the response
+ * @param onStage - called with each step the server enters
  * @returns the result
  */
 async function readResult(response: Response, onStage: ((stage: FixStage) => void) | undefined) {
@@ -65,14 +65,14 @@ async function readResult(response: Response, onStage: ((stage: FixStage) => voi
 
 /**
  * Ask the server to run an action on a project. The `x-repo-check` header is required by the server for any request that changes something
- * @param name the repo name
- * @param action the action
- * @param options the optional parts
- * @param options.body what the server needs to run the action, sent as JSON
- * @param options.fingerprint the fingerprint of the list the user confirmed, for the actions that throw something away
- * @param options.isCommit true to ask the server to commit what the action wrote
- * @param options.onStage called with each step the server enters
- * @param options.rule only fix the findings of this rule
+ * @param name - the repo name
+ * @param action - the action
+ * @param options - the optional parts
+ * @param options.body - what the server needs to run the action, sent as JSON
+ * @param options.fingerprint - the fingerprint of the list the user confirmed, for the actions that throw something away
+ * @param options.isCommit - true to ask the server to commit what the action wrote
+ * @param options.onStage - called with each step the server enters
+ * @param options.rule - only fix the findings of this rule
  * @returns why the automatic commit was prevented when it was, nothing otherwise, when the action worked
  * @throws {Error} with the reason when the server refused it or it failed
  * @example await postAction('finga', 'clone')
@@ -91,8 +91,8 @@ export async function postAction(name: string, action: PostedAction, { body, fin
 
 /**
  * What the toast says once an action worked
- * @param action the action
- * @param name the repo name
+ * @param action - the action
+ * @param name - the repo name
  * @returns the message
  * @example doneMessage('clone', 'finga') // 'Cloned finga'
  */

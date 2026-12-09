@@ -28,7 +28,7 @@ async function makeTarget() {
 
 /**
  * Preview the plan of a clone
- * @param clone the clone
+ * @param clone - the clone
  * @returns the preview
  */
 async function previewOf(clone: LocalClone) {
@@ -37,7 +37,7 @@ async function previewOf(clone: LocalClone) {
 
 /**
  * The fingerprint of the plan of a clone
- * @param clone the clone
+ * @param clone - the clone
  * @returns the fingerprint
  */
 async function fingerprintOf(clone: LocalClone) {
@@ -47,9 +47,9 @@ async function fingerprintOf(clone: LocalClone) {
 
 /**
  * Fix a clone with the fingerprint of its own preview
- * @param clone the clone
- * @param runGit runs git
- * @param fingerprint the fingerprint to send, the one of the preview by default
+ * @param clone - the clone
+ * @param runGit - runs git
+ * @param fingerprint - the fingerprint to send, the one of the preview by default
  * @returns the result
  */
 async function fixOf(clone: LocalClone, runGit: ReturnType<typeof fakeGit>, fingerprint?: string) {

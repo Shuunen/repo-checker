@@ -10,8 +10,8 @@ const minLineWidth = 80
 
 /**
  * Tell if the project uses Biome
- * @param context the project context
- * @param context.pkg the package.json
+ * @param context - the project context
+ * @param context.pkg - the package.json
  * @returns true when it depends on @biomejs/biome
  */
 function usesBiome({ pkg }: Readonly<Context>) {
@@ -20,7 +20,7 @@ function usesBiome({ pkg }: Readonly<Context>) {
 
 /**
  * Read and parse the Biome config, in a rule whose appliesTo guarantees it exists
- * @param context the project context
+ * @param context - the project context
  * @returns the file name and the parsed config
  */
 async function readBiome(context: Readonly<Context>) {
@@ -32,7 +32,7 @@ async function readBiome(context: Readonly<Context>) {
 
 /**
  * Tell if the project uses Biome and has its config
- * @param context the project context
+ * @param context - the project context
  * @returns true when the content rules apply
  */
 async function hasBiomeConfig(context: Readonly<Context>) {

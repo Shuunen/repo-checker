@@ -10,7 +10,7 @@ interface GitListProps {
 
 /**
  * A list of what the git fixes delete, nothing when there is none
- * @param props the props
+ * @param props - the props
  * @returns the list, or nothing
  */
 export function GitList({ items, testId, title }: Readonly<GitListProps>) {

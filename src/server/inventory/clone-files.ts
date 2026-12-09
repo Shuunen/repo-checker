@@ -18,8 +18,8 @@ interface CloneFiles {
 
 /**
  * Read a text file
- * @param folder the clone folder
- * @param file the file, relative to the folder
+ * @param folder - the clone folder
+ * @param file - the file, relative to the folder
  * @returns the text, undefined when the file cannot be read
  */
 function readText(folder: string, file: string) {
@@ -28,7 +28,7 @@ function readText(folder: string, file: string) {
 
 /**
  * Read the version of a package.json text
- * @param text the text, undefined when there is no file
+ * @param text - the text, undefined when there is no file
  * @returns the version, undefined when there is none
  */
 function versionOf(text: string | undefined) {
@@ -41,7 +41,7 @@ function versionOf(text: string | undefined) {
 
 /**
  * Read the facts of a clone that live in its files: the package.json and the vite config
- * @param folder the clone folder
+ * @param folder - the clone folder
  * @returns the facts
  * @example const { packageVersion } = await readCloneFiles('/projects/app') // '1.2.0'
  */

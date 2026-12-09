@@ -18,11 +18,11 @@ export interface SplitRules {
 
 /**
  * Check one project: project rules always, file rules only on a usable clone of the owner
- * @param project the project
- * @param rules the rules split by flavor
- * @param rules.fileRules run on usable clones of the owner
- * @param rules.projectRules run on every project
- * @param siblings every project of the scan, for the rules that compare projects, none when the project is checked alone
+ * @param project - the project
+ * @param rules - the rules split by flavor
+ * @param rules.fileRules - run on usable clones of the owner
+ * @param rules.projectRules - run on every project
+ * @param siblings - every project of the scan, for the rules that compare projects, none when the project is checked alone
  * @returns the findings and the rule outcomes, project rules first. File rules that cannot run are not listed
  */
 export async function checkOne(project: Readonly<Project>, { fileRules, projectRules }: Readonly<SplitRules>, siblings: readonly Project[] = []): Promise<CheckResult> {
@@ -36,8 +36,8 @@ export async function checkOne(project: Readonly<Project>, { fileRules, projectR
 
 /**
  * The result of a project whose checks threw: one error finding says so, so the rest of the scan goes on and the page shows what failed
- * @param project the project
- * @param error what was thrown
+ * @param project - the project
+ * @param error - what was thrown
  * @returns the result
  */
 export function failedResult(project: Readonly<Project>, error: unknown): ProjectResult {

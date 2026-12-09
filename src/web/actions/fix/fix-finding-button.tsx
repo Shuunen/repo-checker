@@ -13,7 +13,7 @@ interface FixFindingButtonProps {
 
 /**
  * The button that fixes a single finding, shown when hovering it: it opens the same diff dialog as the fixes of the whole project, limited to the files that finding changes, and the same toast says it worked
- * @param props the props
+ * @param props - the props
  * @returns the button, its dialog and the notice of a prevented commit
  */
 export function FixFindingButton({ projectName, ruleId }: Readonly<FixFindingButtonProps>) {

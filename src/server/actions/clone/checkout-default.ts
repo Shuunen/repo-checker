@@ -6,13 +6,13 @@ import { checkFolderOfProjects, requireCloneOf } from '../guards.ts'
 
 /**
  * Check out the default branch of GitHub in the clone of a repo, after proving again that the scan was right: the repo is still there and not archived, the clone is usable, still on another branch, and holds no uncommitted file. Nothing is created or thrown away, git only moves HEAD, and refuses itself if the branch cannot be reached
- * @param options what to check out
- * @param options.gh runs gh
- * @param options.git how the clones are read
- * @param options.name the repo name
- * @param options.owner the GitHub owner
- * @param options.runGit runs git in a folder, the real git by default
- * @param options.target the folder of projects
+ * @param options - what to check out
+ * @param options.gh - runs gh
+ * @param options.git - how the clones are read
+ * @param options.name - the repo name
+ * @param options.owner - the GitHub owner
+ * @param options.runGit - runs git in a folder, the real git by default
+ * @param options.target - the folder of projects
  * @returns the result, refused with the reason when the proof fails
  * @example const result = await checkoutDefault({ gh: ghCli, git: realGit, name: 'finga', owner: 'Shuunen', target })
  */

@@ -12,7 +12,7 @@ interface FixGitBodyProps {
 
 /**
  * What the git fixes would do: the plan is being redone, it is refused with its reason, or the pull, the branches moved forward, the stashes dropped and the branches deleted
- * @param props the props
+ * @param props - the props
  * @returns the body
  */
 export function FixGitBody({ dialog }: Readonly<FixGitBodyProps>) {

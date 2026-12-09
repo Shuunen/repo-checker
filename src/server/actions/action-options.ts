@@ -36,15 +36,15 @@ export const realGit: GitReaders = { listClones, readClone }
 
 /**
  * Run git with a fixed binary and an argument array, never a shell string, the default `runGit` of every action
- * @param args the git arguments
- * @param cwd the folder to run it in
+ * @param args - the git arguments
+ * @param cwd - the folder to run it in
  * @returns the outcome, it never throws
  */
 export const realRunGit: GitRunner = (args, cwd) => run('git', args, cwd)
 
 /**
  * Check the name the page asked for is a plain repo name before any action uses it, so it can never walk out of the folder of projects. The routes refuse such a name first, this is the last line
- * @param name the name asked for
+ * @param name - the name asked for
  * @returns the same name
  * @throws {Error} when it is a path, `.`, `..` or empty
  * @example const name = repoNameOf('finga')

@@ -4,7 +4,7 @@ import { listIgnoredFiles } from './ignored-files.ts'
 
 /**
  * List what the clone holds that exists nowhere else, so the confirmation can say what is lost for good
- * @param clone the clone
+ * @param clone - the clone
  * @returns one sentence per kind of unsaved work, empty for a clean clone
  */
 function unsavedOf(clone: Readonly<LocalClone>) {
@@ -26,7 +26,7 @@ const problemLosses = {
 
 /**
  * Say what a delete of the clone loses for good: the files git ignores and the unsaved work. A folder that cannot be compared with GitHub loses everything it holds, the preview says so
- * @param clone the clone
+ * @param clone - the clone
  * @returns the path, the ignored files (none to list when git cannot list them) and the unsaved work
  */
 export async function lostWith(clone: Readonly<LocalClone>) {

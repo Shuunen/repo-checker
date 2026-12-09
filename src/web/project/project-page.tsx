@@ -18,7 +18,7 @@ interface ProjectPageProps {
 
 /**
  * The page of one project, with a link back to the list. Under it the project, watched for changes while it is open, or why it is not there: the scan failed, it is still looking, or the scan has no such project
- * @param props the props
+ * @param props - the props
  * @returns the main element
  */
 export function ProjectPage({ error, isScanning, name, state }: Readonly<ProjectPageProps>) {

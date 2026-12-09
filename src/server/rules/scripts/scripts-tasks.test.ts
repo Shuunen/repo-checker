@@ -4,7 +4,7 @@ import { taskScript } from './tasks.utils.ts'
 
 /**
  * Build a scripts section, keys sorted like the fixer keeps them
- * @param entries the task names and their script
+ * @param entries - the task names and their script
  * @returns the scripts
  */
 function sorted(entries: Record<string, string>) {

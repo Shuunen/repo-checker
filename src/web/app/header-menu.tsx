@@ -7,8 +7,8 @@ import { useShutdown } from './use-shutdown.ts'
 
 /**
  * What the trigger says: Actions, or why the page cannot work
- * @param isRestarting true while the server restarts
- * @param isStopped true once the server was asked to stop
+ * @param isRestarting - true while the server restarts
+ * @param isStopped - true once the server was asked to stop
  * @returns the label
  */
 function triggerLabel(isRestarting: boolean, isStopped: boolean) {
@@ -29,7 +29,7 @@ interface HeaderMenuProps {
 
 /**
  * The Actions menu of the app bar: Rescan, the Nitpick mode toggle, Restart and About (a dialog with the build mark), then Shutdown apart in its own section. Restart and Shutdown ask the server to start again or to stop, so the trigger says Restarting… or Stopped while the page cannot work
- * @param props the props
+ * @param props - the props
  * @returns the trigger and the menu
  */
 export function HeaderMenu({ isNitpick, isScanning, onNitpick, onRescan }: Readonly<HeaderMenuProps>) {

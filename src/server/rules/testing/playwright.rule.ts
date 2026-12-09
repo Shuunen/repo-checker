@@ -7,8 +7,8 @@ const configFiles = ['playwright.config.ts', 'playwright.config.mts', 'playwrigh
 
 /**
  * Tell if the project runs Playwright tests
- * @param context the project context
- * @param context.pkg the package.json
+ * @param context - the project context
+ * @param context.pkg - the package.json
  * @returns true when it depends on `@playwright/test`
  */
 function usesPlaywright({ pkg }: Readonly<{ pkg: Parameters<typeof hasDependency>[0] }>) {

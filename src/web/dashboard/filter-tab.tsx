@@ -17,7 +17,7 @@ interface FilterTabProps {
 
 /**
  * One filter tab: the filter label and how many projects it holds
- * @param props the props
+ * @param props - the props
  * @returns the tab
  */
 export function FilterTab({ count, id, isActive, label, onSelect }: Readonly<FilterTabProps>) {

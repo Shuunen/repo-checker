@@ -44,8 +44,8 @@ type Prepare = (project: Readonly<Project>) => Promise<Project>
 
 /**
  * Give a project its clone read again with a fresh fetch, when it has a usable one and fetching is on
- * @param project the project
- * @param refresh reads a clone again with a fetch, undefined when fetching is off
+ * @param project - the project
+ * @param refresh - reads a clone again with a fetch, undefined when fetching is off
  * @returns the project, with its fresh clone
  */
 async function withFreshClone(project: Readonly<Project>, refresh: CheckProjectsOptions['refresh']): Promise<Project> {
@@ -56,11 +56,11 @@ async function withFreshClone(project: Readonly<Project>, refresh: CheckProjects
 
 /**
  * Prepare and check one project, a failure of either becomes a result instead of an exception
- * @param project the project
- * @param prepare gets the project ready
- * @param setup what the checks need
- * @param setup.rules the rules split by flavor
- * @param setup.siblings every project of the scan
+ * @param project - the project
+ * @param prepare - gets the project ready
+ * @param setup - what the checks need
+ * @param setup.rules - the rules split by flavor
+ * @param setup.siblings - every project of the scan
  * @returns the result
  */
 async function checkSafely(project: Readonly<Project>, prepare: Prepare, { rules, siblings }: Readonly<{ rules: SplitRules; siblings: readonly Project[] }>): Promise<ProjectResult> {
@@ -75,15 +75,15 @@ async function checkSafely(project: Readonly<Project>, prepare: Prepare, { rules
 
 /**
  * Check the matched projects. A fork is first compared with its parent, the slowest part of a scan, so the other projects are checked meanwhile and reach `onProject` within about a second
- * @param projects the matched projects
- * @param options what checking needs
- * @param options.gh runs gh
- * @param options.memory remembers the results between scans
- * @param options.onProject called as soon as each project is checked
- * @param options.onProgress receives a short line about what is done
- * @param options.refresh reads a clone again with a fetch right before its check, undefined without fetch
- * @param options.rules the rules split by flavor
- * @param options.shouldReuse false to check every project even when the memory holds its result
+ * @param projects - the matched projects
+ * @param options - what checking needs
+ * @param options.gh - runs gh
+ * @param options.memory - remembers the results between scans
+ * @param options.onProject - called as soon as each project is checked
+ * @param options.onProgress - receives a short line about what is done
+ * @param options.refresh - reads a clone again with a fetch right before its check, undefined without fetch
+ * @param options.rules - the rules split by flavor
+ * @param options.shouldReuse - false to check every project even when the memory holds its result
  * @returns one result per project, sorted by name. A project whose checks throw (a malformed file, a gh failure on one fork) gets a `checks-failed` error finding, it never fails the scan
  * @example const results = await checkProjects(matchProjects(clones, repos, owner), { gh: ghCli, onProject: console.log, onProgress: console.log, rules })
  */

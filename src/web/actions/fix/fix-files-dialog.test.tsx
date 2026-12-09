@@ -26,7 +26,7 @@ const preview: FixPreview = {
 
 /**
  * Open the project and the fix dialog, once the server has planned the fixes
- * @param request answers the scan request
+ * @param request - answers the scan request
  * @returns the scan request
  */
 async function openConfirmation(request = scanRequest(events())) {

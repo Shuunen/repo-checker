@@ -75,7 +75,7 @@ export const convexTypes = ' && tsc -p convex/tsconfig.json'
 
 /**
  * Split a task into its command and its failure hint
- * @param script the script text
+ * @param script - the script text
  * @returns the command, and the hint when there is one
  * @example parseTask('oxfmt --check && echo lint:format completed successfully') // { command: 'oxfmt --check', hint: undefined }
  */
@@ -87,9 +87,9 @@ export function parseTask(script: string): ParsedTask {
 
 /**
  * Write a task the agreed way: the command, then the echo, then the hint that points to the fix task when there is one
- * @param task the task name
- * @param command what the task runs
- * @param hint the hint the script already has, kept when it points to the fix task
+ * @param task - the task name
+ * @param command - what the task runs
+ * @param hint - the hint the script already has, kept when it points to the fix task
  * @returns the script text
  * @example taskScript('lint:format', 'oxfmt --check') // 'oxfmt --check && echo lint:format completed successfully || (echo Please run pnpm run lint:format:fix to format the code && exit 1)'
  */
@@ -102,8 +102,8 @@ export function taskScript(task: string, command: string, hint?: string) {
 
 /**
  * Rewrite a script the agreed way, keeping its command and its hint
- * @param task the task name
- * @param script the script text
+ * @param task - the task name
+ * @param script - the script text
  * @returns the script text, the same when it already follows the shape
  * @example endTask('lint:types', 'tsc -p tsconfig.app.json') // 'tsc -p tsconfig.app.json && echo lint:types completed successfully'
  */
@@ -114,8 +114,8 @@ export function endTask(task: string, script: string) {
 
 /**
  * List the tsconfig files `lint:types` must check: every `tsconfig.<name>.json` of the root, or `tsconfig.json` when there is no other
- * @param context the project context
- * @param context.files the project files reader
+ * @param context - the project context
+ * @param context.files - the project files reader
  * @returns the file names, sorted, empty when the project has no tsconfig
  */
 async function tsconfigFiles({ files }: Readonly<Context>) {
@@ -127,8 +127,8 @@ async function tsconfigFiles({ files }: Readonly<Context>) {
 
 /**
  * Get the commands a task may run
- * @param context the project context
- * @param task the task name
+ * @param context - the project context
+ * @param task - the task name
  * @returns the accepted commands, the first one is the one to write, empty when there is no opinion on this task
  * @example await taskCommands(context, 'up:deps') // ['pnpm update --recursive --latest']
  */
@@ -150,10 +150,10 @@ const coreTasks = ['lint', 'lint:format', 'lint:format:fix', 'lint:install', 'li
 
 /**
  * List the tasks a project must have: the core ones, plus the ones its tools bring. The Vite tasks are for a web app: Vite and an index.html
- * @param context the project context
- * @param context.files the project files reader
- * @param context.flags the project flags
- * @param context.pkg the package.json
+ * @param context - the project context
+ * @param context.files - the project files reader
+ * @param context.flags - the project flags
+ * @param context.pkg - the package.json
  * @returns the task names
  * @example await requiredTasks(context) // the core tasks, test:ui with Vitest, test:e2e with Playwright
  */
@@ -174,8 +174,8 @@ const keptNames = /^(?:build|check$|dev$|post|pre|test)/u
 
 /**
  * Tell if a script runs a tool that an agreed lint task already runs, so the script is a leftover
- * @param name the script name
- * @param script the script text
+ * @param name - the script name
+ * @param script - the script text
  * @returns the agreed tasks to use instead, undefined when it is not a leftover
  * @example duplicateOf('lint:tsc', 'tsc --noEmit && echo lint:tsc success') // 'lint:types'
  */
@@ -187,8 +187,8 @@ export function duplicateOf(name: string, script: string) {
 
 /**
  * Remove the calls to a deleted script from another script: the `pnpm <name>` steps, and the name in a `turbo run`
- * @param script the script text
- * @param name the deleted script name
+ * @param script - the script text
+ * @param name - the deleted script name
  * @returns the script text without the calls
  * @example dropReferences('pnpm lint:tsc && pnpm lint:format', 'lint:tsc') // 'pnpm lint:format'
  */
@@ -210,7 +210,7 @@ export function dropReferences(script: string, name: string) {
 
 /**
  * List the tasks a script runs: the tasks of its `turbo run` and the `pnpm <task>` steps
- * @param command the script command
+ * @param command - the script command
  * @returns the task names
  * @example stepNames('pnpm lint:tsc && turbo run lint:knip lint:format') // ['lint:tsc', 'lint:knip', 'lint:format']
  */
@@ -231,7 +231,7 @@ const agreedLintTasks = new Set([...lintTasks, 'lint:format:fix', 'lint:issues:f
 
 /**
  * List the project's own lint tasks that `check` runs, like `lint:sources`: a created `lint` script must run them too
- * @param scripts the scripts
+ * @param scripts - the scripts
  * @returns the task names, only the scripts that exist and are not leftovers
  * @example customLintTasks({ check: 'turbo run lint:types lint:sources', 'lint:sources': 'bun lint.ts' }) // ['lint:sources']
  */
@@ -241,7 +241,7 @@ function customLintTasks(scripts: Readonly<Record<string, string>>) {
 
 /**
  * Get the `turbo run` command of a created `lint` script: the agreed lint tasks, then the project's own
- * @param scripts the scripts
+ * @param scripts - the scripts
  * @returns the command
  * @example lintCommand({}) // 'turbo run lint:install lint:types lint:knip lint:format lint:issues lint:repo'
  */
@@ -251,8 +251,8 @@ function lintCommand(scripts: Readonly<Record<string, string>>) {
 
 /**
  * Get the command to write when a task is missing
- * @param context the project context
- * @param task the task name
+ * @param context - the project context
+ * @param task - the task name
  * @returns the command, undefined when it cannot be known or its tool is not installed
  */
 export async function missingCommand(context: Readonly<Context>, task: string) {
@@ -268,8 +268,8 @@ const viteExamples: Readonly<Record<string, string>> = { build: 'turbo run build
 
 /**
  * Get the script to show as an example when a task is missing, even when the fix cannot write it
- * @param context the project context
- * @param task the task name
+ * @param context - the project context
+ * @param task - the task name
  * @returns the whole script, with its echo
  * @example await exampleScript(context, 'lint:knip') // 'knip && echo lint:knip completed successfully'
  */

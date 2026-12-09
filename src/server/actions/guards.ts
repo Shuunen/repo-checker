@@ -9,7 +9,7 @@ const repoName = /^[\w.-]+$/u
 
 /**
  * Tell if a name is a plain repo name, so it can never walk out of the folder of projects
- * @param name the name asked for
+ * @param name - the name asked for
  * @returns true for a repo name, false for a path, `.`, `..` or an empty name
  * @example isRepoName('../x') // false
  */
@@ -19,7 +19,7 @@ export function isRepoName(name: string) {
 
 /**
  * Tell if a path exists
- * @param file the path
+ * @param file - the path
  * @returns true when it exists
  */
 export async function exists(file: string) {
@@ -28,7 +28,7 @@ export async function exists(file: string) {
 
 /**
  * Prove the target is a folder of projects: an action never runs when the target is itself a git repo (single project mode)
- * @param target the folder
+ * @param target - the folder
  * @returns the reason to refuse, undefined when it is a folder of projects
  */
 export async function checkFolderOfProjects(target: string) {
@@ -37,12 +37,12 @@ export async function checkFolderOfProjects(target: string) {
 
 /**
  * Find the clone of a repo in the folder of projects, if there is one, then read it. Only the origin of the other clones is read, not their git state, so it stays fast with many clones
- * @param where where the clones are
- * @param where.git how the clones are read
- * @param where.target the folder of projects
- * @param slug the `owner/name` of the repo, lowercase like `clone.slug`
- * @param options how to read the clone found
- * @param options.shouldFetch run `git fetch --prune` in it first
+ * @param where - where the clones are
+ * @param where.git - how the clones are read
+ * @param where.target - the folder of projects
+ * @param slug - the `owner/name` of the repo, lowercase like `clone.slug`
+ * @param options - how to read the clone found
+ * @param options.shouldFetch - run `git fetch --prune` in it first
  * @returns the clone, undefined when the repo is not cloned, or the reason to refuse when it is cloned more than once
  * @example const found = await findCloneOf({ git: realGit, target: '/projects' }, 'shuunen/finga', { shouldFetch: true })
  */
@@ -56,12 +56,12 @@ export async function findCloneOf({ git, target }: Readonly<{ git: GitReaders; t
 
 /**
  * Find the one clone of a repo in the folder of projects and read it, see `findCloneOf`
- * @param where where the clones are
- * @param where.git how the clones are read
- * @param where.target the folder of projects
- * @param slug the `owner/name` of the repo, lowercase like `clone.slug`
- * @param options how to read the clone found
- * @param options.shouldFetch run `git fetch --prune` in it first
+ * @param where - where the clones are
+ * @param where.git - how the clones are read
+ * @param where.target - the folder of projects
+ * @param slug - the `owner/name` of the repo, lowercase like `clone.slug`
+ * @param options - how to read the clone found
+ * @param options.shouldFetch - run `git fetch --prune` in it first
  * @returns the clone, or the reason to refuse when there is none or more than one
  * @example const found = await requireCloneOf({ git: realGit, target: '/projects' }, 'shuunen/finga', { shouldFetch: false })
  */

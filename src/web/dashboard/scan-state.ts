@@ -29,7 +29,7 @@ const totalPattern = /^checking (?<count>\d+) projects?/u
 
 /**
  * Read how many projects a progress line says the scan checks
- * @param line the progress line
+ * @param line - the progress line
  * @returns the count, undefined when the line says something else
  * @example readTotal('checking 59 projects') // 59
  */
@@ -40,8 +40,8 @@ export function readTotal(line: string) {
 
 /**
  * Apply one scan event to the state
- * @param state the state so far
- * @param event the event
+ * @param state - the state so far
+ * @param event - the event
  * @returns the new state
  */
 export function reduceScan(state: Readonly<ScanState>, event: Readonly<ScanEvent>): ScanState {
@@ -57,7 +57,7 @@ const second = 1000
 
 /**
  * Describe the progress of a running scan: how many projects are checked out of the total once known, otherwise the last progress line
- * @param state the scan state
+ * @param state - the scan state
  * @returns the progress, like `checking 34 of 59 projects…`
  */
 function describeProgress(state: Readonly<ScanState>) {
@@ -66,8 +66,8 @@ function describeProgress(state: Readonly<ScanState>) {
 
 /**
  * Describe the scan in one line: the target and the owner, then the progress while it runs or its duration once done
- * @param state the scan state
- * @param isScanning true while the stream is open
+ * @param state - the scan state
+ * @param isScanning - true while the stream is open
  * @returns the line, like `~/Projects · Shuunen · scanned in 8.3s`
  */
 export function describeScan(state: Readonly<ScanState>, isScanning: boolean) {
@@ -77,9 +77,9 @@ export function describeScan(state: Readonly<ScanState>, isScanning: boolean) {
 
 /**
  * Put a project, scanned again after an action, in place of its old entry, or remove it when it is gone. A project the scan did not have yet is added
- * @param state the scan state
- * @param name the project name
- * @param project the project as it is now, undefined when it is gone
+ * @param state - the scan state
+ * @param name - the project name
+ * @param project - the project as it is now, undefined when it is gone
  * @returns the new state, the other projects untouched
  * @example replaceProject(state, 'finga', rescanned)
  */

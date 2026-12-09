@@ -4,11 +4,11 @@ import type { ActionOptions } from '../action-options.ts'
 
 /**
  * Set the archived flag of the repo on GitHub, after proving again that it is still there, still the same repo and not in that state already. Nothing is deleted. The repo is read back from GitHub to be sure a call that said ok did something
- * @param options what to change
- * @param options.gh runs gh
- * @param options.name the repo name
- * @param options.owner the GitHub owner
- * @param isArchived the value to set
+ * @param options - what to change
+ * @param options.gh - runs gh
+ * @param options.name - the repo name
+ * @param options.owner - the GitHub owner
+ * @param isArchived - the value to set
  * @returns the result, refused with the reason when the proof fails
  */
 function setArchived({ gh, name, owner }: Readonly<ActionOptions>, isArchived: boolean): Promise<ActionResult> {
@@ -28,7 +28,7 @@ function setArchived({ gh, name, owner }: Readonly<ActionOptions>, isArchived: b
 
 /**
  * Archive the repo on GitHub, after proving again that it is still there, writable and the same repo. Nothing is deleted, it can be unarchived
- * @param options what to archive
+ * @param options - what to archive
  * @returns the result, refused with the reason when the proof fails
  * @example const result = await archiveRepo({ gh: ghCli, git: realGit, name: 'old-thing', owner: 'Shuunen', target })
  */
@@ -38,7 +38,7 @@ export function archiveRepo(options: Readonly<ActionOptions>) {
 
 /**
  * Unarchive the repo on GitHub, after proving again that it is still there, archived and the same repo
- * @param options what to unarchive
+ * @param options - what to unarchive
  * @returns the result, refused with the reason when the proof fails
  * @example const result = await unarchiveRepo({ gh: ghCli, git: realGit, name: 'old-thing', owner: 'Shuunen', target })
  */

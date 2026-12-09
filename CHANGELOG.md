@@ -10,6 +10,9 @@
 
 ### Changed
 
+- Update the dependencies, pnpm to 12.28.0 and Node to 26.15.0.
+- Turn off the oxlint `vitest/padding-around-all` and `vitest/padding-around-expect-groups` rules and put a hyphen before the `@param` descriptions.
+- Override `glob` and `minimatch` under vite-plugin-pwa to fix 4 moderate advisories.
 - Update `hono` to 5.
 - `manifest-icons` wants exactly the 4 icons made by `build:assets`.
 - `pristine-fork` is a nitpick check.

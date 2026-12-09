@@ -10,7 +10,7 @@ interface CommitBlockedDialogProps {
 
 /**
  * Tells that the automatic commit was prevented because the `check` script of the project failed: the fixes stay in the files for the user to look at
- * @param props the props
+ * @param props - the props
  * @returns the dialog
  */
 export function CommitBlockedDialog({ onClose, output }: Readonly<CommitBlockedDialogProps>) {

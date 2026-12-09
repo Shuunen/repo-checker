@@ -7,7 +7,7 @@ export type GhRunner = (args: readonly string[]) => Promise<ShellResult>
 
 /**
  * The real `gh` CLI, it holds the token, the tool never sees it
- * @param args the gh arguments
+ * @param args - the gh arguments
  * @returns the outcome
  */
 export const ghCli: GhRunner = args => run('gh', args)
@@ -42,8 +42,8 @@ interface ApiRepo {
 
 /**
  * Run `gh api` and parse its JSON output
- * @param gh the gh runner
- * @param args the arguments after `api`
+ * @param gh - the gh runner
+ * @param args - the arguments after `api`
  * @returns the parsed output
  * @throws {Error} when gh fails, with its error output, for example when it is not installed or not logged in
  */
@@ -55,7 +55,7 @@ async function ghApi(gh: GhRunner, args: readonly string[]) {
 
 /**
  * Get the login of the account `gh` is authenticated with
- * @param gh the gh runner
+ * @param gh - the gh runner
  * @returns the login
  * @throws {Error} when gh fails
  */
@@ -66,7 +66,7 @@ export async function getLogin(gh: GhRunner) {
 
 /**
  * Read the login once and keep it, a failure is not kept so the next call asks again
- * @param gh the gh runner
+ * @param gh - the gh runner
  * @returns a function giving the login
  * @example const login = await createLoginReader(gh)()
  */
@@ -87,7 +87,7 @@ export function createLoginReader(gh: GhRunner) {
 
 /**
  * Tell if a protection of the repo is on
- * @param status what GitHub says of it
+ * @param status - what GitHub says of it
  * @returns true when enabled, false when disabled, undefined when GitHub did not say
  */
 function isEnabled(status: Readonly<ApiStatus> | undefined) {
@@ -96,7 +96,7 @@ function isEnabled(status: Readonly<ApiStatus> | undefined) {
 
 /**
  * Keep the settings of an API repo, the list of repos shows none of them, and a repo the account does not administer neither
- * @param repo the API repo
+ * @param repo - the API repo
  * @returns the settings, undefined when GitHub did not show them
  */
 function settingsOf(repo: Readonly<ApiRepo>): RepoSettings | undefined {
@@ -113,7 +113,7 @@ function settingsOf(repo: Readonly<ApiRepo>): RepoSettings | undefined {
 
 /**
  * Keep what the scan needs from an API repo
- * @param repo the API repo
+ * @param repo - the API repo
  * @returns the repo
  */
 function toRepo(repo: Readonly<ApiRepo>): GithubRepo {
@@ -142,9 +142,9 @@ function toRepo(repo: Readonly<ApiRepo>): GithubRepo {
 
 /**
  * List every repo of an owner, private ones included when the owner is the authenticated account
- * @param gh the gh runner
- * @param owner the owner login
- * @param login the authenticated login
+ * @param gh - the gh runner
+ * @param owner - the owner login
+ * @param login - the authenticated login
  * @returns the repos the owner owns, forks included
  * @throws {Error} when gh fails
  * @example const repos = await listRepos(ghCli, 'Shuunen', await getLogin(ghCli))
@@ -157,8 +157,8 @@ export async function listRepos(gh: GhRunner, owner: string, login: string) {
 
 /**
  * Get one repo, for single project mode
- * @param gh the gh runner
- * @param slug `owner/name`
+ * @param gh - the gh runner
+ * @param slug - `owner/name`
  * @returns the repo, undefined when GitHub answers 404
  * @throws {Error} when gh fails for another reason
  * @example const repo = await getRepo(ghCli, 'shuunen/repo-checker')
@@ -172,7 +172,7 @@ export async function getRepo(gh: GhRunner, slug: string) {
 
 /**
  * Get how many calls GitHub still allows this hour. Asking for the rate limit is free, it does not count against it
- * @param gh the gh runner
+ * @param gh - the gh runner
  * @returns the remaining calls, undefined when GitHub could not say
  * @example const remaining = await getRemainingCalls(ghCli)
  */
@@ -191,7 +191,7 @@ interface ApiSearchItem {
 
 /**
  * Tell if a pull request was opened by Renovate
- * @param item the search result
+ * @param item - the search result
  * @returns true for `renovate[bot]`, or a self-hosted Renovate account
  */
 function isRenovate(item: Readonly<ApiSearchItem>) {
@@ -200,8 +200,8 @@ function isRenovate(item: Readonly<ApiSearchItem>) {
 
 /**
  * Count the open pull requests of an owner per repo, with one search call for the whole account, Renovate's apart from the others
- * @param gh the gh runner
- * @param owner the owner login
+ * @param gh - the gh runner
+ * @param owner - the owner login
  * @returns the counts by `owner/name` in lowercase, a repo without open pull request is not in it
  * @throws {Error} when gh fails, for example on the rate limit of the search
  * @example const counts = await listPullRequests(ghCli, 'Shuunen')
@@ -217,9 +217,9 @@ export async function listPullRequests(gh: GhRunner, owner: string) {
 
 /**
  * Count the open pull requests whose head is a branch of the repo, like the checked out branch of a clone. A failed call counts none, the pull requests are then all counted
- * @param gh the gh runner
- * @param repo the repo
- * @param branch the branch name
+ * @param gh - the gh runner
+ * @param repo - the repo
+ * @param branch - the branch name
  * @returns the number of open pull requests coming from this branch
  * @example const count = await countBranchPullRequests(ghCli, repo, 'feat/login')
  */
@@ -230,9 +230,9 @@ export async function countBranchPullRequests(gh: GhRunner, repo: Readonly<Pick<
 
 /**
  * Read the settings of a repo, which the list of repos does not show: one call. A call that fails, or a repo the account does not administer, leaves them undefined, so the checks that need them do not apply
- * @param gh the gh runner
- * @param repo the repo
- * @param repo.slug `owner/name`
+ * @param gh - the gh runner
+ * @param repo - the repo
+ * @param repo.slug - `owner/name`
  * @returns the settings, undefined when GitHub could not say
  * @example const settings = await readSettings(ghCli, repo) // { deleteBranchOnMerge: true, ... }
  */
@@ -246,11 +246,11 @@ const failedConclusions = new Set(['failure', 'startup_failure', 'timed_out'])
 
 /**
  * Read the CI status of the default branch: how the last finished workflow run ended
- * @param gh the gh runner
- * @param repo the repo
- * @param repo.defaultBranch the default branch
- * @param repo.name the repo name
- * @param repo.owner the owner login
+ * @param gh - the gh runner
+ * @param repo - the repo
+ * @param repo.defaultBranch - the default branch
+ * @param repo.name - the repo name
+ * @param repo.owner - the owner login
  * @returns the status, undefined when GitHub could not say, for example on a repo with the actions off
  * @example const ci = await readCi(ghCli, repo) // 'failing'
  */
@@ -265,11 +265,11 @@ export async function readCi(gh: GhRunner, { defaultBranch, name, owner }: Reado
 
 /**
  * Read when the account last committed to a repo, the commits of bots like Renovate are not its own
- * @param gh the gh runner
- * @param repo the repo
- * @param repo.name the repo name
- * @param repo.owner the owner login
- * @param login the login of the account
+ * @param gh - the gh runner
+ * @param repo - the repo
+ * @param repo.name - the repo name
+ * @param repo.owner - the owner login
+ * @param login - the login of the account
  * @returns the date of the last commit, `never` when the account never committed, undefined when GitHub could not say, for example on an empty repo
  * @example const date = await readLastOwnCommit(ghCli, repo, 'Shuunen') // '2024-03-02T10:00:00Z'
  */

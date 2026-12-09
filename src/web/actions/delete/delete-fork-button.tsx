@@ -16,7 +16,7 @@ interface DeleteForkButtonProps {
 
 /**
  * The Delete fork action: the button opens a confirmation that first asks the server to prove again, from GitHub, that the fork is pristine and that the token may delete, and the delete only runs when it is confirmed. The scan runs again after it worked
- * @param props the props
+ * @param props - the props
  * @returns the button and its dialog
  */
 export function DeleteForkButton({ project }: Readonly<DeleteForkButtonProps>) {

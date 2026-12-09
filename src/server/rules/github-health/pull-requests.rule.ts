@@ -6,8 +6,8 @@ import { isOnDefaultBranch } from '../git-hygiene/git-hygiene.utils.ts'
 
 /**
  * Tell if the open pull requests and issues of the repo are worth checking: an own repo that is alive and whose pull requests were read. Without them an issue count would include pull requests
- * @param context the project context
- * @param context.project the project
+ * @param context - the project context
+ * @param context.project - the project
  * @returns true when the checks apply
  */
 function hasReadPullRequests({ project }: Readonly<ProjectContext>) {
@@ -16,8 +16,8 @@ function hasReadPullRequests({ project }: Readonly<ProjectContext>) {
 
 /**
  * Read the repo and its pull request counts in a rule whose appliesTo guarantees them
- * @param context the project context
- * @param context.project the project
+ * @param context - the project context
+ * @param context.project - the project
  * @returns the repo and its counts
  */
 function repoOf({ project }: Readonly<ProjectContext>): { counts: PullRequestCounts; repo: GithubRepo } {

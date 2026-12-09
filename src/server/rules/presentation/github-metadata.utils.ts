@@ -22,13 +22,13 @@ interface RepoFieldOptions {
 
 /**
  * Make a check on how an own repo presents itself on GitHub (license, description, topics, homepage). It only applies to repos of the owner that are not archived and not forks: an old or borrowed repo is not worth decorating
- * @param options the check
- * @param options.actions the actions offered with the finding
- * @param options.id the check id
- * @param options.isMissing tells if the repo lacks the field
- * @param options.message the message
- * @param options.publicOnly skip the check when the repo is private
- * @param options.severity the severity
+ * @param options - the check
+ * @param options.actions - the actions offered with the finding
+ * @param options.id - the check id
+ * @param options.isMissing - tells if the repo lacks the field
+ * @param options.message - the message
+ * @param options.publicOnly - skip the check when the repo is private
+ * @param options.severity - the severity
  * @returns the project rule
  * @example const missingTopics = requireRepoField({ id: 'missing-topics', isMissing: repo => repo.topics.length === 0, message: 'the repo has no topics', severity: 'info' })
  */

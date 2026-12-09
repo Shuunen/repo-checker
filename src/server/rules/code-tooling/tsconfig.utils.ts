@@ -37,7 +37,7 @@ export const strictestCompilerOptions: Readonly<Record<string, boolean>> = { ver
 
 /**
  * Read and parse tsconfig.json
- * @param context the project context
+ * @param context - the project context
  * @returns the parsed config, undefined when there is no tsconfig.json
  */
 async function readTsconfig(context: Readonly<Context>) {
@@ -47,7 +47,7 @@ async function readTsconfig(context: Readonly<Context>) {
 
 /**
  * Tell if the tsconfig rules apply: a TypeScript project with a tsconfig.json
- * @param context the project context
+ * @param context - the project context
  * @returns true when they apply
  */
 export async function hasTsconfig(context: Readonly<Context>) {
@@ -56,7 +56,7 @@ export async function hasTsconfig(context: Readonly<Context>) {
 
 /**
  * Tell if the compiler option rules apply: a tsconfig.json that is not a solution-style config with references
- * @param context the project context
+ * @param context - the project context
  * @returns true when they apply
  */
 export async function hasOwnCompilerOptions(context: Readonly<Context>) {
@@ -66,7 +66,7 @@ export async function hasOwnCompilerOptions(context: Readonly<Context>) {
 
 /**
  * Read tsconfig.json in a rule whose appliesTo guarantees it exists
- * @param context the project context
+ * @param context - the project context
  * @returns the parsed config
  */
 export async function readCheckedTsconfig(context: Readonly<Context>) {

@@ -13,7 +13,7 @@ interface ActionItemProps {
 
 /**
  * One item of the menu: the icon and the long label of an action
- * @param props the props
+ * @param props - the props
  * @returns the item
  */
 export function ActionItem({ action, project }: Readonly<ActionItemProps>) {

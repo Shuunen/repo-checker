@@ -12,7 +12,7 @@ interface UpdateProjectButtonProps {
 
 /**
  * The Update project action: the button opens a modal where Claude runs the `/update-project` skill in the clone and you answer its questions. The session lasts until the Close session button is pressed, then the project is scanned again
- * @param props the props
+ * @param props - the props
  * @returns the button and its dialog
  */
 export function UpdateProjectButton({ project }: Readonly<UpdateProjectButtonProps>) {

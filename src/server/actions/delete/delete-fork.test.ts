@@ -27,7 +27,7 @@ interface Answers {
 
 /**
  * A successful gh answer with a JSON body
- * @param value the body
+ * @param value - the body
  * @returns the answer
  */
 function json(value: unknown) {
@@ -36,7 +36,7 @@ function json(value: unknown) {
 
 /**
  * A gh whose comparison of a branch with the parent fails, and that answers everything else like the given one
- * @param base the gh that answers the rest
+ * @param base - the gh that answers the rest
  * @returns the fake runner
  */
 function failingCompare(base: ReturnType<typeof fakeGh>) {
@@ -45,7 +45,7 @@ function failingCompare(base: ReturnType<typeof fakeGh>) {
 
 /**
  * A fake gh for a fork `Owner/lib` of `them/lib` with the branches main and patch-1: pristine unless told otherwise
- * @param answers what to change
+ * @param answers - what to change
  * @returns the fake runner
  */
 function fakeGh(answers: Answers = {}) {
@@ -65,7 +65,7 @@ function fakeGh(answers: Answers = {}) {
 
 /**
  * The DELETE calls a fake gh received
- * @param gh the fake gh
+ * @param gh - the fake gh
  * @returns the argument lists of the DELETE calls
  */
 function deleteCalls(gh: ReturnType<typeof fakeGh>) {
@@ -74,8 +74,8 @@ function deleteCalls(gh: ReturnType<typeof fakeGh>) {
 
 /**
  * A folder of projects, with a real clone folder of the fork in it unless told otherwise, and fake git readers
- * @param clone the fields of the fresh clone, `none` for a fork that is not cloned
- * @param listed the clones the folder lists, the clone by default
+ * @param clone - the fields of the fresh clone, `none` for a fork that is not cloned
+ * @param listed - the clones the folder lists, the clone by default
  * @returns the target, the clone folder and the readers
  */
 async function makeWorkspace(clone: Readonly<Partial<LocalClone>> | 'none' = {}, listed?: readonly Partial<LocalClone>[]) {

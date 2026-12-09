@@ -4,8 +4,8 @@
  */
 /**
  * Add a line to the text of a .gitignore, keeping the list sorted alphabetically. A file with comments, blank lines or negations (`!x`) is not a plain list, sorting it could change what it ignores, so the line goes at the end
- * @param text the current .gitignore content
- * @param line the pattern to add
+ * @param text - the current .gitignore content
+ * @param line - the pattern to add
  * @returns the new content, ending with a newline
  * @example addIgnoreLine('dist\nnode_modules\n', 'coverage') // 'coverage\ndist\nnode_modules\n'
  */
@@ -24,8 +24,8 @@ export function addIgnoreLine(text: string, line: string): string {
 
 /**
  * Remove the lines of a .gitignore that match a pattern, the other lines stay as they are
- * @param text the current .gitignore content
- * @param pattern the pattern of the lines to remove, tested on each line
+ * @param text - the current .gitignore content
+ * @param pattern - the pattern of the lines to remove, tested on each line
  * @returns the new content, ending with a newline
  * @example removeIgnoreLines('dist\n.github\n', /^\.github$/u) // 'dist\n'
  */

@@ -28,8 +28,8 @@ interface Runnable<RuleContext, Reported> {
 
 /**
  * Get the message template of a report
- * @param meta the rule meta
- * @param messageId the reported message id
+ * @param meta - the rule meta
+ * @param messageId - the reported message id
  * @returns the template
  * @throws {Error} when the message id is not in `meta.messages`
  */
@@ -41,8 +41,8 @@ function messageTemplate(meta: Readonly<Pick<RuleMeta<string>, 'id' | 'messages'
 
 /**
  * Turn a file rule report into a finding, building the edits of its fix
- * @param rule the rule that reported
- * @param report the report
+ * @param rule - the rule that reported
+ * @param report - the report
  * @returns the finding
  * @throws {Error} when the report has a fix but `meta.fixable` is not true
  * @throws {Error} when the message id is not in `meta.messages`
@@ -56,8 +56,8 @@ function toFinding(rule: Readonly<Rule>, report: Readonly<Report<string>>): Find
 
 /**
  * Turn a project rule report into a finding, with its actions
- * @param rule the rule that reported
- * @param report the report
+ * @param rule - the rule that reported
+ * @param report - the report
  * @returns the finding
  * @throws {Error} when the message id is not in `meta.messages`
  */
@@ -76,9 +76,9 @@ export interface CheckResult {
 
 /**
  * Run rules of one flavor in parallel, skipping those whose `appliesTo` returns false
- * @param rules the rules
- * @param context what each rule receives, `report` is added
- * @param makeFinding turn a report into a finding
+ * @param rules - the rules
+ * @param context - what each rule receives, `report` is added
+ * @param makeFinding - turn a report into a finding
  * @returns the findings and one outcome per rule
  */
 async function runRules<RuleContext extends object, Reported, Item extends Runnable<RuleContext, Reported> & { meta: { id: string } }>(rules: readonly Item[], context: Readonly<RuleContext>, makeFinding: (rule: Item, report: Reported) => Finding): Promise<CheckResult> {
@@ -95,8 +95,8 @@ async function runRules<RuleContext extends object, Reported, Item extends Runna
 
 /**
  * Run the file rules on one project, nothing is written. Rules whose `appliesTo` returns false are skipped
- * @param rules the file rules to run
- * @param context the project context
+ * @param rules - the file rules to run
+ * @param context - the project context
  * @returns the findings, in rule order then report order, and one outcome per rule
  * @throws {Error} when a rule reports a fix without `meta.fixable`, or an unknown message id
  * @example const { findings } = await checkProject(rules, await buildContext(diskIo(folder)))
@@ -107,9 +107,9 @@ export function checkProject(rules: readonly Rule[], context: Readonly<Context>)
 
 /**
  * Run the project rules on one project, cloned or not. Nothing is changed, the findings carry the actions to offer
- * @param rules the project rules to run
- * @param project the project
- * @param siblings every project of the scan, for the rules that compare projects, none when the project is checked alone
+ * @param rules - the project rules to run
+ * @param project - the project
+ * @param siblings - every project of the scan, for the rules that compare projects, none when the project is checked alone
  * @returns the findings, in rule order then report order, and one outcome per rule
  * @throws {Error} when a rule reports an unknown message id
  * @example const { findings } = await checkProjectRules(projectRules, project)
@@ -120,8 +120,8 @@ export function checkProjectRules(rules: readonly ProjectRule[], project: Readon
 
 /**
  * Apply edits one after the other, each one gets the text left by the previous one
- * @param text the starting text
- * @param edits the edits to apply, in order
+ * @param text - the starting text
+ * @param edits - the edits to apply, in order
  * @returns the final text
  */
 function applyAll(text: string, edits: readonly Edit[]) {
@@ -132,9 +132,9 @@ function applyAll(text: string, edits: readonly Edit[]) {
 
 /**
  * Plan the change of one file
- * @param files the reader of the project files
- * @param file the file path, relative to the project folder
- * @param edits the edits of that file, in order
+ * @param files - the reader of the project files
+ * @param file - the file path, relative to the project folder
+ * @param edits - the edits of that file, in order
  * @returns the plan, `before` is empty when the file does not exist yet
  */
 async function planFile(files: Readonly<FileReader>, file: string, edits: readonly Edit[]): Promise<FixPlan> {
@@ -145,8 +145,8 @@ async function planFile(files: Readonly<FileReader>, file: string, edits: readon
 
 /**
  * Chain the edits of the findings per file, in finding order, nothing is written
- * @param findings the findings with their edits
- * @param files the reader of the project files
+ * @param findings - the findings with their edits
+ * @param files - the reader of the project files
  * @returns one plan per file that would change, files whose edits change nothing are left out
  * @example const plans = await planFixes(findings, io) // show plans[0].before and plans[0].after as a diff
  */
@@ -186,12 +186,12 @@ interface RoundsOptions {
 
 /**
  * Check and fix in memory, then again on the result, until a round has nothing to fix or the rounds run out
- * @param options the options
- * @param options.flags the project flags
- * @param options.gathered what the previous rounds found and changed
- * @param options.left the rounds left
- * @param options.overlay the project files with the fixes of the previous rounds
- * @param options.rules the file rules to run
+ * @param options - the options
+ * @param options.flags - the project flags
+ * @param options.gathered - what the previous rounds found and changed
+ * @param options.left - the rounds left
+ * @param options.overlay - the project files with the fixes of the previous rounds
+ * @param options.rules - the file rules to run
  * @returns what all the rounds found and changed
  */
 async function runRounds({ flags, gathered, left, overlay, rules }: Readonly<RoundsOptions>): Promise<Rounds> {
@@ -206,9 +206,9 @@ async function runRounds({ flags, gathered, left, overlay, rules }: Readonly<Rou
 
 /**
  * Plan the fixes until the checks have nothing more to fix: a fix can make another rule apply, like a new README section the next rule fills. Fixes are applied in memory between rounds, nothing is written
- * @param rules the file rules to run
- * @param io the project files as they are
- * @param flags the project flags
+ * @param rules - the file rules to run
+ * @param io - the project files as they are
+ * @param flags - the project flags
  * @returns the findings of every round, and one plan per file that would change, from its text now to its text after every round
  * @example const { findings, plans } = await planAllFixes(rules, diskIo(folder), flags)
  */
@@ -233,11 +233,11 @@ interface FixOptions {
 
 /**
  * Check, plan the fixes, ask for confirmation, apply, then check again to prove the fixes worked
- * @param options the options
- * @param options.confirm show the plans to the user, nothing is written unless it resolves to true
- * @param options.flags the project flags
- * @param options.io the project files
- * @param options.rules the rules to run
+ * @param options - the options
+ * @param options.confirm - show the plans to the user, nothing is written unless it resolves to true
+ * @param options.flags - the project flags
+ * @param options.io - the project files
+ * @param options.rules - the rules to run
  * @returns `applied`, the plans written (empty when nothing was written), and `findings`, the findings left: after the fixes when they were applied, before otherwise
  * @throws {Error} when a rule reports a fix without `meta.fixable`, or an unknown message id
  * @example

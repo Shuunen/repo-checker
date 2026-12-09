@@ -21,7 +21,7 @@ interface ActionsMenuProps {
 
 /**
  * The Actions menu of a row: a trigger that opens a menu next to it: Open project, Open on GitHub, one item per action, Archive on GitHub or Unarchive on GitHub, then Delete project apart in its own section, with its long label and its icon. The confirmation of the chosen action is mounted next to the trigger only once its item is chosen (a table cell is rendered twice by the table, so mounting every dialog of every row made the menu slow), so the dialog survives the menu closing, and it opens at once
- * @param props the props
+ * @param props - the props
  * @returns the trigger, the menu and the dialog of the chosen action
  */
 export function ActionsMenu({ actions, isMajorOutdated, project, target }: Readonly<ActionsMenuProps>) {

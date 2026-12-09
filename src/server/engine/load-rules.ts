@@ -15,7 +15,7 @@ const ruleFiles = ['**/*.rule.ts', '**/*.rule.js']
 
 /**
  * Tell a rule from the other exports of a file, like helpers or constants
- * @param value an exported value
+ * @param value - an exported value
  * @returns true if it is a rule of either flavor, an object with `meta` and `check`
  */
 export function isRule(value: unknown): value is AnyRule {
@@ -24,7 +24,7 @@ export function isRule(value: unknown): value is AnyRule {
 
 /**
  * Find every `*.rule.ts` file under a folder and collect the rules they export, alone or in arrays. Other exports are ignored
- * @param folder the absolute path of the rules folder
+ * @param folder - the absolute path of the rules folder
  * @returns the rules, ordered by file path then export order
  * @example const rules = await loadRules(path.join(import.meta.dirname, 'rules'))
  */
@@ -40,7 +40,7 @@ export async function loadRules(folder: string) {
 
 /**
  * Split rules by flavor: file rules run on usable clones, project rules on every project
- * @param rules the rules of both flavors
+ * @param rules - the rules of both flavors
  * @returns the file rules and the project rules, each in their original order
  * @example const { fileRules, projectRules } = splitRules(await loadRules(folder))
  */
@@ -55,8 +55,8 @@ export function splitRules(rules: readonly AnyRule[]) {
 
 /**
  * Keep the rules that run: the nitpick rules only run in nitpick mode
- * @param rules the rules of both flavors
- * @param isNitpick true in nitpick mode
+ * @param rules - the rules of both flavors
+ * @param isNitpick - true in nitpick mode
  * @returns the rules to run
  * @example const active = activeRules(rules, process.argv.includes('--nitpick'))
  */
@@ -76,8 +76,8 @@ export interface RuleSet {
 
 /**
  * Split rules by flavor, with lists that follow the nitpick mode
- * @param rules the rules of both flavors
- * @param isNitpick true to start with the nitpick rules
+ * @param rules - the rules of both flavors
+ * @param isNitpick - true to start with the nitpick rules
  * @returns the rule set
  * @example const set = createRuleSet(rules, false)
  */

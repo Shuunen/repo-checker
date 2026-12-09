@@ -13,7 +13,7 @@ interface FilterTabsProps {
 
 /**
  * The filter tabs under the app bar: one tab per filter with its count
- * @param props the props
+ * @param props - the props
  * @returns the tabs
  */
 export function FilterTabs({ active, onSelect, projects }: Readonly<FilterTabsProps>) {

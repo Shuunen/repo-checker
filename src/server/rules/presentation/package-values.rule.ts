@@ -18,10 +18,10 @@ interface RequireValueOptions {
 
 /**
  * A rule that requires a package.json property that is already there to have the derived value. A missing property is left to the `package-*` rule of the same name
- * @param options the options
- * @param options.expected get the value the property must have
- * @param options.id the check id
- * @param options.key the property name
+ * @param options - the options
+ * @param options.expected - get the value the property must have
+ * @param options.id - the check id
+ * @param options.key - the property name
  * @returns the rule
  * @example requireValue({ expected: ({ flags }) => flags.gitAuthor?.name, id: 'package-author-value', key: 'author' })
  */
@@ -39,8 +39,8 @@ function requireValue({ expected, id, key }: Readonly<RequireValueOptions>) {
 
 /**
  * The author of the git config, written like the `author` property
- * @param flags the project flags
- * @param flags.gitAuthor the git user
+ * @param flags - the project flags
+ * @param flags.gitAuthor - the git user
  * @returns `Name <mail>`, or just the name without a mail, undefined without a git user
  */
 function authorOf({ gitAuthor }: Readonly<Context['flags']>) {

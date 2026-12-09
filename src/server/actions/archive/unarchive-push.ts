@@ -8,10 +8,10 @@ import { proveArchived } from './archived-proof.ts'
 
 /**
  * Say why the action cannot run while the clone holds work it would have to commit: it only pushes, it never creates a commit
- * @param clone the clone
- * @param clone.changedFiles the uncommitted files
- * @param clone.stashes the stash entries
- * @param clone.unpushed the unpushed commits per branch, a detached HEAD included
+ * @param clone - the clone
+ * @param clone.changedFiles - the uncommitted files
+ * @param clone.stashes - the stash entries
+ * @param clone.unpushed - the unpushed commits per branch, a detached HEAD included
  * @returns the reason to refuse, undefined when the clone holds only commits and branches
  */
 function dirtyReason({ changedFiles, stashes, unpushed }: Readonly<LocalClone>) {
@@ -24,10 +24,10 @@ function dirtyReason({ changedFiles, stashes, unpushed }: Readonly<LocalClone>) 
 
 /**
  * The refspecs to push: every branch with unpushed commits to its upstream branch, and every local-only branch to a branch of the same name
- * @param clone the clone
- * @param clone.branches the local branches
- * @param clone.localOnlyBranches the branches with no upstream
- * @param clone.unpushed the unpushed commits per branch
+ * @param clone - the clone
+ * @param clone.branches - the local branches
+ * @param clone.localOnlyBranches - the branches with no upstream
+ * @param clone.unpushed - the unpushed commits per branch
  * @returns the branch names and their refspecs, once each
  */
 function branchesToPush({ branches, localOnlyBranches, unpushed }: Readonly<LocalClone>) {
@@ -41,9 +41,9 @@ function branchesToPush({ branches, localOnlyBranches, unpushed }: Readonly<Loca
 
 /**
  * Set the archived flag of a repo on GitHub
- * @param gh runs gh
- * @param slug `owner/name`
- * @param isArchived the value to set
+ * @param gh - runs gh
+ * @param slug - `owner/name`
+ * @param isArchived - the value to set
  * @returns the outcome of the call
  */
 function setArchived(gh: GhRunner, slug: string, isArchived: boolean) {
@@ -52,8 +52,8 @@ function setArchived(gh: GhRunner, slug: string, isArchived: boolean) {
 
 /**
  * Read the repo back from GitHub and tell if it is archived, so a call that said ok but did nothing cannot pass. A repo that cannot be read counts as not archived: better to ask for a hand check than to hide a writable repo
- * @param gh runs gh
- * @param slug `owner/name`
+ * @param gh - runs gh
+ * @param slug - `owner/name`
  * @returns true when GitHub says the repo is archived
  */
 async function isArchivedOnGitHub(gh: GhRunner, slug: string) {
@@ -63,12 +63,12 @@ async function isArchivedOnGitHub(gh: GhRunner, slug: string) {
 
 /**
  * Unarchive, push, then archive again, always archive again: if the push fails the repo is still archived at the end, and the failure is reported. The repo is read back from GitHub to be sure. If archiving again fails or did nothing, the hand command is given
- * @param options what to act on
- * @param options.gh runs gh
- * @param options.name the repo name
- * @param options.owner the GitHub owner
- * @param options.runGit runs git, the real git by default
- * @param clone the clone
+ * @param options - what to act on
+ * @param options.gh - runs gh
+ * @param options.name - the repo name
+ * @param options.owner - the GitHub owner
+ * @param options.runGit - runs git, the real git by default
+ * @param clone - the clone
  * @returns the result
  */
 async function pushThroughUnarchive({ gh, name, owner, runGit = realRunGit }: Readonly<ActionOptions>, clone: Readonly<LocalClone>): Promise<ActionResult> {
@@ -86,7 +86,7 @@ async function pushThroughUnarchive({ gh, name, owner, runGit = realRunGit }: Re
 
 /**
  * Save the unpushed work of an archived repo: unarchive it, push every branch with unpushed commits and every local-only branch, archive it again. GitHub rejects a push to an archived repo, so this is the only way. It proves everything again first, from scratch with a fresh fetch, and it never creates a commit: it refuses while the clone has uncommitted files or a stash
- * @param options what to act on
+ * @param options - what to act on
  * @returns the result, refused with the reason when the proof fails
  * @example const result = await unarchivePush({ gh: ghCli, name: 'jozzo', owner: 'Shuunen', target })
  */

@@ -20,12 +20,12 @@ interface GitPlan {
 
 /**
  * Prove the clone is still right to fix, from scratch: a folder of projects, a repo still there and not archived, one usable clone of the owner, read again with a fresh fetch
- * @param options what to fix
- * @param options.gh runs gh
- * @param options.git how the clones are read
- * @param options.name the repo name
- * @param options.owner the GitHub owner
- * @param options.target the folder of projects
+ * @param options - what to fix
+ * @param options.gh - runs gh
+ * @param options.git - how the clones are read
+ * @param options.name - the repo name
+ * @param options.owner - the GitHub owner
+ * @param options.target - the folder of projects
  * @returns the repo and the clone, or the reason to refuse
  */
 export async function proveClone({ gh, git, name, owner, target }: Readonly<ActionOptions>): Promise<{ clone: LocalClone; repo: GithubRepo } | { reason: string }> {
@@ -49,8 +49,8 @@ export async function proveClone({ gh, git, name, owner, target }: Readonly<Acti
 
 /**
  * Plan the git fixes: the other branches only behind their upstream moved forward, the local branches without upstream or already merged into the default branch (never the checked out one nor the default one), the stashes, and a pull of the default branch when it is checked out, behind its remote, and has no uncommitted file
- * @param clone the clone
- * @param repo the repo
+ * @param clone - the clone
+ * @param repo - the repo
  * @returns the plan
  */
 function planOf(clone: Readonly<LocalClone>, repo: Readonly<GithubRepo>): GitPlan {
@@ -63,8 +63,8 @@ function planOf(clone: Readonly<LocalClone>, repo: Readonly<GithubRepo>): GitPla
 
 /**
  * Fingerprint a plan with the commit each branch to delete points to, so a branch that gets a new commit after the preview is never deleted unseen
- * @param clone the clone
- * @param plan the plan
+ * @param clone - the clone
+ * @param plan - the plan
  * @returns the fingerprint
  */
 function fingerprintPlan(clone: Readonly<LocalClone>, plan: Readonly<GitPlan>) {
@@ -73,7 +73,7 @@ function fingerprintPlan(clone: Readonly<LocalClone>, plan: Readonly<GitPlan>) {
 
 /**
  * Say what the git fixes would do, read fresh with a fetch: the branches to delete, the stashes to drop and the pull, with the fingerprint of that plan
- * @param options what to fix
+ * @param options - what to fix
  * @returns the plan, or the reason there is nothing to do
  * @example const preview = await previewFixGit({ gh: ghCli, git: realGit, name: 'app', owner: 'Shuunen', target })
  */
@@ -89,9 +89,9 @@ export function previewFixGit(options: Readonly<ActionOptions>): Promise<GitFixP
 
 /**
  * Delete the branches one after the other, git locks its config, forced even when git finds work in them that is not merged: the user confirmed the list
- * @param clone the clone
- * @param branches the branches
- * @param runGit runs git
+ * @param clone - the clone
+ * @param branches - the branches
+ * @param runGit - runs git
  * @returns the failures
  */
 export async function deleteBranches(clone: Readonly<LocalClone>, branches: readonly string[], runGit: GitRunner): Promise<string[]> {
@@ -103,9 +103,9 @@ export async function deleteBranches(clone: Readonly<LocalClone>, branches: read
 
 /**
  * Move the branches that are not checked out forward to their upstream, git refuses it unless it is a fast forward
- * @param clone the clone
- * @param branches the branches
- * @param runGit runs git
+ * @param clone - the clone
+ * @param branches - the branches
+ * @param runGit - runs git
  * @returns the failures
  */
 async function fastForwardBranches(clone: Readonly<LocalClone>, branches: readonly string[], runGit: GitRunner): Promise<string[]> {
@@ -119,9 +119,9 @@ async function fastForwardBranches(clone: Readonly<LocalClone>, branches: readon
 
 /**
  * Run the plan: pull first, so nothing is deleted when it fails, then move the other branches forward, drop the stashes, then delete the branches
- * @param clone the clone
- * @param plan the plan
- * @param runGit runs git
+ * @param clone - the clone
+ * @param plan - the plan
+ * @param runGit - runs git
  * @returns the reason it failed, undefined when everything worked
  */
 async function applyPlan(clone: Readonly<LocalClone>, plan: Readonly<GitPlan>, runGit: GitRunner) {
@@ -139,13 +139,13 @@ async function applyPlan(clone: Readonly<LocalClone>, plan: Readonly<GitPlan>, r
 
 /**
  * Drop the stashes without any network call when that is all the user confirmed: the clone is read as it is on disk, and only a plan made of the stashes alone, exactly the one the user saw, is applied. A stash is local, no GitHub nor fetch can change what dropping it does
- * @param options what to fix, with the fingerprint of the plan the user confirmed
- * @param options.fingerprint the fingerprint of the plan the user confirmed
- * @param options.git how the clones are read
- * @param options.name the repo name
- * @param options.owner the GitHub owner
- * @param options.runGit runs git
- * @param options.target the folder of projects
+ * @param options - what to fix, with the fingerprint of the plan the user confirmed
+ * @param options.fingerprint - the fingerprint of the plan the user confirmed
+ * @param options.git - how the clones are read
+ * @param options.name - the repo name
+ * @param options.owner - the GitHub owner
+ * @param options.runGit - runs git
+ * @param options.target - the folder of projects
  * @returns the result, undefined when this is not a stash only plan, the full proof then decides
  */
 async function fixStashesOnly({ fingerprint, git, name, owner, runGit, target }: Readonly<ActionOptions & { fingerprint: string; runGit: GitRunner }>): Promise<ActionResult | undefined> {
@@ -160,9 +160,9 @@ async function fixStashesOnly({ fingerprint, git, name, owner, runGit, target }:
 
 /**
  * Apply the git fixes of a clone, after proving everything again from scratch: it is refused unless the plan is exactly the one the user saw. The stashes are dropped, the branches deleted (forced, even the ones that hold unmerged work), then the default branch is pulled fast forward only
- * @param options what to fix, with the fingerprint of the plan the user confirmed
- * @param options.fingerprint the fingerprint of the plan the user confirmed
- * @param options.runGit runs git in a folder, the real git by default
+ * @param options - what to fix, with the fingerprint of the plan the user confirmed
+ * @param options.fingerprint - the fingerprint of the plan the user confirmed
+ * @param options.runGit - runs git in a folder, the real git by default
  * @returns the result, refused with the reason when the proof fails
  * @example const result = await fixGit({ fingerprint: preview.fingerprint, gh: ghCli, git: realGit, name: 'app', owner: 'Shuunen', target })
  */

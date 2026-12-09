@@ -31,10 +31,10 @@ interface Behavior {
 
 /**
  * A fake gh for the repo `Owner/lib`
- * @param behavior what GitHub does
- * @param behavior.after what GitHub answers once the PATCH said ok
- * @param behavior.before what GitHub answers before the PATCH, a 404 when undefined
- * @param behavior.patch the outcome of the PATCH
+ * @param behavior - what GitHub does
+ * @param behavior.after - what GitHub answers once the PATCH said ok
+ * @param behavior.before - what GitHub answers before the PATCH, a 404 when undefined
+ * @param behavior.patch - the outcome of the PATCH
  * @returns the fake runner
  */
 function fakeGh({ after = fixedRepo, before = repo, patch = { ok: true, stderr: '' } }: Behavior = {}) {
@@ -53,7 +53,7 @@ function fakeGh({ after = fixedRepo, before = repo, patch = { ok: true, stderr: 
 
 /**
  * Run the fix on the repo `Owner/lib`
- * @param gh the fake gh
+ * @param gh - the fake gh
  * @returns the result
  */
 function fix(gh: GhRunner) {

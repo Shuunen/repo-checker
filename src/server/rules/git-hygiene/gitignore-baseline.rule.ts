@@ -21,12 +21,12 @@ interface RequireIgnoredOptions {
 
 /**
  * A rule that requires the .gitignore to list something, fixable: the line is added, keeping the list sorted. Skipped when there is no .gitignore, `gitignore-exists` reports that
- * @param options the options
- * @param options.applies tell if the project has something to ignore
- * @param options.id the check id
- * @param options.line the line the fix adds
- * @param options.pattern a line that already covers it, without the `g` flag and with the `m` flag
- * @param options.severity the severity
+ * @param options - the options
+ * @param options.applies - tell if the project has something to ignore
+ * @param options.id - the check id
+ * @param options.line - the line the fix adds
+ * @param options.pattern - a line that already covers it, without the `g` flag and with the `m` flag
+ * @param options.severity - the severity
  * @returns the rule
  * @example requireIgnored({ applies: ({ pkg }) => pkg?.scripts?.build !== undefined, id: 'gitignore-dist', line: 'dist', pattern: /^\/?dist\/?$/mu, severity: 'warning' })
  */
@@ -49,10 +49,10 @@ const tsconfigFiles = ['tsconfig.json', 'tsconfig.app.json', 'tsconfig.node.json
 
 /**
  * Tell if the project writes a `.tsbuildinfo` file: a tsconfig sets `incremental`, `composite` or `tsBuildInfoFile`, or a script runs `tsc --build`
- * @param context the project context
- * @param context.files the reader of the project files
- * @param context.flags the project flags
- * @param context.pkg the package.json
+ * @param context - the project context
+ * @param context.files - the reader of the project files
+ * @param context.flags - the project flags
+ * @param context.pkg - the package.json
  * @returns true when the file is written
  */
 async function writesTsBuildInfo({ files, flags, pkg }: Readonly<Context>) {
@@ -64,8 +64,8 @@ async function writesTsBuildInfo({ files, flags, pkg }: Readonly<Context>) {
 
 /**
  * Tell if the project runs tests with a coverage report: a script or a dependency mentions coverage
- * @param context the project context
- * @param context.pkg the package.json
+ * @param context - the project context
+ * @param context.pkg - the package.json
  * @returns true when a coverage folder is likely
  */
 function hasCoverage({ pkg }: Readonly<Context>) {

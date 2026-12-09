@@ -15,9 +15,9 @@ const events: ScanEvent[] = [
 
 /**
  * Open a project, and confirm the action of its dialog
- * @param name the project name
- * @param actionTestId the test id of the action button
- * @param confirmTestId the test id of the confirm button
+ * @param name - the project name
+ * @param actionTestId - the test id of the action button
+ * @param confirmTestId - the test id of the confirm button
  * @returns the scan request
  */
 async function runAction(name: string, actionTestId: string, confirmTestId: string) {

@@ -10,7 +10,7 @@ interface ArchiveItemProps {
 
 /**
  * The Archive item of the menu for a repo that is not archived, the Unarchive item for one that is, nothing for a project that is not on GitHub
- * @param props the props
+ * @param props - the props
  * @returns the item, or nothing
  */
 export function ArchiveItem({ project }: Readonly<ArchiveItemProps>) {

@@ -21,7 +21,7 @@ interface FindingItemProps {
 
 /**
  * One finding: its rule id colored by severity, its message and, when it has a fix, the files the fix would change. Hovering it shows a button that fixes it when it has a fix, and one that ignores its rule on this project for 24 hours
- * @param props the props
+ * @param props - the props
  * @returns the list item
  */
 export function FindingItem({ finding, projectName }: Readonly<FindingItemProps>) {

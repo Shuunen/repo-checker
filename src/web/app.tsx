@@ -13,7 +13,7 @@ interface AppProps {
 
 /**
  * The web app
- * @param props the props
+ * @param props - the props
  * @returns the app
  */
 export function App({ client, request }: Readonly<AppProps>) {

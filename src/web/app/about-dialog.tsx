@@ -11,7 +11,7 @@ interface AboutDialogProps {
 
 /**
  * The About dialog: what the app is, its home on GitHub, and the unique mark of the build (version, commit and date), that the unique-mark plugin writes in the placeholder at build time
- * @param props the props
+ * @param props - the props
  * @returns the dialog
  */
 export function AboutDialog({ isOpen, onClose }: Readonly<AboutDialogProps>) {

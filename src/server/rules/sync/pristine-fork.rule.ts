@@ -5,8 +5,8 @@ import { unsavedWork } from './sync.utils.ts'
 
 /**
  * List what keeps a fork from being deleted: work that is not in the parent, or a local clone that is not clean
- * @param status the fork status
- * @param local the local clone, undefined when the fork is not cloned
+ * @param status - the fork status
+ * @param local - the local clone, undefined when the fork is not cloned
  * @returns the reasons, empty for a pristine fork
  */
 function forkBlockers(status: Readonly<ForkStatus>, local: Readonly<LocalClone> | undefined) {

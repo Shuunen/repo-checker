@@ -18,7 +18,7 @@ interface ProjectItemsProps {
 
 /**
  * The first items of the menu: Open project, Open on GitHub, one item per action, Delete local branches, Update project and Archive on GitHub or Unarchive on GitHub
- * @param props the props
+ * @param props - the props
  * @returns the items
  */
 export function ProjectItems({ actions, isMajorOutdated, project }: Readonly<ProjectItemsProps>) {
