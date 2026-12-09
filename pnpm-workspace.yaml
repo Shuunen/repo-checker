@@ -2,3 +2,4 @@ allowBuilds:
   bun: true
 minimumReleaseAgeExclude:
   - knip@6.45.0
+  - hono@5.0.0
