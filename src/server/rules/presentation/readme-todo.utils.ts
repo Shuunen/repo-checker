@@ -1,6 +1,6 @@
 /**
  * Cut the Todo section (`## Todo`, `## Todos`, `## To do`) out of a README
- * @param text the README text
+ * @param text - the README text
  * @returns what the section held and the README without it, undefined when there is no such section
  * @example extractTodoSection('# App\n\n## Todo\n\n- [ ] a\n\n## Thanks\n') // { body: '- [ ] a', rest: '# App\n\n## Thanks\n' }
  */
@@ -23,7 +23,7 @@ export function extractTodoSection(text: string) {
 
 /**
  * Remove the Todo section from a README, the text is left as it is when it has none, like when another fix removed it already
- * @param text the README text
+ * @param text - the README text
  * @returns the README without the section
  * @example removeTodoSection('# App\n\n## Todo\n\n- [ ] a\n') // '# App\n'
  */
@@ -33,8 +33,8 @@ export function removeTodoSection(text: string) {
 
 /**
  * Add the lines of a moved Todo section to the text of TODOS.md, skipping the lines it already has
- * @param current the current TODOS.md text, empty when the file does not exist
- * @param body the lines of the Todo section
+ * @param current - the current TODOS.md text, empty when the file does not exist
+ * @param body - the lines of the Todo section
  * @returns the new text
  * @example addTodoLines('', '- [ ] a') // '# TODOS\n\n- [ ] a\n'
  */

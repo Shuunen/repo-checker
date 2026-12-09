@@ -7,9 +7,9 @@ import { getRescan, projectQueryKey, type SingleProject } from './project-query.
 
 /**
  * Put a project, as the server has it now, in place of its old entry in the scan and in its own query, so the rest of the list stays and nothing blanks
- * @param client the query client that holds the scan
- * @param name the project name
- * @param single the project as it is now, undefined when it is gone, with the folder of projects
+ * @param client - the query client that holds the scan
+ * @param name - the project name
+ * @param single - the project as it is now, undefined when it is gone, with the folder of projects
  * @example putProject(client, 'finga', { project, target: '/projects' })
  */
 export function putProject(client: QueryClient, name: string, single: SingleProject) {
@@ -19,8 +19,8 @@ export function putProject(client: QueryClient, name: string, single: SingleProj
 
 /**
  * Show what an action changed: the project is scanned again on the server and put in place of its old entry in the scan, so the rest of the list stays and nothing is scanned twice. When the project cannot be scanned alone the whole scan runs again
- * @param client the query client that holds the scan
- * @param name the project name
+ * @param client - the query client that holds the scan
+ * @param name - the project name
  * @returns nothing when the project was replaced, or the full scan that runs again when it could not be scanned alone
  * @example await refreshProject(client, 'finga')
  */

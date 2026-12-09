@@ -10,8 +10,8 @@ export type UpdateActions = Pick<Actions, 'closeUpdateProject' | 'sendUpdateMess
 
 /**
  * Start Claude on the update skill in the clone of a project, after proving the project has a usable clone of the owner. Nothing is written by this tool, Claude does, in the clone, and the session lasts until it is closed
- * @param options what to update
- * @param sessions the sessions
+ * @param options - what to update
+ * @param sessions - the sessions
  * @returns the result, refused with the reason when there is no usable clone or a session already runs
  * @example const result = await startUpdateProject({ gh: ghCli, git: realGit, name: 'finga', owner: 'Shuunen', target }, sessions)
  */
@@ -24,8 +24,8 @@ export function startUpdateProject(options: Readonly<ActionOptions>, sessions: C
 
 /**
  * Build the actions of the update with Claude
- * @param options reads what an action needs for a project
- * @param sessions the sessions, the ones that run the real claude by default
+ * @param options - reads what an action needs for a project
+ * @param sessions - the sessions, the ones that run the real claude by default
  * @returns the actions
  */
 export function createUpdateActions(options: (name: string) => Promise<ActionOptions>, sessions: ClaudeSessions = createClaudeSessions(spawnClaude)): UpdateActions {

@@ -16,7 +16,7 @@ interface AppBarProps {
 
 /**
  * The app bar on top of every page: the app name linking to the list, the line about the scan (folder, owner, checked count or duration), a copy icon next to it, the Actions menu with Rescan and Shutdown, and the progress bar under it while the scan runs
- * @param props the props
+ * @param props - the props
  * @returns the bar
  */
 export function AppBar({ isScanning, onNitpick, onRescan, state }: Readonly<AppBarProps>) {

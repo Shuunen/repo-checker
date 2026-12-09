@@ -21,7 +21,7 @@ const files = entries.filter(entry => entry.isFile()).map(entry => path.relative
 
 /**
  * Tell if a file of the rules folder follows the layout: inside a group folder, named *.rule.ts, *.utils.ts or *.test.ts
- * @param file the path relative to the rules folder
+ * @param file - the path relative to the rules folder
  * @returns true if the file is well placed and named
  */
 function isWellPlaced(file: string) {
@@ -30,7 +30,7 @@ function isWellPlaced(file: string) {
 
 /**
  * Tell if a file exports a rule, alone or in an array
- * @param file the path relative to the rules folder
+ * @param file - the path relative to the rules folder
  * @returns true if one of its exports is a rule
  */
 async function exportsRule(file: string) {

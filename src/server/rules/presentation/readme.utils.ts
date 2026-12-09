@@ -18,8 +18,8 @@ interface ReadmePatternOptions {
 
 /**
  * Tell if the project has a README, the README rules apply then
- * @param context the project context
- * @param context.readme the README
+ * @param context - the project context
+ * @param context.readme - the README
  * @returns true when there is one
  */
 export function hasReadme({ readme }: Readonly<Context>) {
@@ -28,14 +28,14 @@ export function hasReadme({ readme }: Readonly<Context>) {
 
 /**
  * A rule that requires the README to match a pattern
- * @param options the options
- * @param options.fix turn the README text into a fixed one
- * @param options.id the check id
- * @param options.message the message when it does not match
- * @param options.needsPackage skip the rule when the project has no package.json
- * @param options.pattern the pattern, without the `g` flag
- * @param options.publicOnly skip the rule when the GitHub repo is private
- * @param options.severity the severity
+ * @param options - the options
+ * @param options.fix - turn the README text into a fixed one
+ * @param options.id - the check id
+ * @param options.message - the message when it does not match
+ * @param options.needsPackage - skip the rule when the project has no package.json
+ * @param options.pattern - the pattern, without the `g` flag
+ * @param options.publicOnly - skip the rule when the GitHub repo is private
+ * @param options.severity - the severity
  * @returns the rule
  */
 export function requireInReadme({ fix, id, message, needsPackage, pattern, publicOnly, severity }: Readonly<ReadmePatternOptions>) {
@@ -52,12 +52,12 @@ export function requireInReadme({ fix, id, message, needsPackage, pattern, publi
 
 /**
  * A rule that forbids a pattern in the README, fixable when a transform is given
- * @param options the options
- * @param options.fix turn the README text into a fixed one
- * @param options.id the check id
- * @param options.message the message when it matches
- * @param options.pattern the pattern, without the `g` flag
- * @param options.severity the severity
+ * @param options - the options
+ * @param options.fix - turn the README text into a fixed one
+ * @param options.id - the check id
+ * @param options.message - the message when it matches
+ * @param options.pattern - the pattern, without the `g` flag
+ * @param options.severity - the severity
  * @returns the rule
  */
 export function forbidInReadme({ fix, id, message, pattern, severity }: Readonly<ReadmePatternOptions & { fix?: (text: string) => string }>) {
@@ -85,10 +85,10 @@ export interface Badge {
 
 /**
  * Build the markdown of a badge
- * @param badge the badge
- * @param badge.image the image url
- * @param badge.label the alt text
- * @param badge.link where it links to
+ * @param badge - the badge
+ * @param badge.image - the image url
+ * @param badge.label - the alt text
+ * @param badge.link - where it links to
  * @returns like `[![Npm version](image)](link)`
  */
 export function badgeMarkdown({ image, label, link }: Readonly<Badge>) {
@@ -97,8 +97,8 @@ export function badgeMarkdown({ image, label, link }: Readonly<Badge>) {
 
 /**
  * Insert a badge line after the README title and its badge lines, keeping their order and a blank line before the text that follows, else markdown renders them inline
- * @param text the README text
- * @param line the badge line to insert
+ * @param text - the README text
+ * @param line - the badge line to insert
  * @returns the new text
  */
 export function insertAfterBadges(text: string, line: string) {
@@ -107,7 +107,7 @@ export function insertAfterBadges(text: string, line: string) {
 
 /**
  * The badges of a package published on npm
- * @param name the package name
+ * @param name - the package name
  * @returns the npm downloads, npm version, publish size and install size badges
  */
 function npmBadges(name: string): Badge[] {
@@ -121,7 +121,7 @@ function npmBadges(name: string): Badge[] {
 
 /**
  * The "Website up" badge, fixable only when the website url is declared
- * @param webUrl the declared website url
+ * @param webUrl - the declared website url
  * @returns the badge
  */
 function websiteBadge(webUrl: string | undefined): Badge {
@@ -130,7 +130,7 @@ function websiteBadge(webUrl: string | undefined): Badge {
 
 /**
  * The page views counter badge, served by hits.sh in the shields.io style
- * @param slug the GitHub "owner/repo"
+ * @param slug - the GitHub "owner/repo"
  * @returns the badge
  */
 export function viewsBadge(slug: string): Badge {
@@ -139,10 +139,10 @@ export function viewsBadge(slug: string): Badge {
 
 /**
  * List the badges the README should show, from the GitHub repo, the website and the npm package
- * @param context the project context
- * @param context.flags the project flags, with the GitHub owner and repo
- * @param context.pkg the package.json
- * @param context.readme the README
+ * @param context - the project context
+ * @param context.flags - the project flags, with the GitHub owner and repo
+ * @param context.pkg - the package.json
+ * @param context.readme - the README
  * @returns the expected badges
  */
 export function expectedBadges({ flags, pkg, readme }: Readonly<Context>): Badge[] {
@@ -155,8 +155,8 @@ export function expectedBadges({ flags, pkg, readme }: Readonly<Context>): Badge
 
 /**
  * Tell if a badge is in the README, by its link in parentheses
- * @param text the README text
- * @param badge the badge
+ * @param text - the README text
+ * @param badge - the badge
  * @returns true when present
  */
 export function hasBadge(text: string, badge: Readonly<Badge>) {
@@ -177,7 +177,7 @@ interface Thanks {
 
 /**
  * Tell if the project depends on one of the packages
- * @param names the package names
+ * @param names - the package names
  * @returns the test
  */
 const depends =
@@ -187,7 +187,7 @@ const depends =
 
 /**
  * Tell if the README mentions a word
- * @param word the word
+ * @param word - the word
  * @returns the test
  */
 const mentions =
@@ -242,10 +242,10 @@ export const thanksList: readonly Thanks[] = [
 
 /**
  * Build the markdown line of a thanks entry
- * @param thanks the tool to thank
- * @param thanks.description what the tool brings
- * @param thanks.label the tool name
- * @param thanks.link the tool home page
+ * @param thanks - the tool to thank
+ * @param thanks.description - what the tool brings
+ * @param thanks.label - the tool name
+ * @param thanks.link - the tool home page
  * @returns like `- [Vitest](https://...) : super fast vite-native testing framework`
  */
 export function thanksLine({ description, label, link }: Readonly<Thanks>) {
@@ -254,8 +254,8 @@ export function thanksLine({ description, label, link }: Readonly<Thanks>) {
 
 /**
  * Tell if the README thanks a tool with a list entry of its linked label, ignoring the case. A link to the tool elsewhere in the README is not a thanks
- * @param text the README text
- * @param thanks the tool
+ * @param text - the README text
+ * @param thanks - the tool
  * @returns true when thanked
  */
 export function hasThanks(text: string, thanks: Readonly<Thanks>) {
@@ -266,7 +266,7 @@ const headingAndBlankLine = 2
 
 /**
  * Get the lowercase text of a thanks entry line, starting at its label
- * @param line like `- [Vitest](https://...) : ...`
+ * @param line - like `- [Vitest](https://...) : ...`
  * @returns the text without the list marker and the link bracket
  */
 function labelOf(line: string) {
@@ -275,8 +275,8 @@ function labelOf(line: string) {
 
 /**
  * Add a thanks entry to the Thanks section, keeping its list sorted alphabetically by label, ignoring the case
- * @param text the README text, with a Thanks section
- * @param thanks the tool to thank
+ * @param text - the README text, with a Thanks section
+ * @param thanks - the tool to thank
  * @returns the README text with the new entry
  */
 export function addThanksLine(text: string, thanks: Readonly<Thanks>) {
@@ -291,8 +291,8 @@ export function addThanksLine(text: string, thanks: Readonly<Thanks>) {
 
 /**
  * Remove the entry of a tool from the README, matching its linked label, ignoring the case
- * @param text the README text
- * @param thanks the tool to stop thanking
+ * @param text - the README text
+ * @param thanks - the tool to stop thanking
  * @returns the README text without the entry line
  */
 export function removeThanksLine(text: string, thanks: Readonly<Thanks>) {

@@ -10,7 +10,7 @@ interface UpdateComposerProps {
 
 /**
  * The box to answer Claude: Enter sends the message, Shift+Enter adds a line
- * @param props the props
+ * @param props - the props
  * @returns the box and its Send button
  */
 export function UpdateComposer({ chat }: Readonly<UpdateComposerProps>) {

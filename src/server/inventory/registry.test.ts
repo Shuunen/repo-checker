@@ -3,8 +3,8 @@ import { createRegistry, realRegistryDeps, type RegistryDeps } from './registry.
 
 /**
  * Build a fake registry
- * @param manifests the manifest of each package, by name, a missing one fails like a 404
- * @param advisories the answer of the bulk endpoint, `failing` to make it fail
+ * @param manifests - the manifest of each package, by name, a missing one fails like a 404
+ * @param advisories - the answer of the bulk endpoint, `failing` to make it fail
  * @returns the dependencies, with the clock and the calls
  */
 function fakeRegistry(manifests: Readonly<Record<string, unknown>>, advisories: Readonly<Record<string, unknown[]>> | 'failing' = {}) {

@@ -21,7 +21,7 @@ interface Line {
 
 /**
  * Say what a tool is run on: its command, its file, its pattern or its url
- * @param input the input of the tool
+ * @param input - the input of the tool
  * @returns a short text, empty when the input says nothing readable
  */
 function detailOf(input: Readonly<Record<string, unknown>> = {}) {
@@ -31,7 +31,7 @@ function detailOf(input: Readonly<Record<string, unknown>> = {}) {
 
 /**
  * Turn one content block of Claude into what the chat shows
- * @param block the block
+ * @param block - the block
  * @returns the events, none for a block the chat does not show, like the thinking
  */
 function fromBlock(block: Readonly<Block>): ChatEvent[] {
@@ -42,7 +42,7 @@ function fromBlock(block: Readonly<Block>): ChatEvent[] {
 
 /**
  * Turn one line of the output of Claude into what the chat shows: its text and its tools, and the end of its turn. Anything else, like the hooks, the status or the thinking, is left out, and so is a line that is not json
- * @param text the line
+ * @param text - the line
  * @returns the events, none for a line the chat does not show
  * @example parseLine('{"type":"result","is_error":false}') // [{ isError: false, type: 'done' }]
  */

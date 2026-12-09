@@ -14,7 +14,7 @@ export type ForkProof = { clone: LocalClone | undefined; ok: true; repo: GithubR
 
 /**
  * Prove the fork delete is still safe, from scratch: it is still a fork of the owner, every branch is compared with the parent again, no pull request is open, every comparison worked, its clone if any is fetched again and clean, and the gh token may delete. The strict `pristine-fork` rule has the last word. Nothing the page said is trusted
- * @param options what to act on
+ * @param options - what to act on
  * @returns the fork and its clean clone, or the reason to refuse
  * @throws {Error} when gh fails for a reason other than a 404
  * @example const proof = await proveFork({ gh: ghCli, git: realGit, name: 'qbt-theme', owner: 'Shuunen', target })

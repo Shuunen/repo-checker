@@ -55,7 +55,7 @@ const statusPrefix = 3
 
 /**
  * The paths git reports as changed, from the `git status --porcelain` lines, like ` M a.ts`, `?? b.txt` or `R  old -> new`
- * @param lines the lines
+ * @param lines - the lines
  * @returns the paths, relative to the clone
  */
 export function changedPaths(lines: readonly string[]) {
@@ -70,11 +70,11 @@ export function changedPaths(lines: readonly string[]) {
 
 /**
  * Find the clone of the project: the target itself in single project mode, one of its folders otherwise. Like the scan, only a usable clone of the owner gets file checks
- * @param options the action options
- * @param options.git how the clones are read
- * @param options.name the project name
- * @param options.owner the GitHub owner
- * @param options.target the folder of projects, or the project itself
+ * @param options - the action options
+ * @param options.git - how the clones are read
+ * @param options.name - the project name
+ * @param options.owner - the GitHub owner
+ * @param options.target - the folder of projects, or the project itself
  * @returns the clone, or the reason there is none
  */
 export async function findClone({ git, name, owner, target }: Readonly<ActionOptions>): Promise<{ clone: LocalClone } | { reason: string }> {
@@ -86,7 +86,7 @@ export async function findClone({ git, name, owner, target }: Readonly<ActionOpt
 
 /**
  * Plan the fixes of a project, or of one rule of it, from scratch: the file checks run on the files as they are now, and what they would change is planned on them, files with uncommitted changes included, which are listed as merged
- * @param options what to fix
+ * @param options - what to fix
  * @returns the plan, or the reason there is nothing to do
  */
 export async function planOf(options: Readonly<FixOptions>): Promise<Plan | { reason: string }> {
@@ -106,9 +106,9 @@ export async function planOf(options: Readonly<FixOptions>): Promise<Plan | { re
 
 /**
  * Fingerprint a plan, so the fix can be refused when it is not the plan the user saw
- * @param plans the files and their new content
- * @param installs the dev dependencies to install
- * @param remote what is set on GitHub
+ * @param plans - the files and their new content
+ * @param installs - the dev dependencies to install
+ * @param remote - what is set on GitHub
  * @returns a hash of the plan
  */
 export function planFingerprint(plans: readonly FixPlan[], installs: readonly string[], remote?: RemoteFix) {

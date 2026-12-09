@@ -12,8 +12,8 @@ const apiRepo = { archived: true, fork: false, name: 'old', owner: { login: 'Own
 
 /**
  * Run git in a folder, failing the test when git fails
- * @param folder the folder
- * @param args the git arguments
+ * @param folder - the folder
+ * @param args - the git arguments
  * @returns the output
  */
 async function git(folder: string, ...args: readonly string[]) {
@@ -36,7 +36,7 @@ interface Workspace {
 
 /**
  * Create a real clone with work to save, and fake git readers that read it as the scan would
- * @param fresh what changed in the fresh read of the clone
+ * @param fresh - what changed in the fresh read of the clone
  * @returns the workspace
  */
 async function makeWorkspace(fresh: Readonly<Partial<LocalClone>> = {}): Promise<Workspace> {
@@ -87,9 +87,9 @@ const nothingWrong: Behavior = { cannotReadBack: false, isStuck: false }
 
 /**
  * A fake gh that answers the repo, which a PATCH really archives or unarchives, recording what was called
- * @param patch whether each PATCH works, in order: unarchive then archive again
- * @param repo the API repo
- * @param behavior what goes wrong after the PATCH calls, nothing by default
+ * @param patch - whether each PATCH works, in order: unarchive then archive again
+ * @param repo - the API repo
+ * @param behavior - what goes wrong after the PATCH calls, nothing by default
  * @returns the fake runner
  */
 function fakeGh(patch: readonly [boolean, boolean] = [true, true], repo: Readonly<Record<string, unknown>> = apiRepo, behavior: Readonly<Behavior> = nothingWrong) {
@@ -108,7 +108,7 @@ function fakeGh(patch: readonly [boolean, boolean] = [true, true], repo: Readonl
 
 /**
  * The PATCH calls of a fake gh, as the archived value each one set
- * @param gh the fake gh
+ * @param gh - the fake gh
  * @returns like `['archived=false', 'archived=true']`
  */
 function patched(gh: ReturnType<typeof fakeGh>) {

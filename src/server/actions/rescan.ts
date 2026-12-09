@@ -21,14 +21,14 @@ export type RescanOutcome = Refusable<{ result: ProjectResult | undefined; targe
 
 /**
  * Scan one project again and keep the result as it is checked: its repo from GitHub, its clone read with a fresh fetch, then the same checks as the scan. The pull request counts, the CI status and the date of the last own commit, which only a full scan reads, are kept from what the memory holds
- * @param options what to scan
- * @param options.gh runs gh
- * @param options.git how the clones are read
- * @param options.memory remembers the result
- * @param options.name the repo name
- * @param options.owner the GitHub owner
- * @param options.rules the rules split by flavor
- * @param options.target the folder of projects
+ * @param options - what to scan
+ * @param options.gh - runs gh
+ * @param options.git - how the clones are read
+ * @param options.memory - remembers the result
+ * @param options.name - the repo name
+ * @param options.owner - the GitHub owner
+ * @param options.rules - the rules split by flavor
+ * @param options.target - the folder of projects
  * @returns the checked project, undefined when it is gone, or the reason it could not be scanned
  * @example const outcome = await rescanResult({ gh: ghCli, git: realGit, name: 'finga', owner: 'Shuunen', rules, target })
  */

@@ -21,7 +21,7 @@ const conversation: ChatEvent[] = [
 
 /**
  * Open the project page and the update modal
- * @param chat the events the server streams, none to leave the stream empty
+ * @param chat - the events the server streams, none to leave the stream empty
  * @returns the fake fetch
  */
 async function openUpdate(chat: readonly ChatEvent[] = conversation) {
@@ -34,8 +34,8 @@ async function openUpdate(chat: readonly ChatEvent[] = conversation) {
 
 /**
  * A fake server that answers one route with the given response and every other with a success
- * @param suffix the end of the url of the route
- * @param answer what the route answers, or the error when it cannot be reached
+ * @param suffix - the end of the url of the route
+ * @param answer - what the route answers, or the error when it cannot be reached
  * @returns the fake fetch
  */
 function answerRoute(suffix: string, answer: Error | Response): typeof fetch {

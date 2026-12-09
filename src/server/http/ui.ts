@@ -55,7 +55,7 @@ export interface UiEnvironment {
 
 /**
  * Read the port of the ui server
- * @param value the port as typed, the default port when undefined
+ * @param value - the port as typed, the default port when undefined
  * @returns the port
  * @throws {TypeError} when it is not a whole number between 0 and 65535
  */
@@ -67,8 +67,8 @@ function parsePort(value = String(defaultPort)) {
 
 /**
  * Close the running server once it is up, then restart
- * @param started the server being started
- * @param restart replaces the process
+ * @param started - the server being started
+ * @param restart - replaces the process
  */
 async function closeThenRestart(started: Promise<{ close: () => Promise<void> }>, restart: () => void) {
   const server = await started
@@ -78,22 +78,22 @@ async function closeThenRestart(started: Promise<{ close: () => Promise<void> }>
 
 /**
  * Start the ui server on the target, it keeps running until the process stops
- * @param options what the server needs from the command line
- * @param options.fetch false with `--no-fetch`
- * @param options.isNitpick true with `--nitpick`
- * @param options.owner the owner given with `--owner`
- * @param options.port the port as typed
- * @param options.rules the rules
- * @param options.shouldOpen false with `--no-open`
- * @param options.target the folder to scan
- * @param environment what the server needs from its environment
- * @param environment.exit stops the process
- * @param environment.gh runs gh
- * @param environment.openBrowser open the dashboard in the browser
- * @param environment.print print a block of text
- * @param environment.restart start a new server in place of this one
- * @param environment.startServer start the HTTP server
- * @param environment.ignoredFile where the ignored rules are saved
+ * @param options - what the server needs from the command line
+ * @param options.fetch - false with `--no-fetch`
+ * @param options.isNitpick - true with `--nitpick`
+ * @param options.owner - the owner given with `--owner`
+ * @param options.port - the port as typed
+ * @param options.rules - the rules
+ * @param options.shouldOpen - false with `--no-open`
+ * @param options.target - the folder to scan
+ * @param environment - what the server needs from its environment
+ * @param environment.exit - stops the process
+ * @param environment.gh - runs gh
+ * @param environment.openBrowser - open the dashboard in the browser
+ * @param environment.print - print a block of text
+ * @param environment.restart - start a new server in place of this one
+ * @param environment.startServer - start the HTTP server
+ * @param environment.ignoredFile - where the ignored rules are saved
  * @returns 0, the server keeps the process alive
  * @throws {TypeError} when the port is wrong
  * @example await startUi({ fetch: true, isNitpick: false, owner: undefined, port: undefined, rules, shouldOpen: true, target }, { exit, gh: ghCli, openBrowser, print: console.log, restart, startServer })

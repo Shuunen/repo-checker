@@ -7,8 +7,8 @@ const noValues: MetadataValues = { description: '', homepage: '' }
 
 /**
  * The state of the Sync infos dialog: the preview of the server, and the values shown in the inputs, which start as the proposed ones and are sent with the confirmation, edited or not
- * @param name the repo name
- * @param fallbackHomepage the homepage proposed when the server proposes none, like the GitHub project url
+ * @param name - the repo name
+ * @param fallbackHomepage - the homepage proposed when the server proposes none, like the GitHub project url
  * @returns what the button and the dialog need
  * @example const sync = useSyncGithubMetadata('finga', 'https://github.com/owner/finga')
  */

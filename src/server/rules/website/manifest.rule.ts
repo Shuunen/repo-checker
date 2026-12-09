@@ -39,7 +39,7 @@ export const manifestColors = defineRule({
 
 /**
  * Every image path a manifest mentions: icons, screenshots and the icons of its shortcuts
- * @param content the parsed manifest
+ * @param content - the parsed manifest
  * @returns the local image paths
  */
 function imageSources(content: Readonly<Record<string, unknown>>) {
@@ -52,8 +52,8 @@ function imageSources(content: Readonly<Record<string, unknown>>) {
 
 /**
  * The places an image of a manifest can be served from: next to the manifest, or the public folder of the project
- * @param manifestFile the path of the manifest
- * @param src the image path written in the manifest
+ * @param manifestFile - the path of the manifest
+ * @param src - the image path written in the manifest
  * @returns the project paths where the image can be
  */
 function imageCandidates(manifestFile: string, src: string) {

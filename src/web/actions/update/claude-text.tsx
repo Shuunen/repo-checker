@@ -10,7 +10,7 @@ interface ClaudeTextProps {
 
 /**
  * What Claude says, rendered from markdown
- * @param props the props
+ * @param props - the props
  * @returns the message
  */
 export function ClaudeText({ onChoose, text }: Readonly<ClaudeTextProps>) {

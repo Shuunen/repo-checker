@@ -51,7 +51,7 @@ export const outputTasks = ['build:vite', 'test:unit']
 
 /**
  * List the build tasks the `lint:repo` task of a project must depend on: every `build:*` script but `build:assets` (it makes the icons from a source image, not part of the build), because repo-check looks at the build output. The `build` script is left out, it often runs `turbo run` itself
- * @param pkg the package.json
+ * @param pkg - the package.json
  * @returns the task names
  * @example repoBuildTasks({ scripts: { 'build:tsc': 'tsc -b', 'build:vite': 'vite build', dev: 'vite' } }) // ['build:tsc', 'build:vite']
  */
@@ -61,8 +61,8 @@ export function repoBuildTasks(pkg: Readonly<PackageJson> | undefined) {
 
 /**
  * Get the declaration of a task, as written by the fixes. Its keys are in alphabetical order, the order the fixes keep a json file in, so the file is not rewritten
- * @param name the task name
- * @param pkg the package.json: every task but `lint:install` depends on it when it has one, and `lint:repo`, or a task whose script reads `dist/`, on the builds it has
+ * @param name - the task name
+ * @param pkg - the package.json: every task but `lint:install` depends on it when it has one, and `lint:repo`, or a task whose script reads `dist/`, on the builds it has
  * @returns the task
  * @example defaultTask('lint:types') // { inputs: ['src/**\/*.{ts,tsx}', 'tsconfig*.json'] }
  */
@@ -76,7 +76,7 @@ export function defaultTask(name: string, pkg?: Readonly<PackageJson>): TurboTas
 
 /**
  * List the tasks the scripts `check`, `lint` and `test` run through `turbo run`
- * @param pkg the package.json
+ * @param pkg - the package.json
  * @returns the task names, sorted
  * @example turboRunTasks({ scripts: { lint: 'turbo run lint:types lint:format' } }) // ['lint:format', 'lint:types']
  */
@@ -88,8 +88,8 @@ function turboRunTasks(pkg: Readonly<PackageJson> | undefined) {
 
 /**
  * Find a task in turbo.json, named as is or `//#name` for a task of the root package
- * @param tasks the tasks of turbo.json
- * @param name the task name
+ * @param tasks - the tasks of turbo.json
+ * @param name - the task name
  * @returns the key and the task, undefined when the task is not declared
  * @example findTask({ '//#lint:types': {} }, 'lint:types') // { key: '//#lint:types', task: {} }
  */
@@ -100,7 +100,7 @@ export function findTask(tasks: Readonly<Record<string, TurboTask>> | undefined,
 
 /**
  * Read turbo.json
- * @param files the project files reader
+ * @param files - the project files reader
  * @returns the parsed file, undefined when the project has none
  */
 export async function readTurbo(files: FileReader) {
@@ -110,7 +110,7 @@ export async function readTurbo(files: FileReader) {
 
 /**
  * Put the arrays of strings of a json text on one line, like the formatter does, the json edits expand them
- * @param text the json text
+ * @param text - the json text
  * @returns the json text, with each array of strings on one line
  * @example collapseArrays('{ "a": [\n  "b",\n  "c"\n] }') // '{ "a": ["b", "c"] }'
  */
@@ -120,8 +120,8 @@ export function collapseArrays(text: string) {
 
 /**
  * Build a turbo.json for some tasks
- * @param names the task names
- * @param pkg the package.json
+ * @param names - the task names
+ * @param pkg - the package.json
  * @returns the file text
  * @example buildTurboJson(['lint:types'])
  */
@@ -132,7 +132,7 @@ export function buildTurboJson(names: readonly string[], pkg?: Readonly<PackageJ
 
 /**
  * List the tasks turbo.json must declare: the ones run by `turbo run`, and the ones they depend on, like `lint:install` and the builds
- * @param pkg the package.json
+ * @param pkg - the package.json
  * @returns the task names, sorted
  * @example turboTasks({ scripts: { lint: 'turbo run lint:types', 'lint:install': 'pnpm install' } }) // ['lint:install', 'lint:types']
  */
@@ -143,7 +143,7 @@ export function turboTasks(pkg: Readonly<PackageJson> | undefined) {
 
 /**
  * Get the prefix of the task names: turbo.json of a single package project declares its tasks as `//#name`, root tasks
- * @param tasks the tasks of turbo.json
+ * @param tasks - the tasks of turbo.json
  * @returns `//#` when the tasks are root tasks, empty otherwise
  * @example rootPrefix({ '//#lint:types': {} }) // '//#'
  */
@@ -153,8 +153,8 @@ export function rootPrefix(tasks: Readonly<Record<string, TurboTask>> | undefine
 
 /**
  * Write the tasks a task depends on with the prefix of the file
- * @param task the task
- * @param prefix the prefix of the task names, see `rootPrefix`
+ * @param task - the task
+ * @param prefix - the prefix of the task names, see `rootPrefix`
  * @returns the task, its `dependsOn` prefixed
  * @example prefixed({ dependsOn: ['lint:install'] }, '//#') // { dependsOn: ['//#lint:install'] }
  */

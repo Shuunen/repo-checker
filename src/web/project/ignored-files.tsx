@@ -5,7 +5,7 @@ const maxListed = 20
 
 /**
  * Say how many ignored files would be lost
- * @param count how many ignored files the clone holds
+ * @param count - how many ignored files the clone holds
  * @returns the sentence
  */
 function lostText(count: number) {
@@ -21,7 +21,7 @@ interface IgnoredFilesProps {
 
 /**
  * The files git ignores that a delete of a clone would lose (a `.env`, a local database), the first ones listed and all of them counted
- * @param props the props
+ * @param props - the props
  * @returns the list and the sentence
  */
 export function IgnoredFiles({ files }: Readonly<IgnoredFilesProps>) {

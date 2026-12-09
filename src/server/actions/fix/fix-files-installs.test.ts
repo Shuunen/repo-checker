@@ -32,7 +32,7 @@ const fine = { ok: true, stderr: '', stdout: '' }
 
 /**
  * Create a folder of projects with a clone `app` whose `a.txt` says old
- * @param changedFiles the uncommitted files of the clone
+ * @param changedFiles - the uncommitted files of the clone
  * @returns what an action needs
  */
 async function makeWorkspace(changedFiles: string[] = []) {

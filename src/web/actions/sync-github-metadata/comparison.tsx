@@ -10,7 +10,7 @@ interface ComparisonProps {
 
 /**
  * How two values compare: equal in green with a check, different in orange with a cross
- * @param props the props
+ * @param props - the props
  * @returns the badge
  */
 export function Comparison({ isEqual, testId }: Readonly<ComparisonProps>) {

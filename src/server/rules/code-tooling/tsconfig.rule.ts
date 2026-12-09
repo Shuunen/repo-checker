@@ -29,11 +29,11 @@ export const tsconfigCompilerOptions = defineRule({
 
 /**
  * A rule that requires a compiler option, fixable with a default value
- * @param options the options
- * @param options.id the check id
- * @param options.isSet tell if the current value is fine
- * @param options.option the compiler option name
- * @param options.value the value set by the fix
+ * @param options - the options
+ * @param options.id - the check id
+ * @param options.isSet - tell if the current value is fine
+ * @param options.option - the compiler option name
+ * @param options.value - the value set by the fix
  * @returns the rule
  */
 function requireCompilerOption({ id, isSet, option, value }: Readonly<{ id: string; isSet: (current: unknown) => boolean; option: string; value: unknown }>) {

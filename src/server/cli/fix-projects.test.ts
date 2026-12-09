@@ -22,7 +22,7 @@ const gh = vi.fn<GhRunner>(() => Promise.resolve({ ok: false, stderr: 'gh: not l
 
 /**
  * Create a clone `app` whose a.txt says `old`, with fake git readers that list it
- * @param fields what to change in the clone as the inventory reads it
+ * @param fields - what to change in the clone as the inventory reads it
  * @returns the clone and the readers
  */
 async function makeClone(fields: Readonly<Partial<LocalClone>> = {}) {
@@ -37,8 +37,8 @@ async function makeClone(fields: Readonly<Partial<LocalClone>> = {}) {
 
 /**
  * The result of a project, with a finding that has an edit or not
- * @param clone the clone
- * @param hasEdit true when the finding comes with a file edit
+ * @param clone - the clone
+ * @param hasEdit - true when the finding comes with a file edit
  * @returns the result
  */
 function resultOf(clone: LocalClone, hasEdit: boolean): ProjectResult {
@@ -48,7 +48,7 @@ function resultOf(clone: LocalClone, hasEdit: boolean): ProjectResult {
 
 /**
  * Fake git readers that find each clone by its path
- * @param clones the clones
+ * @param clones - the clones
  * @returns the readers
  */
 function readersOf(...clones: readonly LocalClone[]): GitReaders {

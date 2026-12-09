@@ -14,7 +14,7 @@ const apiRepo = { archived: false, fork: false, name: 'finga', owner: { login: '
 
 /**
  * A fake gh that answers `api repos/Owner/finga` with the repo, or a 404
- * @param repo the API repo, `missing` for a 404
+ * @param repo - the API repo, `missing` for a 404
  * @returns the fake runner
  */
 function fakeGh(repo: Readonly<Record<string, unknown>> | 'missing' = apiRepo) {
@@ -23,7 +23,7 @@ function fakeGh(repo: Readonly<Record<string, unknown>> | 'missing' = apiRepo) {
 
 /**
  * A clone as the inventory reads it
- * @param fields what to change
+ * @param fields - what to change
  * @returns the clone
  */
 function aClone(fields: Readonly<Partial<LocalClone>> = {}): LocalClone {
@@ -32,8 +32,8 @@ function aClone(fields: Readonly<Partial<LocalClone>> = {}): LocalClone {
 
 /**
  * Fake git readers: the folder lists the given clones, a fresh read gives the given clone
- * @param listed the clones the folder lists
- * @param fresh the clone a fresh read gives
+ * @param listed - the clones the folder lists
+ * @param fresh - the clone a fresh read gives
  * @returns the readers
  */
 function readers(listed: readonly LocalClone[], fresh = aClone()): GitReaders {

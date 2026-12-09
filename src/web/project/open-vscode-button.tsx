@@ -10,7 +10,7 @@ interface OpenVscodeButtonProps {
 
 /**
  * The Open in VS Code action: it opens the clone in VS Code through the `vscode://` link, nothing to confirm since nothing changes
- * @param props the props
+ * @param props - the props
  * @returns the button, nothing when the project has no clone
  */
 export function OpenVscodeButton({ project }: Readonly<OpenVscodeButtonProps>) {

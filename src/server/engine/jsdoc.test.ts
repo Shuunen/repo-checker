@@ -8,7 +8,7 @@ const files = allFiles.filter(file => !file.endsWith('.test.ts')).toSorted()
 
 /**
  * Read an engine file
- * @param file the file name
+ * @param file - the file name
  * @returns the text of the file
  */
 function read(file: string) {
@@ -17,7 +17,7 @@ function read(file: string) {
 
 /**
  * Get the first comment of a file
- * @param file the file name
+ * @param file - the file name
  * @returns the text up to the end of the first comment
  */
 function firstComment(file: string) {
@@ -27,7 +27,7 @@ function firstComment(file: string) {
 
 /**
  * List the top level declarations and interface properties that have no JSDoc, read line by line: a declaration starts a line, a property is indented by two spaces inside an interface, and a documented one follows the line that ends a comment
- * @param file the file name
+ * @param file - the file name
  * @returns the first line of each undocumented node
  */
 function undocumented(file: string) {

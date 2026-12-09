@@ -43,7 +43,7 @@ interface InvalidCase extends ValidCase {
 
 /**
  * Serialize a package.json like most projects do: two spaces indent and a final new line
- * @param pkg the package.json content
+ * @param pkg - the package.json content
  * @returns the text
  */
 export function toJsonText(pkg: Readonly<PackageJson>) {
@@ -52,9 +52,9 @@ export function toJsonText(pkg: Readonly<PackageJson>) {
 
 /**
  * Build the fake files of a case
- * @param testCase the case
- * @param testCase.files the other files
- * @param testCase.pkg the package.json content
+ * @param testCase - the case
+ * @param testCase.files - the other files
+ * @param testCase.pkg - the package.json content
  * @returns the files by path
  */
 function toFiles({ files = {}, pkg }: Readonly<ValidCase>) {
@@ -63,8 +63,8 @@ function toFiles({ files = {}, pkg }: Readonly<ValidCase>) {
 
 /**
  * Check a valid case
- * @param rule the rule
- * @param testCase the case
+ * @param rule - the rule
+ * @param testCase - the case
  * @returns the findings, expected to be empty
  */
 async function checkValid(rule: Readonly<Rule>, testCase: Readonly<ValidCase>) {
@@ -75,8 +75,8 @@ async function checkValid(rule: Readonly<Rule>, testCase: Readonly<ValidCase>) {
 
 /**
  * Check an invalid case, then fix it and check again
- * @param rule the rule
- * @param testCase the case
+ * @param rule - the rule
+ * @param testCase - the case
  * @returns the reported message ids, the fixed files and the count of findings left, to compare with `expectedInvalid`
  */
 async function runInvalid(rule: Readonly<Rule>, testCase: Readonly<InvalidCase>) {
@@ -88,11 +88,11 @@ async function runInvalid(rule: Readonly<Rule>, testCase: Readonly<InvalidCase>)
 
 /**
  * What `runInvalid` should give: the errors, the fixed package.json and nothing left once fixed, or no fix and every error left
- * @param testCase the case
- * @param testCase.errors the expected message ids
- * @param testCase.installs the expected dev dependencies to install
- * @param testCase.output the expected package.json or file text once fixed
- * @param testCase.remaining the expected findings left after the fix
+ * @param testCase - the case
+ * @param testCase.errors - the expected message ids
+ * @param testCase.installs - the expected dev dependencies to install
+ * @param testCase.output - the expected package.json or file text once fixed
+ * @param testCase.remaining - the expected findings left after the fix
  * @returns the expected result
  */
 function expectedInvalid({ errors, installs = [], output, remaining }: Readonly<InvalidCase>) {
@@ -102,10 +102,10 @@ function expectedInvalid({ errors, installs = [], output, remaining }: Readonly<
 
 /**
  * Run a rule on valid and invalid cases, ESLint RuleTester style. Call it at the top level of a test file, it creates one `describe` named after the rule id
- * @param rule the rule to test
- * @param cases the cases
- * @param cases.valid cases that must report nothing
- * @param cases.invalid cases that must report the given errors, and give the output once fixed
+ * @param rule - the rule to test
+ * @param cases - the cases
+ * @param cases.valid - cases that must report nothing
+ * @param cases.invalid - cases that must report the given errors, and give the output once fixed
  * @example
  * testRule(scriptsNoNpmRun, {
  *   invalid: [{ errors: ['found'], name: 'one script', output: { scripts: { check: 'pnpm lint' } }, pkg: { scripts: { check: 'npm run lint' } } }],
@@ -151,7 +151,7 @@ interface InvalidProjectCase extends ProjectCase {
 
 /**
  * Build the project of a case, from a clean clone of `owner/app` and its plain public repo
- * @param testCase the case
+ * @param testCase - the case
  * @returns the project
  */
 function toProject(testCase: Readonly<ProjectCase>): Project {
@@ -179,8 +179,8 @@ function toProject(testCase: Readonly<ProjectCase>): Project {
 
 /**
  * Check a project case
- * @param rule the project rule
- * @param testCase the case
+ * @param rule - the project rule
+ * @param testCase - the case
  * @returns the reported message ids and actions
  */
 async function runProjectCase(rule: Readonly<ProjectRule>, testCase: Readonly<ProjectCase>) {
@@ -191,9 +191,9 @@ async function runProjectCase(rule: Readonly<ProjectRule>, testCase: Readonly<Pr
 
 /**
  * What `runProjectCase` should give for an invalid case: its errors, and its actions or none
- * @param testCase the case
- * @param testCase.actions the expected actions per finding
- * @param testCase.errors the expected message ids
+ * @param testCase - the case
+ * @param testCase.actions - the expected actions per finding
+ * @param testCase.errors - the expected message ids
  * @returns the expected result
  */
 function expectedProjectCase({ actions, errors }: Readonly<InvalidProjectCase>) {
@@ -202,10 +202,10 @@ function expectedProjectCase({ actions, errors }: Readonly<InvalidProjectCase>) 
 
 /**
  * Run a project rule on valid and invalid projects, ESLint RuleTester style. Call it at the top level of a test file
- * @param rule the project rule to test
- * @param cases the cases
- * @param cases.valid projects on which the rule must report nothing
- * @param cases.invalid projects on which the rule must report the given errors and actions
+ * @param rule - the project rule to test
+ * @param cases - the cases
+ * @param cases.valid - projects on which the rule must report nothing
+ * @param cases.invalid - projects on which the rule must report the given errors and actions
  * @example
  * testProjectRule(notCloned, {
  *   invalid: [{ actions: [['clone']], errors: ['missing'], github: {}, name: 'on GitHub only' }],

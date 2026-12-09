@@ -4,7 +4,7 @@ import { nodeVersionRules, npmrcRules } from './node.rule.ts'
 
 /**
  * Get a rule of both tables
- * @param id the check id
+ * @param id - the check id
  * @returns the rule
  */
 function byId(id: string) {

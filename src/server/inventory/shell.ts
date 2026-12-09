@@ -18,9 +18,9 @@ const maxOutputBytes = 67_108_864
 
 /**
  * How to start a binary on a platform. On Windows the package managers and claude are `.cmd` files that only a shell can start: the command is then one string made of fixed words, never of user data
- * @param binary the binary
- * @param args the arguments
- * @param platform `process.platform`
+ * @param binary - the binary
+ * @param args - the arguments
+ * @param platform - `process.platform`
  * @returns the file to start, its arguments, and whether a shell starts it
  * @example startPlan('git', ['status'], 'win32') // { args: ['status'], file: 'git', shell: false }
  */
@@ -31,9 +31,9 @@ export function startPlan(binary: string, args: readonly string[], platform: str
 
 /**
  * Run a command: a fixed binary and an argument array, never a shell string, so user data never becomes shell syntax. Git never prompts for credentials
- * @param binary the binary
- * @param args the arguments
- * @param cwd the folder to run in, the current one when omitted
+ * @param binary - the binary
+ * @param args - the arguments
+ * @param cwd - the folder to run in, the current one when omitted
  * @returns the outcome, it never throws
  * @example const { ok, stdout } = await run('git', ['remote', 'get-url', 'origin'], folder)
  */

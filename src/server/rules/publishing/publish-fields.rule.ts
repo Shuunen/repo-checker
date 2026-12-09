@@ -3,9 +3,9 @@ import { defineRule } from '../../engine/define-rule.ts'
 
 /**
  * Tell if the project is a published package with a package.json
- * @param context the project context
- * @param context.flags the project flags
- * @param context.pkg the package.json
+ * @param context - the project context
+ * @param context.flags - the project flags
+ * @param context.pkg - the package.json
  * @returns true when the publishing rules apply
  */
 function isPublished({ flags, pkg }: Readonly<Context>) {
@@ -14,7 +14,7 @@ function isPublished({ flags, pkg }: Readonly<Context>) {
 
 /**
  * Tell if the project is a published library, not a CLI that only publishes a bin: the entry point rules apply then
- * @param context the project context
+ * @param context - the project context
  * @returns true when the package exposes code to import
  */
 function isPublishedLibrary(context: Readonly<Context>) {

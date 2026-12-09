@@ -21,7 +21,7 @@ interface PageProps {
 
 /**
  * The main part of the page: the health bar and the table of the selected filter
- * @param props the props
+ * @param props - the props
  * @returns the main element
  */
 export function Page({ error, filterId, isScanning, onView, state, view }: Readonly<PageProps>) {

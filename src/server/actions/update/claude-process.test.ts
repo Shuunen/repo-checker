@@ -28,7 +28,7 @@ async function installFakeClaude() {
 
 /**
  * Start the fake claude and collect what it prints until it stops
- * @param folder the folder to run it in
+ * @param folder - the folder to run it in
  * @returns the claude, the lines, and a promise of the message of its end
  */
 function start(folder: string) {

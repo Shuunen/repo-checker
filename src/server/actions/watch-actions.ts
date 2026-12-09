@@ -21,11 +21,11 @@ export interface WatchContext {
 
 /**
  * The actions that read a project again: the rescan after an action, and the watch of the open project
- * @param options builds the options of an action from a repo name
- * @param context what they need
- * @param context.ignored the rules the user ignored
- * @param context.memory what the server remembers about the projects
- * @param context.rules the rules split by flavor
+ * @param options - builds the options of an action from a repo name
+ * @param context - what they need
+ * @param context.ignored - the rules the user ignored
+ * @param context.memory - what the server remembers about the projects
+ * @param context.rules - the rules split by flavor
  * @returns the actions
  * @example const { live, rescan } = createWatchActions(options, { memory, rules })
  */

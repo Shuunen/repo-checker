@@ -6,9 +6,9 @@ const executable = 0o755
 
 /**
  * Write a fake command in a folder, a node script behind a thin launcher so it runs the same on every platform: a `.cmd` on Windows, a `sh` script elsewhere
- * @param folder the folder to put it in
- * @param name the command name, like `pnpm`
- * @param source the javascript the command runs, as an ES module
+ * @param folder - the folder to put it in
+ * @param name - the command name, like `pnpm`
+ * @param source - the javascript the command runs, as an ES module
  */
 export async function writeFakeCommand(folder: string, name: string, source: string) {
   await writeFile(path.join(folder, `${name}.mjs`), source)
@@ -23,7 +23,7 @@ export async function writeFakeCommand(folder: string, name: string, source: str
 
 /**
  * Put folders first in the PATH, with the separator of the platform
- * @param folders the folders
+ * @param folders - the folders
  * @returns the new PATH value
  */
 export function pathWith(...folders: readonly string[]) {
@@ -32,9 +32,9 @@ export function pathWith(...folders: readonly string[]) {
 
 /**
  * Write a fake command that records its arguments, space separated and followed by a newline, in a file, and put the folder first in the PATH
- * @param folder the folder to put it in
- * @param name the command name, like `pnpm`
- * @param argsFile the file that receives the arguments
+ * @param folder - the folder to put it in
+ * @param name - the command name, like `pnpm`
+ * @param argsFile - the file that receives the arguments
  * @returns when it is written
  */
 export async function writeArgsRecorder(folder: string, name: string, argsFile: string) {

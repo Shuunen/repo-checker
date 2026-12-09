@@ -13,7 +13,7 @@ interface FixGitDialogProps {
 
 /**
  * The confirmation before the git fixes: what they would do, read fresh. Nothing changes until Fix is pressed
- * @param props the props
+ * @param props - the props
  * @returns the dialog
  */
 export function FixGitDialog({ dialog, slug }: Readonly<FixGitDialogProps>) {

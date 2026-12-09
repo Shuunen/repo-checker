@@ -25,7 +25,7 @@ const project = (name: string, isFork = false): Project => ({ github: repo(name,
 
 /**
  * A project rule that throws for the project named `bad` and passes for the others, with what it throws
- * @param thrown what the rule throws
+ * @param thrown - what the rule throws
  * @returns the rules split by flavor
  */
 function rulesThrowing(thrown: unknown) {
@@ -40,7 +40,7 @@ function rulesThrowing(thrown: unknown) {
 
 /**
  * A clone as the inventory reads it
- * @param fields what to change
+ * @param fields - what to change
  * @returns the clone
  */
 function aClone(fields: Readonly<Partial<LocalClone>> = {}): LocalClone {
@@ -49,9 +49,9 @@ function aClone(fields: Readonly<Partial<LocalClone>> = {}): LocalClone {
 
 /**
  * A project that has a clone
- * @param name the project name
- * @param fields what to change in the clone
- * @param isFork true for a fork
+ * @param name - the project name
+ * @param fields - what to change in the clone
+ * @param isFork - true for a fork
  * @returns the project
  */
 function cloned(name: string, fields: Readonly<Partial<LocalClone>> = {}, isFork = false): Project {
@@ -60,7 +60,7 @@ function cloned(name: string, fields: Readonly<Partial<LocalClone>> = {}, isFork
 
 /**
  * Read a clone again with a fetch: the checked out branch becomes `fetched`
- * @param local the clone
+ * @param local - the clone
  * @returns the fresh clone
  */
 function fresh(local: LocalClone): Promise<LocalClone> {
@@ -69,7 +69,7 @@ function fresh(local: LocalClone): Promise<LocalClone> {
 
 /**
  * Read a clone again with a fetch, except the clone of the project `bad`, whose fetch throws
- * @param local the clone
+ * @param local - the clone
  * @returns the fresh clone
  */
 function freshExceptBad(local: LocalClone): Promise<LocalClone> {
@@ -78,7 +78,7 @@ function freshExceptBad(local: LocalClone): Promise<LocalClone> {
 
 /**
  * A rule that counts how many times it runs
- * @param calls the counter
+ * @param calls - the counter
  * @returns the rules split by flavor
  */
 function rulesCounting(calls: string[]) {

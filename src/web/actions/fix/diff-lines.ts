@@ -15,9 +15,9 @@ interface DiffLine {
 
 /**
  * Tell what happened to the lines of a part of a diff
- * @param part the part
- * @param part.added true when the lines are new
- * @param part.removed true when the lines go
+ * @param part - the part
+ * @param part.added - true when the lines are new
+ * @param part.removed - true when the lines go
  * @returns the kind
  */
 function kindOf({ added, removed }: Readonly<{ added?: boolean; removed?: boolean }>): LineKind {
@@ -30,8 +30,8 @@ const contextLines = 15
 
 /**
  * The line that says how many unchanged lines are left out, nothing when none is
- * @param count how many lines are left out
- * @param id a key that is unique in the diff
+ * @param count - how many lines are left out
+ * @param id - a key that is unique in the diff
  * @returns the line in a list, empty when nothing is left out
  */
 function skip(count: number, id: string): DiffLine[] {
@@ -40,7 +40,7 @@ function skip(count: number, id: string): DiffLine[] {
 
 /**
  * Keep the changed lines and the unchanged lines around them, a run of other unchanged lines becomes one line that says how many were left out
- * @param lines every line of the diff
+ * @param lines - every line of the diff
  * @returns the lines to show
  */
 function withContext(lines: readonly DiffLine[]): DiffLine[] {
@@ -56,8 +56,8 @@ function withContext(lines: readonly DiffLine[]): DiffLine[] {
 
 /**
  * Compare the text of a file now and once fixed, line by line, showing only the changes with 15 unchanged lines around them
- * @param before the text now, empty when the file does not exist yet
- * @param after the text once fixed
+ * @param before - the text now, empty when the file does not exist yet
+ * @param after - the text once fixed
  * @returns the lines in order, each added, removed or kept, and a `skipped` line where unchanged lines were left out
  * @example diffLinesOf('a\nb\n', 'a\nc\n') // [{ kind: 'kept', text: 'a' }, { kind: 'removed', text: 'b' }, { kind: 'added', text: 'c' }] with ids
  */

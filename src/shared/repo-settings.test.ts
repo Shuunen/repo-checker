@@ -5,8 +5,8 @@ const fine: RepoSettings = { allowMergeCommit: false, allowRebaseMerge: true, al
 
 /**
  * The ids of the settings to fix for a repo
- * @param settings what differs from a repo that is fine
- * @param isPrivate true for a private repo
+ * @param settings - what differs from a repo that is fine
+ * @param isPrivate - true for a private repo
  * @returns the ids
  */
 function idsOf(settings: Partial<RepoSettings> | undefined, isPrivate = false) {

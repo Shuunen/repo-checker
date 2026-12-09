@@ -48,7 +48,7 @@ interface Parsed {
 
 /**
  * Turn an option value into the text that was typed, cac reads `--port=8080` as a number
- * @param value the value cac gave
+ * @param value - the value cac gave
  * @returns the text, undefined when the option was not given
  */
 function asText(value: unknown) {
@@ -57,7 +57,7 @@ function asText(value: unknown) {
 
 /**
  * Declare the command line to cac: one command that takes words, and the options
- * @param parsed receives the words and the options once cac ran the command
+ * @param parsed - receives the words and the options once cac ran the command
  * @returns the cac instance
  */
 function declareCli(parsed: Parsed) {
@@ -79,7 +79,7 @@ function declareCli(parsed: Parsed) {
 
 /**
  * Parse the command line with cac
- * @param argv the arguments, without node and the script
+ * @param argv - the arguments, without node and the script
  * @returns the options, and the command: `ui` or undefined for the report
  * @throws {Error} on an unknown option, a missing value or an unknown command
  */
@@ -107,8 +107,8 @@ function parseOptions(argv: readonly string[]) {
 
 /**
  * Expand a leading `~` to the home folder, the shell does not do it after `--target=`
- * @param value the target as typed
- * @param home the home folder
+ * @param value - the target as typed
+ * @param home - the home folder
  * @returns the target with `~` expanded
  * @example expandHome('~/Projects', '/home/me') // '/home/me/Projects'
  */
@@ -118,8 +118,8 @@ export function expandHome(value: string, home: string) {
 
 /**
  * Resolve the target folder
- * @param cwd the current folder
- * @param value the target as typed, the current folder when undefined
+ * @param cwd - the current folder
+ * @param value - the target as typed, the current folder when undefined
  * @returns the absolute target path
  * @throws {Error} when the target is not an existing folder
  */
@@ -135,15 +135,15 @@ const rulesFolder = path.join(import.meta.dirname, '..', 'rules')
 
 /**
  * Resolve the target and the rules, then start the ui server on it
- * @param options the parsed options
- * @param environment the environment
- * @param environment.cwd the current folder
- * @param environment.exit stops the process
- * @param environment.gh runs gh
- * @param environment.openBrowser open the dashboard in the browser
- * @param environment.print print a block of text
- * @param environment.restart start a new server in place of this one
- * @param environment.startServer start the HTTP server
+ * @param options - the parsed options
+ * @param environment - the environment
+ * @param environment.cwd - the current folder
+ * @param environment.exit - stops the process
+ * @param environment.gh - runs gh
+ * @param environment.openBrowser - open the dashboard in the browser
+ * @param environment.print - print a block of text
+ * @param environment.restart - start a new server in place of this one
+ * @param environment.startServer - start the HTTP server
  * @returns 0, the server keeps the process alive
  */
 async function runUi(options: Readonly<ReturnType<typeof parseOptions>>, { cwd, exit, gh, openBrowser, print, restart, startServer }: Readonly<CliEnvironment>) {
@@ -153,13 +153,13 @@ async function runUi(options: Readonly<ReturnType<typeof parseOptions>>, { cwd, 
 
 /**
  * Scan the target and print the report
- * @param options the parsed options
- * @param environment the environment
- * @param environment.cwd the current folder
- * @param environment.gh runs gh
- * @param environment.hasColors color the output
- * @param environment.print print a block of text
- * @param environment.printProgress print a progress line
+ * @param options - the parsed options
+ * @param environment - the environment
+ * @param environment.cwd - the current folder
+ * @param environment.gh - runs gh
+ * @param environment.hasColors - color the output
+ * @param environment.print - print a block of text
+ * @param environment.printProgress - print a progress line
  * @returns the exit code: 1 when a finding is an error, 0 otherwise
  */
 async function scanAndReport(options: Readonly<ReturnType<typeof parseOptions>>, { cwd, gh, hasColors, print, printProgress }: Readonly<CliEnvironment>) {
@@ -177,8 +177,8 @@ async function scanAndReport(options: Readonly<ReturnType<typeof parseOptions>>,
 
 /**
  * Run the CLI: scan, print the report grouped by severity, and give the exit code. With the `ui` command, start the server instead
- * @param argv the arguments, without node and the script
- * @param environment the environment
+ * @param argv - the arguments, without node and the script
+ * @param environment - the environment
  * @returns the exit code: 0 when no finding is an error or when the server started, 1 otherwise or when the scan failed
  * @example process.exitCode = await runCli(process.argv.slice(2), { cwd: process.cwd(), gh: ghCli, hasColors: true, print: console.log })
  */

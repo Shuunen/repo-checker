@@ -8,7 +8,7 @@ const url = 'http://127.0.0.1/api/projects/finga/update-project'
 
 /**
  * The app with some actions replaced
- * @param actions the actions to replace
+ * @param actions - the actions to replace
  * @returns the app
  */
 function appWith(actions: Partial<Actions>) {

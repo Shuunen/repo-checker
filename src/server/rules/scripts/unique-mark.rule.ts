@@ -9,8 +9,8 @@ const pluginImport = "import { uniqueMark } from 'shuutils/plugins'"
 
 /**
  * Find where the array that follows `plugins:` ends
- * @param text the text of the config file
- * @param start the index of the opening bracket
+ * @param text - the text of the config file
+ * @param start - the index of the opening bracket
  * @returns the index of the matching closing bracket, -1 when there is none
  */
 function findClosingBracket(text: string, start: number) {
@@ -26,7 +26,7 @@ function findClosingBracket(text: string, start: number) {
 
 /**
  * Add the uniqueMark call as the last item of the plugins array, keeping its layout: one item per line stays that way, a trailing comma stays
- * @param inner the text between the brackets of the plugins array
+ * @param inner - the text between the brackets of the plugins array
  * @returns the new text between the brackets
  */
 function appendPlugin(inner: string) {
@@ -41,7 +41,7 @@ function appendPlugin(inner: string) {
 
 /**
  * Add the uniqueMark plugin of shuutils to the text of a vite or tsdown config: its import after the last one, and its call at the end of the plugins, created when the config has none
- * @param text the text of the config file
+ * @param text - the text of the config file
  * @returns the new text, the same when the config has no `defineConfig({` nor `plugins: [` to put the plugin in
  */
 function addUniqueMark(text: string) {
@@ -58,7 +58,7 @@ function addUniqueMark(text: string) {
 
 /**
  * Read the vite and tsdown configs of the project
- * @param files the reader of the project files
+ * @param files - the reader of the project files
  * @returns the texts in the order of the config files, undefined for a missing one
  */
 function readConfigs(files: FileReader) {
@@ -67,7 +67,7 @@ function readConfigs(files: FileReader) {
 
 /**
  * Tell if one of the configs uses the unique-mark plugin
- * @param texts the texts of the configs
+ * @param texts - the texts of the configs
  * @returns true when one does
  */
 function isMarked(texts: readonly (string | undefined)[]) {

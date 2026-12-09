@@ -17,7 +17,7 @@ interface FixFilesCardProps {
 
 /**
  * The fixes of a project: how many findings have a fix, and the buttons that open what each fix would do to confirm it: the files, the git issues, or both at once, the git issues first. Nothing when no finding has a fix, but the notice of a prevented commit, which stays until it is closed
- * @param props the props
+ * @param props - the props
  * @returns the card, or nothing
  */
 export function FixFilesCard({ findings, project }: Readonly<FixFilesCardProps>) {

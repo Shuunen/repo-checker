@@ -58,8 +58,8 @@ export type AnyRule = ProjectRule | Rule
 /**
  * Define a project rule. It marks the rule as a project rule and lets TypeScript infer the message ids and check every `report` against `meta.messages`
  * @template MessageId the keys of `meta.messages`, inferred
- * @param rule the rule, without `meta.scope`
- * @param rule.meta the id, severity and messages
+ * @param rule - the rule, without `meta.scope`
+ * @param rule.meta - the id, severity and messages
  * @returns the project rule
  * @example
  * export const notCloned = defineProjectRule({
@@ -75,7 +75,7 @@ export function defineProjectRule<MessageId extends string>({ meta, ...rule }: R
 
 /**
  * Tell a project rule from a file rule
- * @param rule a rule of either flavor
+ * @param rule - a rule of either flavor
  * @returns true for a project rule
  */
 export function isProjectRule(rule: Readonly<AnyRule>): rule is ProjectRule {

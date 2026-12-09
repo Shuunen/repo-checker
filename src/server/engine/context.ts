@@ -30,7 +30,7 @@ interface Readme {
 
 /**
  * Read the README of a project
- * @param files the reader of the project files
+ * @param files - the reader of the project files
  * @returns the README, undefined when the project has none
  */
 async function readReadme(files: FileReader): Promise<Readme | undefined> {
@@ -41,8 +41,8 @@ async function readReadme(files: FileReader): Promise<Readme | undefined> {
 
 /**
  * Build the context of one project, flags are detected then overridden by the given ones
- * @param files the reader of the project files
- * @param flags flags that win over the detected ones, mostly for tests
+ * @param files - the reader of the project files
+ * @param flags - flags that win over the detected ones, mostly for tests
  * @returns the context
  * @example const context = await buildContext(diskIo(folder))
  */

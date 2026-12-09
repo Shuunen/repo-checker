@@ -16,9 +16,9 @@ interface FixProjectsOptions {
 
 /**
  * Tell if a project has a file fix to apply
- * @param result the project result
- * @param result.findings the findings
- * @param result.project the project
+ * @param result - the project result
+ * @param result.findings - the findings
+ * @param result.project - the project
  * @returns true when a finding comes with a file edit and the clone is usable
  */
 function hasFileFix({ findings, project }: Readonly<ProjectResult>) {
@@ -27,11 +27,11 @@ function hasFileFix({ findings, project }: Readonly<ProjectResult>) {
 
 /**
  * Apply the file fixes of every project that has some, the same fixes the ui applies after a confirmation: a file with uncommitted changes gets the fix merged into those changes. Nothing is committed, `git diff` shows what changed. A project that cannot be fixed gives a line saying why and the others go on
- * @param results the project results of a scan
- * @param options what fixing needs
- * @param options.gh runs gh
- * @param options.git how the clones are read
- * @param options.rules the rules split by flavor
+ * @param results - the project results of a scan
+ * @param options - what fixing needs
+ * @param options.gh - runs gh
+ * @param options.git - how the clones are read
+ * @param options.rules - the rules split by flavor
  * @returns one line per project that had a fix to apply
  * @example const lines = await fixProjects(projects, { gh: ghCli, rules: splitRules(rules) })
  */

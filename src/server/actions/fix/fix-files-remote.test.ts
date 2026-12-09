@@ -10,8 +10,8 @@ import { fixFiles, previewFixFiles } from './fix-files.ts'
 
 /**
  * A repo as the GitHub API says it
- * @param description the description it has now
- * @param fields what else the API says of it
+ * @param description - the description it has now
+ * @param fields - what else the API says of it
  * @returns the API repo
  */
 function apiRepo(description: string | undefined, fields: Readonly<Record<string, unknown>> = {}) {
@@ -20,10 +20,10 @@ function apiRepo(description: string | undefined, fields: Readonly<Record<string
 
 /**
  * A gh that holds one repo: a PATCH sets its description, unless it is told to refuse
- * @param description the description the repo has at first
- * @param options how the repo behaves
- * @param options.fields what else the API says of the repo
- * @param options.isRefusing true to refuse every PATCH
+ * @param description - the description the repo has at first
+ * @param options - how the repo behaves
+ * @param options.fields - what else the API says of the repo
+ * @param options.isRefusing - true to refuse every PATCH
  * @returns the runner
  */
 function fakeGh(description: string | undefined, { fields = {}, isRefusing = false }: Readonly<{ fields?: Record<string, unknown>; isRefusing?: boolean }> = {}) {
@@ -39,7 +39,7 @@ function fakeGh(description: string | undefined, { fields = {}, isRefusing = fal
 
 /**
  * Create a folder of projects with a clone `app` whose package.json has the given text
- * @param packageJson the package.json, none when left out
+ * @param packageJson - the package.json, none when left out
  * @returns what an action needs
  */
 async function makeWorkspace(packageJson: string | undefined) {

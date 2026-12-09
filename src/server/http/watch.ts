@@ -19,7 +19,7 @@ interface WebServer {
 
 /**
  * The port of the api, read from `--port=` like the ui server does
- * @param argv the arguments of the ui server
+ * @param argv - the arguments of the ui server
  * @returns the port as typed, the default port without `--port`
  */
 function portOf(argv: readonly string[]) {
@@ -28,8 +28,8 @@ function portOf(argv: readonly string[]) {
 
 /**
  * Shorten the paths under a folder in a line of the node watcher, so `C:\\Users\\me\\app\\src\\server\\ui.ts` reads `src/server/ui.ts`
- * @param line a line printed by the api process
- * @param folder the folder the paths are relative to
+ * @param line - a line printed by the api process
+ * @param folder - the folder the paths are relative to
  * @returns the line with the paths relative to the folder, with forward slashes
  * @example shortenPaths("Change detected in 'C:\\\\app\\\\src\\\\ui.ts'", 'C:\\app') // "Change detected in 'src/ui.ts'"
  */
@@ -44,7 +44,7 @@ export function shortenPaths(line: string, folder: string) {
 
 /**
  * Paint one word of a quoted command: the file in cyan, the flags in magenta, the other words in yellow
- * @param word a word of the command
+ * @param word - a word of the command
  * @returns the painted word
  */
 function paintWord(word: string) {
@@ -54,7 +54,7 @@ function paintWord(word: string) {
 
 /**
  * Color a line of the api process: the quoted files and commands, the shortcuts and the actions of the watcher
- * @param line a line already shortened
+ * @param line - a line already shortened
  * @returns the line with ANSI colors
  * @example colorize("Restarting 'src/server/bin.ts ui'")
  */
@@ -76,8 +76,8 @@ export function colorize(line: string) {
 
 /**
  * Forward the lines of a stream of the api process, with shortened paths, and colors when the output is a terminal
- * @param stream what the api prints
- * @param output where to print it
+ * @param stream - what the api prints
+ * @param output - where to print it
  */
 function forward(stream: NodeJS.ReadableStream, output: NodeJS.WriteStream) {
   createInterface({ input: stream }).on('line', line => {
@@ -88,8 +88,8 @@ function forward(stream: NodeJS.ReadableStream, output: NodeJS.WriteStream) {
 
 /**
  * Run the ui server for development: the api restarts itself when a server file changes, and Vite serves the web app with hot reload and proxies `/api` to it. Stops both on Ctrl+C
- * @param script the path of the bin script, the one the api restarts from
- * @param argv the arguments of the ui server, without `--watch`
+ * @param script - the path of the bin script, the one the api restarts from
+ * @param argv - the arguments of the ui server, without `--watch`
  * @returns the code to exit with once stopped
  * @example process.exitCode = await watchUi(process.argv[1], ['ui', '--target=..'])
  */

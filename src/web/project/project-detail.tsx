@@ -16,7 +16,7 @@ interface ProjectDetailProps {
 
 /**
  * Everything the scan knows about one project: who it is, then its findings next to a rail that holds the fixes, the local and fork state and the actions
- * @param props the props
+ * @param props - the props
  * @returns the detail
  */
 export function ProjectDetail({ result: { findings, project }, target }: Readonly<ProjectDetailProps>) {

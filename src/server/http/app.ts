@@ -42,8 +42,8 @@ const shutdownDelay = 100
 
 /**
  * Refuse any request whose host is not 127.0.0.1 or localhost
- * @param context the request context
- * @param next the next handler
+ * @param context - the request context
+ * @param next - the next handler
  * @returns a 403 response for another host, nothing otherwise
  */
 const refuseOtherHosts: MiddlewareHandler = async (context, next) => {
@@ -54,8 +54,8 @@ const refuseOtherHosts: MiddlewareHandler = async (context, next) => {
 
 /**
  * Refuse any request that changes something unless it carries the action header. A web page of another site can post to 127.0.0.1 but cannot add a custom header without a preflight the server never answers
- * @param context the request context
- * @param next the next handler
+ * @param context - the request context
+ * @param next - the next handler
  * @returns a 403 response for a request without the header, nothing otherwise
  */
 const requireActionHeader: MiddlewareHandler = async (context, next) => {
@@ -66,7 +66,7 @@ const requireActionHeader: MiddlewareHandler = async (context, next) => {
 
 /**
  * Read the nitpick mode a page asks for
- * @param value the `nitpick` query parameter
+ * @param value - the `nitpick` query parameter
  * @returns true or false when the page says so, undefined to keep the current mode
  */
 function nitpickOf(value: string | undefined) {
@@ -76,15 +76,15 @@ function nitpickOf(value: string | undefined) {
 
 /**
  * Create the HTTP app: `GET /api/scan` streams the scan as server-sent events, see `ScanEvent`, `?fetch=false` skips git fetch and `?fresh=true` checks every project even when the server remembers its result, `?nitpick=true` or `false` sets the nitpick mode, otherwise it stays as it is. `GET /api/projects/:name/live?since=` watches a project, see `liveProject`. `POST /api/shutdown` answers then stops the server, `POST /api/restart` answers then replaces it with a new one. `POST /api/projects/:name/clone` clones a repo, `GET /api/projects/:name/delete-clone` says what deleting its clone would remove and `POST` deletes it, `POST /api/projects/:name/unarchive-push` pushes the unsaved branches of an archived repo through an unarchive, `GET /api/projects/:name/discard` lists what a discard would throw away with a fingerprint of that list, and `POST` discards it only when `?fingerprint=` still matches. A POST needs the `x-repo-check: 1` header, and every action answers its result as JSON, with status 409 when refused. Every other path serves the built web app, and `/project/*` serves its page too, so a reload on a project address works
- * @param runScan runs a scan of the target
- * @param options where the server runs
- * @param options.actions the actions the page can ask for
- * @param options.ignored the rules the user ignored
- * @param options.isNitpick tells if the nitpick rules run
- * @param options.restart stops this server and starts a new one
- * @param options.shutdown stops the server
- * @param options.target the folder scanned
- * @param options.webFolder the built web app
+ * @param runScan - runs a scan of the target
+ * @param options - where the server runs
+ * @param options.actions - the actions the page can ask for
+ * @param options.ignored - the rules the user ignored
+ * @param options.isNitpick - tells if the nitpick rules run
+ * @param options.restart - stops this server and starts a new one
+ * @param options.shutdown - stops the server
+ * @param options.target - the folder scanned
+ * @param options.webFolder - the built web app
  * @returns the Hono app
  * @example serve({ fetch: createApp(runScan, { actions, ignored, isNitpick, restart, shutdown, target, webFolder }).fetch, hostname: '127.0.0.1' })
  */

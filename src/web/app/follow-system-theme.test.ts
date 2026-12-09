@@ -2,7 +2,7 @@ import { followSystemTheme } from './follow-system-theme.ts'
 
 /**
  * A fake media query whose match can be changed
- * @param matches the first value
+ * @param matches - the first value
  * @returns the query and a function to change it
  */
 function fakeMedia(matches: boolean) {

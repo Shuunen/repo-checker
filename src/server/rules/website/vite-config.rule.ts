@@ -10,8 +10,8 @@ const sections = ['server', 'preview'] as const
 
 /**
  * Tell if a section of a vite config sets a port without `strictPort: true`, so vite silently moves to the next port when it is taken and the app collides with another one
- * @param text the text of the config
- * @param section the section, `server` or `preview`
+ * @param text - the text of the config
+ * @param section - the section, `server` or `preview`
  * @returns true when the section has a port and no strict port
  */
 function lacksStrictPort(text: string, section: string) {
@@ -21,8 +21,8 @@ function lacksStrictPort(text: string, section: string) {
 
 /**
  * Set `strictPort: true` in a section of a vite config, as text so the layout of the file is kept
- * @param text the text of the config
- * @param section the section, `server` or `preview`
+ * @param text - the text of the config
+ * @param section - the section, `server` or `preview`
  * @returns the new text
  * @example addStrictPort('server: { port: 5109 }', 'server') // 'server: { port: 5109, strictPort: true }'
  */
@@ -36,7 +36,7 @@ function addStrictPort(text: string, section: string) {
 
 /**
  * Read the vite config of the project
- * @param files the reader of the project files
+ * @param files - the reader of the project files
  * @returns the file and its text, undefined when there is no config
  */
 async function readViteConfig(files: Readonly<FileReader>) {
@@ -47,8 +47,8 @@ async function readViteConfig(files: Readonly<FileReader>) {
 
 /**
  * Find the closing brace of a block
- * @param text the text
- * @param open the index of the opening brace
+ * @param text - the text
+ * @param open - the index of the opening brace
  * @returns the index of the matching closing brace, the end of the text when there is none
  */
 function closingIndex(text: string, open: number) {
@@ -63,11 +63,11 @@ function closingIndex(text: string, open: number) {
 
 /**
  * Add a property to an object literal, as text. A multiline object gets the property in alphabetical place among its simple keys, an inline one at its end
- * @param text the text of the config
- * @param open the index of the opening brace of the object
- * @param property the property to add
- * @param property.name the key
- * @param property.value the value
+ * @param text - the text of the config
+ * @param open - the index of the opening brace of the object
+ * @param property - the property to add
+ * @param property.name - the key
+ * @param property.value - the value
  * @returns the new text
  * @example addProperty('build: { minify: true }', 7, { name: 'reportCompressedSize', value: 'false' }) // 'build: { minify: true, reportCompressedSize: false }'
  */
@@ -88,7 +88,7 @@ function addProperty(text: string, open: number, { name, value }: Readonly<{ nam
 
 /**
  * Set `build.reportCompressedSize: false` in a vite config
- * @param text the text of the config
+ * @param text - the text of the config
  * @returns the new text
  */
 function disableCompressedSize(text: string) {

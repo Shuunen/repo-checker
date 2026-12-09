@@ -2,8 +2,8 @@ import { countBranchPullRequests, type GhRunner, getLogin, getRemainingCalls, ge
 
 /**
  * A result of the search of open pull requests
- * @param repo the repo name
- * @param login the author of the pull request
+ * @param repo - the repo name
+ * @param login - the author of the pull request
  * @returns the result
  */
 function item(repo: string, login: string) {
@@ -12,8 +12,8 @@ function item(repo: string, login: string) {
 
 /**
  * Build an API repo like the GitHub REST API returns it, with only the fields the scan reads
- * @param name the repo name
- * @param fields the fields to change
+ * @param name - the repo name
+ * @param fields - the fields to change
  * @returns the API repo
  */
 function apiRepo(name: string, fields: Readonly<Record<string, unknown>> = {}) {
@@ -38,7 +38,7 @@ function apiRepo(name: string, fields: Readonly<Record<string, unknown>> = {}) {
 
 /**
  * A fake gh that answers known `gh api` calls with recorded JSON, and fails like gh on anything else
- * @param answers the JSON to return, by joined arguments
+ * @param answers - the JSON to return, by joined arguments
  * @returns the fake runner, it records its calls
  */
 function fakeGh(answers: Readonly<Record<string, unknown>>) {

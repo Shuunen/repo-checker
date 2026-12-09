@@ -2,8 +2,8 @@ import { type ActionResult, refused } from '../../../shared/action.ts'
 
 /**
  * Ask the server to ignore a rule on a project for 24 hours. The `x-repo-check` header is required by the server for any request that changes something
- * @param name the repo name
- * @param ruleId the rule to ignore
+ * @param name - the repo name
+ * @param ruleId - the rule to ignore
  * @throws {Error} with the reason when the server refused it or it failed
  * @example await postIgnoreRule('finga', 'deploy-down')
  */

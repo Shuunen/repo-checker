@@ -7,7 +7,7 @@ const fix = [['fix-github-settings']] as never
 
 /**
  * The GitHub fields of a repo whose settings differ from a repo that is fine
- * @param settings what differs
+ * @param settings - what differs
  * @returns the fields to give to the case
  */
 function repoWith(settings: Partial<RepoSettings>) {

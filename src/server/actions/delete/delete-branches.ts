@@ -13,8 +13,8 @@ interface DeleteBranchesOptions extends ActionOptions {
 
 /**
  * The local branches that can go: every one but the default branch and the checked out one, git cannot delete it
- * @param clone the clone
- * @param defaultBranch the default branch of the repo
+ * @param clone - the clone
+ * @param defaultBranch - the default branch of the repo
  * @returns the branch names
  */
 function deletableOf(clone: Readonly<LocalClone>, defaultBranch: string) {
@@ -23,8 +23,8 @@ function deletableOf(clone: Readonly<LocalClone>, defaultBranch: string) {
 
 /**
  * Say what a branch holds that would be lost with it, so the list tells what is risky
- * @param clone the clone
- * @param name the branch name
+ * @param clone - the clone
+ * @param name - the branch name
  * @returns the name, with a note when the branch has no upstream or commits that are not on it
  */
 function describeBranch(clone: Readonly<LocalClone>, name: string) {
@@ -35,8 +35,8 @@ function describeBranch(clone: Readonly<LocalClone>, name: string) {
 
 /**
  * Fingerprint the branches the dialog lists: their names, the note each one shows and the commit it points to, so a branch that gets a new commit after the preview is never deleted unseen
- * @param clone the clone
- * @param branches the branch names
+ * @param clone - the clone
+ * @param branches - the branch names
  * @returns the fingerprint
  */
 function fingerprintBranches(clone: Readonly<LocalClone>, branches: readonly string[]) {
@@ -45,7 +45,7 @@ function fingerprintBranches(clone: Readonly<LocalClone>, branches: readonly str
 
 /**
  * Say which local branches would be deleted, read fresh with a fetch: all but the default and the checked out one, each with a note when it holds work that is not on GitHub
- * @param options what to delete
+ * @param options - what to delete
  * @returns the list with its fingerprint, or the reason there is nothing to do
  * @example const preview = await previewDeleteBranches({ gh: ghCli, git: realGit, name: 'app', owner: 'Shuunen', target })
  */
@@ -61,9 +61,9 @@ export function previewDeleteBranches(options: Readonly<ActionOptions>): Promise
 
 /**
  * Delete the local branches but the default one and the checked out one, forced, even the ones that hold work that is not on GitHub: the user saw the list. It proves everything again first, from scratch with a fresh fetch, and refuses unless the list is exactly the one the user saw. Nothing is touched on GitHub
- * @param options what to delete, with the fingerprint of the list the user confirmed
- * @param options.fingerprint the fingerprint of the list the user confirmed
- * @param options.runGit runs git in a folder, the real git by default
+ * @param options - what to delete, with the fingerprint of the list the user confirmed
+ * @param options.fingerprint - the fingerprint of the list the user confirmed
+ * @param options.runGit - runs git in a folder, the real git by default
  * @returns the result, refused with the reason when the proof fails
  * @example const result = await deleteLocalBranches({ fingerprint: preview.fingerprint, gh: ghCli, git: realGit, name: 'app', owner: 'Shuunen', target })
  */

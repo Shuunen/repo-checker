@@ -13,7 +13,7 @@ interface FindingsCardProps {
 
 /**
  * Every finding of a project, grouped by origin, with what to do about it
- * @param props the props
+ * @param props - the props
  * @returns the card
  */
 export function FindingsCard({ findings, projectName }: Readonly<FindingsCardProps>) {

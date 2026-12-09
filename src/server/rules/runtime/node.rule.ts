@@ -9,8 +9,8 @@ const lifecycleScripts = new Set(['postinstall', 'postpack', 'postuninstall', 'p
 
 /**
  * Tell if the project has custom pre or post scripts, like preversion, that pnpm only runs with enable-pre-post-scripts
- * @param context the project context
- * @param context.pkg the package.json
+ * @param context - the project context
+ * @param context.pkg - the package.json
  * @returns true when it has one
  */
 function hasPrePostScripts({ pkg }: Readonly<Context>) {
@@ -19,8 +19,8 @@ function hasPrePostScripts({ pkg }: Readonly<Context>) {
 
 /**
  * Tell if the project runs on Node, a folder of plain HTML or CSS does not
- * @param context the project context
- * @param context.flags the project flags
+ * @param context - the project context
+ * @param context.flags - the project flags
  * @returns true unless the project has no package.json and no JavaScript or TypeScript file
  */
 const isNode = ({ flags }: Readonly<Context>) => flags.isNotNode !== true
@@ -30,8 +30,8 @@ const npmrcFreePnpmVersion = '12.0.0'
 
 /**
  * Tell if the project pins pnpm 12 or above, which does not need an .npmrc
- * @param context the project context
- * @param context.pkg the package.json
+ * @param context - the project context
+ * @param context.pkg - the package.json
  * @returns true when the packageManager field is pnpm 12 or newer
  */
 function usesModernPnpm({ pkg }: Readonly<Context>) {
@@ -41,8 +41,8 @@ function usesModernPnpm({ pkg }: Readonly<Context>) {
 
 /**
  * Build the pattern of a recent Node version: the major of the current LTS or the one before
- * @param context the project context
- * @param context.flags the project flags, which give the current LTS
+ * @param context - the project context
+ * @param context.flags - the project flags, which give the current LTS
  * @returns the pattern
  */
 function recentNodePattern({ flags }: Readonly<Context>) {

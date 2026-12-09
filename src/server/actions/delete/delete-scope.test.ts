@@ -3,8 +3,8 @@ import { missingDeleteScope, refreshCommand } from './delete-scope.ts'
 
 /**
  * A gh that answers `gh api -i user` with the given raw output
- * @param stdout the output, headers then body
- * @param ok whether the call works
+ * @param stdout - the output, headers then body
+ * @param ok - whether the call works
  * @returns the fake runner
  */
 function ghAnswering(stdout: string, ok = true) {

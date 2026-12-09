@@ -9,7 +9,7 @@ export type Bucket = (typeof buckets)[number]
 
 /**
  * The bucket of a project: its worst severity, or `quiet` when it has no finding
- * @param findings the findings of the project
+ * @param findings - the findings of the project
  * @returns the bucket
  * @example worstBucket([]) // 'quiet'
  */
@@ -19,7 +19,7 @@ export function worstBucket(findings: readonly ScanFinding[]): Bucket {
 
 /**
  * Count the projects of each bucket, every project is counted once
- * @param results the project results
+ * @param results - the project results
  * @returns how many projects per bucket
  * @example bucketCounts(state.projects).error // 12
  */
@@ -31,8 +31,8 @@ export function bucketCounts(results: readonly ScanProject[]): Readonly<Record<B
 
 /**
  * Say how many projects a bucket holds, like the health pill of a row does
- * @param bucket the bucket
- * @param count how many projects
+ * @param bucket - the bucket
+ * @param count - how many projects
  * @returns like `12 errors`, `1 warning` or `32 all good`
  * @example bucketLabel('quiet', 32) // '32 all good'
  */

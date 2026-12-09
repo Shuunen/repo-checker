@@ -7,7 +7,7 @@ import { initialScanState } from './scan-state.ts'
 
 /**
  * Read the project name from an address
- * @param location the address
+ * @param location - the address
  * @returns the name, undefined when the address is not a project
  * @example readProjectName('/project/finga') // 'finga'
  */
@@ -18,7 +18,7 @@ function readProjectName(location: string) {
 
 /**
  * The scan for the current address. On a project address only that project is scanned, so a reload is fast, and the scan of every project starts once the list is opened. When the project cannot be scanned alone the scan of every project runs
- * @param request starts the scan request
+ * @param request - starts the scan request
  * @returns the scan query, the state to show and whether something is scanning
  * @example const { isScanning, query, state } = useScan(request)
  */

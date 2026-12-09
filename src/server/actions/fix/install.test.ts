@@ -6,8 +6,8 @@ import { realInstall } from './install.ts'
 
 /**
  * Make a project folder and a bin folder with a fake package manager that writes its arguments in `args.txt`, put first in the PATH
- * @param manager the package manager to fake
- * @param lockfile the lockfile of the project, none when omitted
+ * @param manager - the package manager to fake
+ * @param lockfile - the lockfile of the project, none when omitted
  * @returns the project folder
  */
 async function makeProject(manager: 'bun' | 'pnpm', lockfile?: string) {

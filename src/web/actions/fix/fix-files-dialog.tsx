@@ -15,7 +15,7 @@ interface FixFilesDialogProps {
 
 /**
  * The confirmation before the file fixes: a diff per file, read fresh, and the auto commit toggle. Nothing is written until Apply is pressed
- * @param props the props
+ * @param props - the props
  * @returns the dialog
  */
 export function FixFilesDialog({ dialog, rule, slug }: Readonly<FixFilesDialogProps>) {

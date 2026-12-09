@@ -13,8 +13,8 @@ export const apiRepo = { archived: true, fork: false, name: 'old', owner: { logi
 
 /**
  * Run git in a folder, failing the test when git fails
- * @param folder the folder
- * @param args the git arguments
+ * @param folder - the folder
+ * @param args - the git arguments
  * @returns the output
  */
 export async function git(folder: string, ...args: readonly string[]) {
@@ -35,7 +35,7 @@ export interface Workspace {
 
 /**
  * Give a clone read from disk the slug its origin url would give on GitHub
- * @param clone the clone
+ * @param clone - the clone
  * @returns the clone
  */
 function withSlug(clone: LocalClone): LocalClone {
@@ -79,7 +79,7 @@ export async function makeWorkspace(): Promise<Workspace> {
 
 /**
  * A fake gh that answers the repo
- * @param repo the API repo
+ * @param repo - the API repo
  * @returns the fake runner
  */
 export function fakeGh(repo: Readonly<Record<string, unknown>> = apiRepo) {
@@ -88,8 +88,8 @@ export function fakeGh(repo: Readonly<Record<string, unknown>> = apiRepo) {
 
 /**
  * The preview of what a discard would throw away now, when it is offered
- * @param readers the git readers
- * @param target the folder of projects
+ * @param readers - the git readers
+ * @param target - the folder of projects
  * @returns the preview
  * @throws {Error} when the preview is refused
  */
@@ -101,8 +101,8 @@ export async function okPreview(readers: GitReaders, target: string) {
 
 /**
  * Make git forget which branch is the default of GitHub, when asked
- * @param folder the clone
- * @param isForgotten true to forget it
+ * @param folder - the clone
+ * @param isForgotten - true to forget it
  */
 export async function forgetDefaultBranch(folder: string, isForgotten: boolean) {
   if (!isForgotten) return
@@ -116,8 +116,8 @@ const readsBeforeLeftover = 2
 
 /**
  * A clone that still holds an uncommitted file after a number of reads, to fake a discard that leaves something behind
- * @param clone the clone as read
- * @param reads how many times the clone was read
+ * @param clone - the clone as read
+ * @param reads - how many times the clone was read
  * @returns the clone
  */
 export function leftBehindAfter(clone: LocalClone, reads: number): LocalClone {
@@ -126,8 +126,8 @@ export function leftBehindAfter(clone: LocalClone, reads: number): LocalClone {
 
 /**
  * The fingerprint of what a discard would throw away now
- * @param readers the git readers
- * @param target the folder of projects
+ * @param readers - the git readers
+ * @param target - the folder of projects
  * @returns the fingerprint
  * @throws {Error} when the preview is refused
  */
@@ -138,9 +138,9 @@ export async function fingerprintFor(readers: GitReaders, target: string) {
 
 /**
  * The fingerprint of what a discard would throw away now, for a workspace
- * @param workspace the workspace
- * @param workspace.git the git readers
- * @param workspace.target the folder of projects
+ * @param workspace - the workspace
+ * @param workspace.git - the git readers
+ * @param workspace.target - the folder of projects
  * @returns the fingerprint
  */
 export function fingerprintOf({ git: readers, target }: Readonly<Workspace>) {

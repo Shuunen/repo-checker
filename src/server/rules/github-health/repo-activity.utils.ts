@@ -10,7 +10,7 @@ const zombieMonths = 6
 
 /**
  * Tell if a project is an own repo that is alive: on GitHub, not archived, not a fork, not a clone of someone else
- * @param project the project
+ * @param project - the project
  * @returns true when the repo is alive
  */
 export function isLiveOwnRepo(project: Readonly<Project>) {
@@ -19,7 +19,7 @@ export function isLiveOwnRepo(project: Readonly<Project>) {
 
 /**
  * Read the repo of a project in a rule whose appliesTo guarantees a live own repo
- * @param project the project
+ * @param project - the project
  * @returns the repo
  */
 export function repoOf(project: Readonly<Project>): GithubRepo {
@@ -32,8 +32,8 @@ const never = 'never'
 
 /**
  * Tell if the account did not commit to a repo for a number of months, a repo it never committed to counts. A repo whose last commit was not read is not idle, nothing is known
- * @param repo the repo
- * @param months the number of months
+ * @param repo - the repo
+ * @param months - the number of months
  * @returns true when the last commit of the account is that old
  */
 function isIdle(repo: Readonly<GithubRepo>, months: number) {
@@ -42,7 +42,7 @@ function isIdle(repo: Readonly<GithubRepo>, months: number) {
 
 /**
  * Say how long the account did not commit to a repo
- * @param repo the repo, its last commit was read
+ * @param repo - the repo, its last commit was read
  * @returns like `no commit from you for 14 months`
  */
 export function idleText(repo: Readonly<GithubRepo>) {
@@ -53,7 +53,7 @@ export function idleText(repo: Readonly<GithubRepo>) {
 
 /**
  * Count the open Renovate pull requests of a repo, none when they were not read
- * @param repo the repo
+ * @param repo - the repo
  * @returns the count
  */
 export function renovateCount(repo: Readonly<GithubRepo>) {
@@ -62,7 +62,7 @@ export function renovateCount(repo: Readonly<GithubRepo>) {
 
 /**
  * Tell if a repo is only kept alive by Renovate: the account did not commit for a while and bot pull requests are open
- * @param repo the repo
+ * @param repo - the repo
  * @returns true for a zombie
  */
 export function isZombie(repo: Readonly<GithubRepo>) {
@@ -71,7 +71,7 @@ export function isZombie(repo: Readonly<GithubRepo>) {
 
 /**
  * Tell if a repo that is cloned could be archived: idle, whatever its stars and website, and not a zombie, which has its own message
- * @param repo the repo
+ * @param repo - the repo
  * @returns true for an archive candidate
  */
 export function isArchiveCandidate(repo: Readonly<GithubRepo>) {
@@ -80,7 +80,7 @@ export function isArchiveCandidate(repo: Readonly<GithubRepo>) {
 
 /**
  * Tell if a repo that has no clone is old enough to be archived instead of cloned: alive, idle, and not a zombie, which has its own message. The caller knows the repo has no clone
- * @param project the project
+ * @param project - the project
  * @returns true when the repo is alive and idle
  */
 export function isStaleUncloned(project: Readonly<Project>) {

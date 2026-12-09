@@ -15,9 +15,9 @@ const conflict = 409
 
 /**
  * Answer an action result as JSON: 200 when it worked, 409 with the reason when it was refused or failed
- * @param context the request context
- * @param result what the action gave, `ok` tells if it worked
- * @param result.ok true when the action worked
+ * @param context - the request context
+ * @param result - what the action gave, `ok` tells if it worked
+ * @param result.ok - true when the action worked
  * @returns the JSON response
  */
 function reply(context: Context, result: Readonly<{ ok: boolean; reason?: string }>) {
@@ -26,7 +26,7 @@ function reply(context: Context, result: Readonly<{ ok: boolean; reason?: string
 
 /**
  * Answer an action as a stream of JSON lines: a `{ stage }` line each time it enters a step, then a `{ result }` line, so the page can say what is going on while it runs. The HTTP status is always 200, `result.ok` tells if it worked
- * @param run the action, given what to call when it enters a step
+ * @param run - the action, given what to call when it enters a step
  * @returns the streamed response
  */
 function stream(run: (onStage: (stage: FixStage) => void) => Promise<ActionResult>) {
@@ -43,8 +43,8 @@ function stream(run: (onStage: (stage: FixStage) => void) => Promise<ActionResul
 
 /**
  * Resolve a waiter once a write is done
- * @param written the write
- * @param waiter the waiter
+ * @param written - the write
+ * @param waiter - the waiter
  */
 async function resolveAfter(written: Promise<unknown>, waiter: Readonly<PromiseWithResolvers<undefined>>) {
   await written
@@ -53,7 +53,7 @@ async function resolveAfter(written: Promise<unknown>, waiter: Readonly<PromiseW
 
 /**
  * The routes of the update with Claude: start the session, follow it as server-sent events, send it a message, close it
- * @param actions the actions
+ * @param actions - the actions
  * @returns the routes
  */
 function updateRoutes(actions: Actions) {
@@ -93,7 +93,7 @@ type CustomAction = 'fix-files' | 'sync-github-metadata'
 
 /**
  * The actions by route, typed so a route can not be forgotten: the previews, the actions that check the fingerprint of the preview, and the ones that only need the name
- * @param actions the actions
+ * @param actions - the actions
  * @returns the actions of each kind, as route and function pairs
  */
 function byRoute(actions: Actions) {
@@ -123,8 +123,8 @@ function byRoute(actions: Actions) {
 
 /**
  * Refuse a name that is not a plain repo name, before any action sees it
- * @param context the request context
- * @param next the next handler
+ * @param context - the request context
+ * @param next - the next handler
  * @returns a 409 response with the reason for another name, nothing otherwise
  */
 const refuseOtherNames: MiddlewareHandler<object, '/api/projects/:name/*'> = async (context, next) => {
@@ -136,7 +136,7 @@ const refuseOtherNames: MiddlewareHandler<object, '/api/projects/:name/*'> = asy
 
 /**
  * The routes of the actions: each one asks the action to prove everything again before it acts, whatever the page sent. `GET` says what an action would do, `POST` runs it
- * @param actions the actions
+ * @param actions - the actions
  * @returns the routes, to mount on the app after its guards
  * @example new Hono().use(guard).route('/', actionRoutes(actions))
  */

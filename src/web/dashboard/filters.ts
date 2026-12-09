@@ -24,7 +24,7 @@ export type FilterId = (typeof filters)[number]['id']
 
 /**
  * Find a filter tab
- * @param id the key
+ * @param id - the key
  * @returns the entry, the overview for an unknown key
  */
 export function filterById(id: FilterId) {
@@ -45,8 +45,8 @@ interface Tile {
 
 /**
  * Count the projects that have a finding matching a predicate
- * @param results the project results
- * @param predicate tells if a finding counts
+ * @param results - the project results
+ * @param predicate - tells if a finding counts
  * @returns how many projects have one
  */
 function countWith(results: readonly ScanProject[], predicate: (finding: Readonly<ScanFinding>) => boolean) {
@@ -55,7 +55,7 @@ function countWith(results: readonly ScanProject[], predicate: (finding: Readonl
 
 /**
  * The summary tiles above the table: at risk is work that could be lost (a Sync error), file errors are about the project files
- * @param results the project results
+ * @param results - the project results
  * @returns the tiles, in order
  * @example const [atRisk] = summaryTiles(state.projects)
  */

@@ -7,7 +7,7 @@ const name = 'repo-check'
 
 /**
  * Make the rule that wants the projects to depend on repo-check. The fix adds it to the devDependencies at the latest published major.minor, or at the exact version while it is a prerelease, then installs it
- * @param repoCheckVersion the version of repo-check itself, used when the scan could not read npm
+ * @param repoCheckVersion - the version of repo-check itself, used when the scan could not read npm
  * @returns the rule
  * @example const rule = createRepoCheckDependency('1.46.0')
  */

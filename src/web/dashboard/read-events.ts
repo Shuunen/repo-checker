@@ -3,7 +3,7 @@ import type { ScanEvent } from '../../shared/scan-event.ts'
 
 /**
  * Parse one server-sent event block, like `event: project\ndata: {...}`, the event name is also in the data as `type`
- * @param block the lines of one event
+ * @param block - the lines of one event
  * @returns the event
  */
 function parseBlock<Event>(block: string) {
@@ -16,7 +16,7 @@ function parseBlock<Event>(block: string) {
 
 /**
  * Read the events of a server-sent events body as they arrive, an event split across chunks is read once complete
- * @param body the response body
+ * @param body - the response body
  * @yields {Event} each event, in order
  * @template Event the shape of the events the server sends
  * @example for await (const event of readEvents<ChatEvent>(response.body)) console.log(event.type)
@@ -35,7 +35,7 @@ export async function* readEvents<Event>(body: ReadableStream<Uint8Array>) {
 
 /**
  * Read the scan events of the body of `GET /api/scan` as they arrive
- * @param body the response body
+ * @param body - the response body
  * @returns each event, in order
  * @example for await (const event of readScanEvents(response.body)) console.log(event.type)
  */

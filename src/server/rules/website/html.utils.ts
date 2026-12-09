@@ -19,7 +19,7 @@ const headOrder = [
 
 /**
  * Give the place of a head tag: charset, viewport, title, other meta, base, icons and manifest, preconnect and preload, styles, scripts, then the rest
- * @param element the tag
+ * @param element - the tag
  * @returns the rank, lower comes first
  */
 function rankHeadTag(element: string) {
@@ -29,7 +29,7 @@ function rankHeadTag(element: string) {
 
 /**
  * Sort the children of the `<head>` of an html page and remove the blank lines between them. the tags go charset, viewport, title, other meta, base, icons and manifest, preconnect and preload, styles, scripts, then the rest, and a comment stays above its tag. The page is left as is when it is already tidy or when its head holds something that cannot be parsed
- * @param html the text of the page
+ * @param html - the text of the page
  * @returns the new text
  * @example sortHead('<head>\n  <title>A</title>\n\n  <meta charset="utf-8" />\n</head>') // '<head>\n  <meta charset="utf-8" />\n  <title>A</title>\n</head>'
  */
@@ -54,8 +54,8 @@ export function sortHead(html: string) {
 
 /**
  * Add a line at the end of the `<head>` of an html page, indented like the other tags of the head. The page is left as is when it has no `</head>`
- * @param html the text of the page
- * @param line the tag to add, like `<meta name="viewport" content="width=device-width" />`
+ * @param html - the text of the page
+ * @param line - the tag to add, like `<meta name="viewport" content="width=device-width" />`
  * @returns the new text
  * @example addToHead('<head>\n</head>', '<meta charset="utf-8" />') // '<head>\n  <meta charset="utf-8" />\n</head>'
  */
@@ -66,8 +66,8 @@ export function addToHead(html: string, line: string) {
 
 /**
  * Read an attribute of an html tag
- * @param tag the tag, like `<meta name="a" content="b" />`
- * @param name the attribute name, like `content`
+ * @param tag - the tag, like `<meta name="a" content="b" />`
+ * @param name - the attribute name, like `content`
  * @returns the value as written, undefined when the tag has no such attribute
  * @example readAttribute('<meta name="a" content="b" />', 'content') // 'b'
  */
@@ -77,9 +77,9 @@ export function readAttribute(tag: string, name: string) {
 
 /**
  * Set an attribute of an html tag : replace its value, or add it at the end of the tag
- * @param tag the tag, like `<link rel="mask-icon" href="a.svg" />`
- * @param name the attribute name, like `color`
- * @param value the new value
+ * @param tag - the tag, like `<link rel="mask-icon" href="a.svg" />`
+ * @param name - the attribute name, like `color`
+ * @param value - the new value
  * @returns the new tag
  * @example setAttribute('<link rel="mask-icon" href="a.svg" />', 'color', '#fff') // '<link rel="mask-icon" href="a.svg" color="#fff" />'
  */

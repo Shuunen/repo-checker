@@ -19,12 +19,12 @@ interface DeleteProjectOptions extends ActionOptions {
 
 /**
  * Find what a delete would remove, read fresh: the repo of the owner on GitHub if there is one, and its clone in the folder of projects if there is one. With no repo on GitHub, a folder of the same name is only matched when its origin is not a GitHub repo, a clone of someone else's repo is never picked by its name
- * @param options what to delete
- * @param options.gh runs gh
- * @param options.git how the clones are read
- * @param options.name the repo name
- * @param options.owner the GitHub owner
- * @param options.target the folder of projects
+ * @param options - what to delete
+ * @param options.gh - runs gh
+ * @param options.git - how the clones are read
+ * @param options.name - the repo name
+ * @param options.owner - the GitHub owner
+ * @param options.target - the folder of projects
  * @returns the repo and the clone, either can be missing, or the reason to refuse
  * @throws {Error} when gh fails for a reason other than a 404
  */
@@ -46,9 +46,9 @@ async function findProject({ gh, git, name, owner, target }: Readonly<ActionOpti
 
 /**
  * Say what the delete removes, the list the dialog shows and the fingerprint covers
- * @param found what the delete would remove
- * @param found.clone the clone, if any
- * @param found.repo the repo on GitHub, if any
+ * @param found - what the delete would remove
+ * @param found.clone - the clone, if any
+ * @param found.repo - the repo on GitHub, if any
  * @returns the repo slug and the clone with what would be lost
  */
 async function listed({ clone, repo }: Readonly<{ clone: LocalClone | undefined; repo: GithubRepo | undefined }>) {
@@ -57,7 +57,7 @@ async function listed({ clone, repo }: Readonly<{ clone: LocalClone | undefined;
 
 /**
  * Say what deleting the project would remove: its repo on GitHub, and its local clone with everything that exists nowhere else, the unsaved work and the files git ignores, with the fingerprint of that list
- * @param options what to delete
+ * @param options - what to delete
  * @returns the repo, the clone with what would be lost and the fingerprint, or the reason the delete is refused
  * @example const preview = await previewDeleteProject({ gh: ghCli, git: realGit, name: 'old-thing', owner: 'Shuunen', target })
  */
@@ -74,8 +74,8 @@ export function previewDeleteProject(options: Readonly<ActionOptions>): Promise<
 
 /**
  * Delete a project for good: its repo on GitHub first, so a refused delete leaves the clone alone, then its local clone, whatever it holds. It reads everything again first and refuses unless the repo and the clone hold exactly what the dialog listed. If GitHub refuses with 403 the reason gives the command that adds the `delete_repo` scope
- * @param options what to delete, with the fingerprint of what the dialog listed
- * @param options.fingerprint the fingerprint of what the dialog listed
+ * @param options - what to delete, with the fingerprint of what the dialog listed
+ * @param options.fingerprint - the fingerprint of what the dialog listed
  * @returns the result, refused with the reason when it cannot be done
  * @example const result = await deleteProject({ fingerprint: preview.fingerprint, gh: ghCli, git: realGit, name: 'old-thing', owner: 'Shuunen', target })
  */

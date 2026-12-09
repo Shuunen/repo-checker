@@ -12,7 +12,7 @@ const themeColorContent = /\bcontent=["'](?<color>[^"']*)["']/iu
 
 /**
  * Read the color of the theme color meta tag of a page
- * @param html the text of the page
+ * @param html - the text of the page
  * @returns the content of the tag as written, undefined when there is no tag or no content
  * @example metaThemeColor('<meta name="theme-color" content="#fff" />') // '#fff'
  */
@@ -33,7 +33,7 @@ export interface Page {
 
 /**
  * Find the index.html pages of a project: the root one and every page under `src`
- * @param files the reader of the project files
+ * @param files - the reader of the project files
  * @returns the pages with their text
  */
 export async function findPages(files: Readonly<FileReader>): Promise<Page[]> {

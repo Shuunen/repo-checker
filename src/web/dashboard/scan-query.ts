@@ -21,7 +21,7 @@ let nitpickAsked: boolean | undefined = undefined
 
 /**
  * Make the next scan switch the nitpick mode on or off, and check every project again
- * @param isNitpick true to run the nitpick checks
+ * @param isNitpick - true to run the nitpick checks
  */
 export function askNitpickScan(isNitpick: boolean) {
   nitpickAsked = isNitpick
@@ -30,7 +30,7 @@ export function askNitpickScan(isNitpick: boolean) {
 
 /**
  * Request the scan stream from the server
- * @param signal aborts the request when the query is cancelled
+ * @param signal - aborts the request when the query is cancelled
  * @returns the response
  */
 const fetchScan: FetchScan = signal => {
@@ -44,8 +44,8 @@ const fetchScan: FetchScan = signal => {
 
 /**
  * Open the scan stream, failing when the server does not answer with a body
- * @param request starts the request
- * @param signal aborts the request
+ * @param request - starts the request
+ * @param signal - aborts the request
  * @returns the scan events
  * @throws {Error} when the server answers with an error status
  */
@@ -57,7 +57,7 @@ async function openScan(request: FetchScan, signal: AbortSignal) {
 
 /**
  * The scan as a query: the events fold into a `ScanState` as they arrive, a refetch starts a new scan from an empty state
- * @param request starts the request, `fetch` by default
+ * @param request - starts the request, `fetch` by default
  * @returns the query options
  * @example const { data, refetch } = useQuery(scanQuery())
  */

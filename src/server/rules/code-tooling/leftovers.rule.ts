@@ -46,8 +46,8 @@ const generatedFile = /\.d\.ts$|(?:^|\/)(?:_generated|generated|vendor)\/|\.gene
 
 /**
  * Build the pattern of a directive comment, with no quote before it on its line so a string that mentions it is not matched
- * @param directive the directive, like `biome-ignore`
- * @param flags the flags of the pattern
+ * @param directive - the directive, like `biome-ignore`
+ * @param flags - the flags of the pattern
  * @returns the pattern
  */
 function commentPattern(directive: string, flags: string) {
@@ -56,7 +56,7 @@ function commentPattern(directive: string, flags: string) {
 
 /**
  * Tell if the project no longer uses a tool
- * @param tool the tool
+ * @param tool - the tool
  * @returns a function for the `appliesTo` of a rule
  */
 function isGone(tool: Readonly<Tool>) {
@@ -65,10 +65,10 @@ function isGone(tool: Readonly<Tool>) {
 
 /**
  * Build the rule about the VS Code extension of a tool
- * @param tool the tool
- * @param tool.extension the extension id
- * @param tool.isUsed tells if the project still uses the tool
- * @param tool.name the name of the tool
+ * @param tool - the tool
+ * @param tool.extension - the extension id
+ * @param tool.isUsed - tells if the project still uses the tool
+ * @param tool.name - the name of the tool
  * @returns the rule
  */
 function extensionRule({ extension, isUsed, name }: Readonly<Tool>) {
@@ -85,10 +85,10 @@ function extensionRule({ extension, isUsed, name }: Readonly<Tool>) {
 
 /**
  * Build the rule about the directive comments of a tool
- * @param tool the tool
- * @param tool.directive the pattern of its directive comments
- * @param tool.isUsed tells if the project still uses the tool
- * @param tool.name the name of the tool
+ * @param tool - the tool
+ * @param tool.directive - the pattern of its directive comments
+ * @param tool.isUsed - tells if the project still uses the tool
+ * @param tool.name - the name of the tool
  * @returns the rule, fixable for eslint in a project that uses oxlint
  */
 function commentRule({ directive, isUsed, name }: Readonly<Tool>) {
@@ -108,10 +108,10 @@ function commentRule({ directive, isUsed, name }: Readonly<Tool>) {
 
 /**
  * Build the rule about the scripts that run a tool
- * @param tool the tool
- * @param tool.isUsed tells if the project still uses the tool
- * @param tool.name the name of the tool
- * @param tool.script the pattern of a script that runs the tool
+ * @param tool - the tool
+ * @param tool.isUsed - tells if the project still uses the tool
+ * @param tool.name - the name of the tool
+ * @param tool.script - the pattern of a script that runs the tool
  * @returns the rule
  */
 function scriptRule({ isUsed, name, script }: Readonly<Tool>) {
@@ -126,7 +126,7 @@ function scriptRule({ isUsed, name, script }: Readonly<Tool>) {
 
 /**
  * Build the rules for the leftovers of a tool, they only apply once the project no longer uses it
- * @param tool the tool
+ * @param tool - the tool
  * @returns the rules
  */
 function leftoverRules(tool: Readonly<Tool>) {

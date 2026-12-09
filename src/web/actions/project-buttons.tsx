@@ -20,7 +20,7 @@ interface ProjectButtonsProps {
 
 /**
  * The buttons of the actions that come from the state of the project, not from a finding
- * @param props the props
+ * @param props - the props
  * @returns the buttons, the delete of the project is always there
  */
 export function ProjectButtons({ actions, findings, project }: Readonly<ProjectButtonsProps>) {

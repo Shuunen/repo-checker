@@ -63,7 +63,7 @@ interface Kept {
 
 /**
  * Read what the manifest of a version says
- * @param manifest the manifest the registry sent
+ * @param manifest - the manifest the registry sent
  * @returns the latest version, and why it is deprecated when it is
  */
 function toInfo(manifest: unknown): PackageInfo {
@@ -73,7 +73,7 @@ function toInfo(manifest: unknown): PackageInfo {
 
 /**
  * Build the reader of the latest versions, which asks the registry once an hour per package
- * @param deps how to reach the outside
+ * @param deps - how to reach the outside
  * @returns a function that gives the latest version and the deprecation of a package, undefined when the registry does not know it or could not be reached
  */
 function createInfoReader(deps: Readonly<RegistryDeps>) {
@@ -92,8 +92,8 @@ function createInfoReader(deps: Readonly<RegistryDeps>) {
 
 /**
  * Ask the registry for the advisories of some versions, with one call
- * @param deps how to reach the outside
- * @param versions the versions in use, by package
+ * @param deps - how to reach the outside
+ * @param versions - the versions in use, by package
  * @returns the advisories by `name@version`, undefined when the call failed
  */
 async function readAdvisories(deps: Readonly<RegistryDeps>, versions: Readonly<Record<string, string[]>>): Promise<Record<string, Advisory[]> | undefined> {
@@ -109,7 +109,7 @@ async function readAdvisories(deps: Readonly<RegistryDeps>, versions: Readonly<R
 
 /**
  * Group the declared versions by package
- * @param dependencies the declared dependencies
+ * @param dependencies - the declared dependencies
  * @returns the distinct versions of each package
  */
 function versionsByName(dependencies: readonly DeclaredDependency[]) {
@@ -122,7 +122,7 @@ function versionsByName(dependencies: readonly DeclaredDependency[]) {
 
 /**
  * Build the client of the registry, with its cache
- * @param deps how to reach the outside
+ * @param deps - how to reach the outside
  * @returns the client
  * @example const { factsFor } = createRegistry(realRegistryDeps)
  */
@@ -131,7 +131,7 @@ export function createRegistry(deps: Readonly<RegistryDeps>) {
 
   /**
    * Read what the registry says about the dependencies and the package manager of a project
-   * @param pkg the package.json, undefined for a project without one
+   * @param pkg - the package.json, undefined for a project without one
    * @returns the facts, undefined when the project has nothing to ask about or when the registry could not be reached
    */
   async function factsFor(pkg: Readonly<PackageJson> | undefined): Promise<RegistryFacts | undefined> {

@@ -14,8 +14,8 @@ const apiRepo = { archived: false, fork: false, name: 'finga', owner: { login: '
 
 /**
  * A fake gh that answers the repo, and the rate limit
- * @param calls the calls GitHub says are left, `down` to fail
- * @param repo the API repo, `missing` for a 404
+ * @param calls - the calls GitHub says are left, `down` to fail
+ * @param repo - the API repo, `missing` for a 404
  * @returns the fake runner
  */
 function fakeGh(calls: number | 'down' = 5000, repo: Readonly<Record<string, unknown>> | 'missing' = apiRepo) {
@@ -27,8 +27,8 @@ function fakeGh(calls: number | 'down' = 5000, repo: Readonly<Record<string, unk
 
 /**
  * A clone in a folder
- * @param folder the folder
- * @param fields what to change
+ * @param folder - the folder
+ * @param fields - what to change
  * @returns the clone
  */
 function aClone(folder: string, fields: Readonly<Partial<LocalClone>> = {}): LocalClone {
@@ -37,7 +37,7 @@ function aClone(folder: string, fields: Readonly<Partial<LocalClone>> = {}): Loc
 
 /**
  * Fake git readers, a read gives the given clone
- * @param clone the clone
+ * @param clone - the clone
  * @returns the readers
  */
 function readers(clone: LocalClone): GitReaders {
@@ -46,7 +46,7 @@ function readers(clone: LocalClone): GitReaders {
 
 /**
  * Everything a watch needs, with a project remembered as checked with a real clone
- * @param time the clock, changed by the test
+ * @param time - the clock, changed by the test
  * @returns the pieces
  */
 async function setup(time: Readonly<{ now: number }>) {

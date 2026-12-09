@@ -16,7 +16,7 @@ interface DashboardProps {
 
 /**
  * The app bar and the filter tabs above the current page, the project list or one project, filled in as the scan streams. On a project address only that project is scanned, the scan of every project starts once the list is opened
- * @param props the props
+ * @param props - the props
  * @returns the dashboard
  */
 export function Dashboard({ request }: Readonly<DashboardProps>) {

@@ -13,7 +13,7 @@ interface PillViewProps {
 
 /**
  * One status pill, with its icon when it has one
- * @param props the props
+ * @param props - the props
  * @returns the pill
  */
 export function PillView({ pill }: Readonly<PillViewProps>) {

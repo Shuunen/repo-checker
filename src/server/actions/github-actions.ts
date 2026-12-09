@@ -9,7 +9,7 @@ export type GithubActions = Pick<Actions, 'archive' | 'fixGithubSettings' | 'pre
 
 /**
  * Build the actions that change the repo on GitHub, each one proves again before it acts
- * @param options reads what an action needs for a project, the owner is read when an action runs
+ * @param options - reads what an action needs for a project, the owner is read when an action runs
  * @returns the actions
  * @example const actions = createGithubActions(options)
  */

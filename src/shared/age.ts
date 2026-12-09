@@ -8,8 +8,8 @@ const monthMs = 2_592_000_000
 
 /**
  * Tell how many whole months ago a date was
- * @param date an ISO 8601 date
- * @param now the current time in milliseconds, replaced in tests
+ * @param date - an ISO 8601 date
+ * @param now - the current time in milliseconds, replaced in tests
  * @returns the months, 0 for a date that cannot be read or that is in the future
  * @example monthsAgo('2020-01-01T00:00:00Z', Date.parse('2020-04-01T00:00:00Z')) // 3
  */
@@ -20,9 +20,9 @@ export function monthsAgo(date: string, now = Date.now()) {
 
 /**
  * Tell if a date is at least a number of months old
- * @param date an ISO 8601 date
- * @param months the number of months
- * @param now the current time in milliseconds, replaced in tests
+ * @param date - an ISO 8601 date
+ * @param months - the number of months
+ * @param now - the current time in milliseconds, replaced in tests
  * @returns true when the date is that old, false for a date that cannot be read
  * @example isOlderThan('2020-01-01T00:00:00Z', 6) // true
  */

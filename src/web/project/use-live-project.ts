@@ -35,8 +35,8 @@ function isBusy() {
 
 /**
  * Ask the server about the project, unless the tab is hidden or a dialog is open, before the call and again once it answered: a dialog opened while the server was reading is never swapped under the user, the answer is dropped and asked again on the next tick
- * @param name the project name
- * @param since the fingerprint of the last answer
+ * @param name - the project name
+ * @param since - the fingerprint of the last answer
  * @returns the answer, undefined when nothing was asked, the server refused, or the page got busy meanwhile
  */
 async function askOnce(name: string, since: string): Promise<Extract<LiveResult, { ok: true }> | undefined> {
@@ -47,8 +47,8 @@ async function askOnce(name: string, since: string): Promise<Extract<LiveResult,
 
 /**
  * Watch the open project: every few seconds the server is asked whether the clone changed, and the project is replaced in place when it did. Nothing is asked while the tab is hidden or a dialog is open, so a preview is never swapped under the user
- * @param name the project name
- * @param isEnabled false to not watch, for example while a scan runs
+ * @param name - the project name
+ * @param isEnabled - false to not watch, for example while a scan runs
  * @returns when the server last answered and the state of the GitHub side
  * @example const { checkedAt, remote } = useLiveProject('finga', true)
  */

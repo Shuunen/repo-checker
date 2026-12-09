@@ -25,7 +25,7 @@ const addedRel = 'noopener noreferrer'
 
 /**
  * Count the external links that carry no protective `rel`
- * @param text the markup text
+ * @param text - the markup text
  * @returns the count
  */
 function countOpenLinks(text: string) {
@@ -34,7 +34,7 @@ function countOpenLinks(text: string) {
 
 /**
  * Protect the external links: complete their `rel` or give them one
- * @param text the markup text
+ * @param text - the markup text
  * @returns the text with every external link protected
  */
 function protectLinks(text: string) {
@@ -81,8 +81,8 @@ const mediaTagEnd = /\s*\/?>$/u
 
 /**
  * List the places a source can point to: next to the markup file, or from the root of the site (`public` or `src` hold it)
- * @param file the markup file
- * @param source the source written in the tag
+ * @param file - the markup file
+ * @param source - the source written in the tag
  * @returns the paths to try, relative to the project folder
  * @example imagePaths('src/App.tsx', '/logo.png') // ['public/logo.png', 'src/logo.png', 'logo.png']
  */
@@ -94,8 +94,8 @@ function imagePaths(file: string, source: string) {
 
 /**
  * Find the first of some image files that exists and read its size
- * @param files the project files reader
- * @param candidates the paths to try
+ * @param files - the project files reader
+ * @param candidates - the paths to try
  * @returns the size, undefined when none is an image
  */
 async function firstImageSize(files: FileReader, candidates: readonly string[]) {
@@ -109,9 +109,9 @@ async function firstImageSize(files: FileReader, candidates: readonly string[]) 
 
 /**
  * Find the size of the images of a markup file, read from the image files themselves
- * @param files the project files reader
- * @param file the markup file
- * @param text the markup text
+ * @param files - the project files reader
+ * @param file - the markup file
+ * @param text - the markup text
  * @returns the size by tag, the tags whose image is not found or not local are left out
  */
 async function readImageSizes(files: FileReader, file: string, text: string) {
@@ -128,8 +128,8 @@ async function readImageSizes(files: FileReader, file: string, text: string) {
 
 /**
  * Give the images the width and height of their file
- * @param text the markup text
- * @param sizes the size of the images by tag
+ * @param text - the markup text
+ * @param sizes - the size of the images by tag
  * @returns the text with the size written in the tags
  */
 function addSizes(text: string, sizes: ReadonlyMap<string, ImageSize>) {
@@ -143,7 +143,7 @@ function addSizes(text: string, sizes: ReadonlyMap<string, ImageSize>) {
 
 /**
  * Count the images and videos that do not say their size
- * @param text the markup text
+ * @param text - the markup text
  * @returns the count
  */
 function countUnsizedMedia(text: string) {

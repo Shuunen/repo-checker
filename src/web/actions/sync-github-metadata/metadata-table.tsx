@@ -4,7 +4,7 @@ import { metadataFields } from './metadata-fields.ts'
 
 /**
  * Show a value in the table
- * @param value the value
+ * @param value - the value
  * @returns the value, `none` for an empty one
  */
 function shown(value: string) {
@@ -21,7 +21,7 @@ interface MetadataTableProps {
 
 /**
  * The table of what the project says locally (the description of its package.json, the `webUrl` of its `.repo-checker.json`) and what GitHub has, a row per field
- * @param props the props
+ * @param props - the props
  * @returns the table
  */
 export function MetadataTable({ github, local }: Readonly<MetadataTableProps>) {

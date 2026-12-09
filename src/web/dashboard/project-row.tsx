@@ -15,7 +15,7 @@ interface ProjectRowViewProps {
 
 /**
  * One project row: its name (a link to the project view), visibility and state pills (only the exceptions, private and archived), health pill (the health hint lists the messages), branch (a pill when not cloned or off the default branch), last push (how long ago, in warning color when a year old or more), an Actions menu with every action it offers, each opens its confirmation right from the row
- * @param props the props
+ * @param props - the props
  * @returns the row
  */
 export function ProjectRowView({ row, target }: Readonly<ProjectRowViewProps>) {

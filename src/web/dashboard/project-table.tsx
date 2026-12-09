@@ -16,9 +16,9 @@ const columns = [
 
 /**
  * The label of a sortable column, with the arrow of its direction when it is the sorted one
- * @param label the label
- * @param isCentered true when the column is centered, the label then sits in the middle of the header like its cells
- * @param sortDirection the direction when the column is sorted
+ * @param label - the label
+ * @param isCentered - true when the column is centered, the label then sits in the middle of the header like its cells
+ * @param sortDirection - the direction when the column is sorted
  * @returns the header
  */
 function columnHeader(label: string, isCentered: boolean, sortDirection: Sort['direction'] | undefined) {
@@ -45,7 +45,7 @@ interface ProjectTableProps {
 
 /**
  * The project table, one row per project in the order of the sort, every column but Actions sorts when its header is clicked
- * @param props the props
+ * @param props - the props
  * @returns the table
  */
 export function ProjectTable({ isScanning, onSort, rows, sort, target }: Readonly<ProjectTableProps>) {

@@ -13,7 +13,7 @@ interface ArchivedFoldProps {
 
 /**
  * The row under the table that folds the archived projects: it says how many they are and shows or hides them
- * @param props the props
+ * @param props - the props
  * @returns the row, or nothing when there is none
  */
 export function ArchivedFold({ count, isShown, onToggle }: Readonly<ArchivedFoldProps>) {

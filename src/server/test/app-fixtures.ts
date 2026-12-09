@@ -37,9 +37,9 @@ export const worksFine: Actions = {
 
 /**
  * Create the app on the /projects target, serving the given web folder
- * @param runScan runs the scan
- * @param webFolder the built web app, this folder by default
- * @param actions the actions, a clone that works by default
+ * @param runScan - runs the scan
+ * @param webFolder - the built web app, this folder by default
+ * @param actions - the actions, a clone that works by default
  * @returns the app
  */
 export function app(runScan: ScanRunner, webFolder = import.meta.dirname, actions = worksFine) {

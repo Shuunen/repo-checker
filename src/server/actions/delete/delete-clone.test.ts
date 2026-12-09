@@ -12,8 +12,8 @@ const apiRepo = (fields: Readonly<Record<string, unknown>> = {}) => ({ archived:
 
 /**
  * A clone as the inventory reads it, clean unless told otherwise
- * @param folder the clone folder
- * @param fields what to change
+ * @param folder - the clone folder
+ * @param fields - what to change
  * @returns the clone
  */
 function aClone(folder: string, fields: Readonly<Partial<LocalClone>> = {}): LocalClone {
@@ -22,7 +22,7 @@ function aClone(folder: string, fields: Readonly<Partial<LocalClone>> = {}): Loc
 
 /**
  * A fake gh that answers `api repos/Owner/old` with the given repo, or the given failure
- * @param repo the API repo, or the failure text
+ * @param repo - the API repo, or the failure text
  * @returns the fake runner
  */
 function fakeGh(repo: Readonly<Record<string, unknown>> | string = apiRepo()) {
@@ -31,8 +31,8 @@ function fakeGh(repo: Readonly<Record<string, unknown>> | string = apiRepo()) {
 
 /**
  * A target with a clone folder in it, and fake git readers: the target lists the clone, a fresh read gives the fresh one
- * @param fresh what changed in the fresh clone, after the fetch
- * @param listed the clones the target lists, the clone by default
+ * @param fresh - what changed in the fresh clone, after the fetch
+ * @param listed - the clones the target lists, the clone by default
  * @returns the target, the clone folder and the options to delete it
  */
 async function makeWorkspace(fresh: Readonly<Partial<LocalClone>> = {}, listed?: readonly Partial<LocalClone>[]) {

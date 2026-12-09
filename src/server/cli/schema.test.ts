@@ -3,7 +3,7 @@ import { parse } from 'jsonc-parser'
 
 /**
  * Read a json file of the repo root
- * @param name the file name
+ * @param name - the file name
  * @returns the parsed content
  */
 function readRoot(name: string) {

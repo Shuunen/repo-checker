@@ -20,7 +20,7 @@ interface Workflow {
 
 /**
  * Count the spaces and tabs a line starts with
- * @param line the line
+ * @param line - the line
  * @returns the length of its indentation
  */
 function indentOf(line: string) {
@@ -29,7 +29,7 @@ function indentOf(line: string) {
 
 /**
  * Tell if a line is empty
- * @param line the line
+ * @param line - the line
  * @returns true when it has nothing but spaces
  */
 function isBlank(line: string) {
@@ -38,8 +38,8 @@ function isBlank(line: string) {
 
 /**
  * Find the end of the steps: the first filled line that is less indented than the steps, the end of the file otherwise, without the blank lines before it
- * @param lines the lines of the workflow
- * @param first the index of the first step
+ * @param lines - the lines of the workflow
+ * @param first - the index of the first step
  * @returns the index after the last line of the last step
  */
 function endOfSteps(lines: readonly string[], first: number) {
@@ -52,7 +52,7 @@ function endOfSteps(lines: readonly string[], first: number) {
 
 /**
  * Cut the lines of the steps in one group per step
- * @param region the lines from the first step to the last
+ * @param region - the lines from the first step to the last
  * @returns the steps, without the blank lines at their ends
  */
 function groupSteps(region: readonly string[]) {
@@ -69,7 +69,7 @@ function groupSteps(region: readonly string[]) {
 
 /**
  * Read the steps of a workflow
- * @param text the workflow text
+ * @param text - the workflow text
  * @returns the workflow cut around its steps, undefined when it has no `steps:` list
  */
 function readWorkflow(text: string): Workflow | undefined {
@@ -84,7 +84,7 @@ function readWorkflow(text: string): Workflow | undefined {
 
 /**
  * Write a workflow back, from its parts
- * @param workflow the workflow
+ * @param workflow - the workflow
  * @returns the text
  */
 function writeWorkflow(workflow: Readonly<Workflow>) {
@@ -95,8 +95,8 @@ function writeWorkflow(workflow: Readonly<Workflow>) {
 
 /**
  * Tell if a step uses an action
- * @param step the lines of the step
- * @param action the action name, like `actions/setup-node`
+ * @param step - the lines of the step
+ * @param action - the action name, like `actions/setup-node`
  * @returns true when one of its lines is `uses: <action>@...`
  */
 function usesAction(step: readonly string[], action: string) {
@@ -105,9 +105,9 @@ function usesAction(step: readonly string[], action: string) {
 
 /**
  * Set an option of a step, in its `with:` block: its value is replaced when it is there, else the option is added at the end of the block, which is created when the step has none
- * @param step the lines of the step
- * @param key the option name, like `cache`
- * @param value the value
+ * @param step - the lines of the step
+ * @param key - the option name, like `cache`
+ * @param value - the value
  * @returns the lines of the step with the option
  * @example setOption(['- uses: actions/setup-node@v7'], 'cache', 'pnpm') // ['- uses: actions/setup-node@v7', '  with:', '    cache: pnpm']
  */
@@ -125,9 +125,9 @@ function setOption(step: readonly string[], key: string, value: string) {
 
 /**
  * Change the step that uses an action, the text is left as it is when no step does
- * @param text the workflow text
- * @param action the action name, like `pnpm/action-setup`
- * @param change turn the lines of the step into its new lines
+ * @param text - the workflow text
+ * @param action - the action name, like `pnpm/action-setup`
+ * @param change - turn the lines of the step into its new lines
  * @returns the new text
  * @example editStep(text, 'pnpm/action-setup', step => setOption(step, 'run_install', 'false'))
  */
@@ -140,11 +140,11 @@ export function editStep(text: string, action: string, change: (step: readonly s
 
 /**
  * Set an option of the step that uses an action, see `setOption`
- * @param text the workflow text
- * @param action the action name
- * @param option the option
- * @param option.key the option name
- * @param option.value the value
+ * @param text - the workflow text
+ * @param action - the action name
+ * @param option - the option
+ * @param option.key - the option name
+ * @param option.value - the value
  * @returns the new text
  * @example setStepOption(text, 'actions/setup-node', { key: 'cache', value: 'pnpm' })
  */
@@ -154,9 +154,9 @@ export function setStepOption(text: string, action: string, { key, value }: Read
 
 /**
  * Move the step that uses an action just before the step that uses another one, nothing changes when it is there already
- * @param text the workflow text
- * @param action the action of the step to move, like `pnpm/action-setup`
- * @param target the action of the step it must come before, like `actions/setup-node`
+ * @param text - the workflow text
+ * @param action - the action of the step to move, like `pnpm/action-setup`
+ * @param target - the action of the step it must come before, like `actions/setup-node`
  * @returns the new text
  * @example moveStepBefore(text, 'pnpm/action-setup', 'actions/setup-node')
  */
@@ -171,9 +171,9 @@ export function moveStepBefore(text: string, action: string, target: string) {
 
 /**
  * Add a step at the end of the steps, with the indentation of the others
- * @param text the workflow text
- * @param name the name of the step
- * @param command the command it runs
+ * @param text - the workflow text
+ * @param name - the name of the step
+ * @param command - the command it runs
  * @returns the new text, as it was when the workflow has no steps
  * @example appendRunStep(text, 'Run check 👀', 'pnpm run check')
  */

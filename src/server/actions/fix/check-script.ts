@@ -9,7 +9,7 @@ export type Checker = (folder: string, onStart: () => void) => Promise<ShellResu
 
 /**
  * Tell if the package.json of a folder has a `check` script
- * @param folder the project folder
+ * @param folder - the project folder
  * @returns true when it has one, false without package.json, with an unreadable one or without the script
  */
 async function hasCheckScript(folder: string) {
@@ -24,8 +24,8 @@ async function hasCheckScript(folder: string) {
 
 /**
  * Run `check` with the package manager of the project: Bun when it has a Bun lockfile, pnpm otherwise
- * @param folder the project folder
- * @param onStart called when the script is about to run
+ * @param folder - the project folder
+ * @param onStart - called when the script is about to run
  * @returns the outcome, or nothing when the project has no `check` script. It never throws
  * @example const result = await realCheck('/home/me/app')
  */

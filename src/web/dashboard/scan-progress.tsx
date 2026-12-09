@@ -9,7 +9,7 @@ interface ScanProgressProps {
 
 /**
  * A thin progress bar under the header while the scan runs: the projects checked out of the total, or an indeterminate bar until the total is known
- * @param props the props
+ * @param props - the props
  * @returns the bar
  */
 export function ScanProgress({ state }: Readonly<ScanProgressProps>) {

@@ -8,8 +8,8 @@ const esEndings = /(?:ch|sh|[sxz])$/u
 
 /**
  * Say a count with its noun, singular or plural
- * @param count the count
- * @param noun the singular noun
+ * @param count - the count
+ * @param noun - the singular noun
  * @returns like `1 fork`, `30 forks` or `2 branches`
  * @example plural(30, 'fork') // '30 forks'
  */
@@ -20,7 +20,7 @@ export function plural(count: number, noun: string) {
 
 /**
  * Read the message of anything thrown, an Error or not
- * @param error what was thrown
+ * @param error - what was thrown
  * @returns the message
  * @example errorMessage(new Error('boom')) // 'boom'
  */

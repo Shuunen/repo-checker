@@ -7,7 +7,7 @@ const bunRange = '^1.3.0'
 
 /**
  * Add `bun: true` to the `allowBuilds` of a pnpm-workspace.yaml, so pnpm runs its install script
- * @param text the current text, empty when the file does not exist
+ * @param text - the current text, empty when the file does not exist
  * @returns the new text
  * @example allowBun('') // 'allowBuilds:\n  bun: true\n'
  */
@@ -61,8 +61,8 @@ const wrapperNames = new Set(['check', 'lint', 'test'])
 
 /**
  * List the tasks the old steps of a script ran, to keep running them with turbo: the `pnpm <task>` steps to a script that is neither a wrapper, nor a leftover
- * @param scripts the scripts
- * @param command the command of the `check` or `lint` script
+ * @param scripts - the scripts
+ * @param command - the command of the `check` or `lint` script
  * @returns the task names
  * @example carriedTasks({ 'lint:cli': 'bun cli.ts' }, 'pnpm lint:cli && pnpm lint:format') // ['lint:cli']
  */
@@ -76,8 +76,8 @@ function carriedTasks(scripts: Readonly<Record<string, string>>, command: string
 
 /**
  * Get the tasks `check` or `lint` must run through turbo: the agreed ones the project has, the steps it ran before (`check` also runs the steps of `lint`), and for `check` its build tasks but `build:assets`, which makes the icons from a source image
- * @param task `check` or `lint`
- * @param scripts the scripts
+ * @param task - `check` or `lint`
+ * @param scripts - the scripts
  * @returns the task names
  */
 function wantedTasks(task: 'check' | 'lint', scripts: Readonly<Record<string, string>>) {
@@ -92,9 +92,9 @@ const quietLogs = '--output-logs=errors-only'
 
 /**
  * Put the missing tasks in a `turbo run` command: `lint:install` first, the others last. A script that has no `turbo run` yet gets one, built from the tasks. The `check` command also gets `--output-logs=errors-only`, right after `turbo run`
- * @param script the script text
- * @param missing the tasks to add
- * @param task the script name, `check` or `lint`
+ * @param script - the script text
+ * @param missing - the tasks to add
+ * @param task - the script name, `check` or `lint`
  * @returns the script text
  */
 function withTurbo(script: string, missing: readonly string[], task: string) {
@@ -181,7 +181,7 @@ const buildNames: readonly (readonly [RegExp, string])[] = [
 
 /**
  * Split a build command into one `build:*` task per step, when every step is a tool we know
- * @param command the command of the `build` script
+ * @param command - the command of the `build` script
  * @returns the task names with their command, undefined when a step is unknown
  * @example buildPlan('tsc -b && vite build') // [['build:tsc', 'tsc -b'], ['build:vite', 'vite build']]
  */

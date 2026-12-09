@@ -9,8 +9,8 @@ import { refreshProject } from '../../project/refresh-project.ts'
 
 /**
  * Ask the server for something on the Claude session of a project, the `x-repo-check` header is required for anything that changes something
- * @param url the route
- * @param body what to send as JSON, nothing for a route that needs none
+ * @param url - the route
+ * @param body - what to send as JSON, nothing for a route that needs none
  * @returns the result, a failure to read the answer is a refusal with the HTTP status
  */
 async function post(url: string, body?: object): Promise<ActionResult> {
@@ -21,9 +21,9 @@ async function post(url: string, body?: object): Promise<ActionResult> {
 
 /**
  * Follow the conversation of a session as the server streams it
- * @param url the route of the stream
- * @param signal aborted to stop following
- * @param onEvent called with each event, in order
+ * @param url - the route of the stream
+ * @param signal - aborted to stop following
+ * @param onEvent - called with each event, in order
  */
 async function followChat(url: string, signal: AbortSignal, onEvent: (event: ChatEvent) => void) {
   const response = await fetch(url, { signal })
@@ -32,7 +32,7 @@ async function followChat(url: string, signal: AbortSignal, onEvent: (event: Cha
 
 /**
  * The connection with the Claude session of a project: starting it, following its conversation and stopping to follow it
- * @param base the route of the session
+ * @param base - the route of the session
  * @returns the conversation, the error, and how to start and stop
  */
 function useChatConnection(base: string) {
@@ -55,7 +55,7 @@ function useChatConnection(base: string) {
 
 /**
  * The chat with Claude about a project: opening it starts Claude on the update skill in the clone and follows the conversation, messages are sent to the same session, and closing it stops Claude. The project is scanned again once it is closed, since Claude changed its files
- * @param name the repo name
+ * @param name - the repo name
  * @returns the conversation and what the dialog does
  * @example const chat = useUpdateChat('finga')
  */

@@ -15,7 +15,7 @@ const firstArgument = 2
 
 /**
  * Open a page in the default browser, without a shell and without waiting for it. Without a browser the address is printed anyway, so a failure to start is ignored
- * @param url the address to open
+ * @param url - the address to open
  */
 function openBrowser(url: string) {
   const [command = 'xdg-open', ...args] = browserCommand(process.platform, url)

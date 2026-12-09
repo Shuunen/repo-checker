@@ -13,9 +13,9 @@ const severityOrder = ['critical', 'high', 'moderate', 'low', 'info']
 
 /**
  * Tell if the registry facts are there to check the dependencies against
- * @param context the project context
- * @param context.flags the project flags
- * @param context.pkg the package.json
+ * @param context - the project context
+ * @param context.flags - the project flags
+ * @param context.pkg - the package.json
  * @returns true when the project has a package.json and the registry could be reached
  */
 function hasRegistry({ flags, pkg }: Readonly<Context>) {
@@ -24,8 +24,8 @@ function hasRegistry({ flags, pkg }: Readonly<Context>) {
 
 /**
  * Read the registry facts in a rule whose appliesTo guarantees them
- * @param context the project context
- * @param context.flags the project flags
+ * @param context - the project context
+ * @param context.flags - the project flags
  * @returns the facts
  */
 function registryOf({ flags }: Readonly<Context>): RegistryFacts {
@@ -35,8 +35,8 @@ function registryOf({ flags }: Readonly<Context>): RegistryFacts {
 
 /**
  * Find the dependencies behind the registry by a kind of update
- * @param context the project context, with the registry facts
- * @param major true to find the major updates, false for the minor and patch ones
+ * @param context - the project context, with the registry facts
+ * @param major - true to find the major updates, false for the minor and patch ones
  * @yields {{ data: Record<string, string>, latest: string, name: string, section: string }} each outdated dependency
  */
 function* outdated(context: Readonly<Context>, major: boolean) {
@@ -79,7 +79,7 @@ export const deprecatedDependency = defineRule({
 
 /**
  * Find the worst of some advisories
- * @param advisories the advisories, at least one
+ * @param advisories - the advisories, at least one
  * @returns the worst
  */
 function worstOf(advisories: readonly Advisory[]) {

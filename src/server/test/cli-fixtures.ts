@@ -8,7 +8,7 @@ import type { GhRunner } from '../inventory/github.ts'
 
 /**
  * A gh that answers like the account `owner` owning the given repos, the last commit of the account is today, every other call gets an empty list
- * @param repos the repos, as the GitHub API lists them
+ * @param repos - the repos, as the GitHub API lists them
  * @returns the fake runner
  */
 export function fakeAccount(repos: readonly Record<string, unknown>[] = []) {
@@ -20,8 +20,8 @@ export function fakeAccount(repos: readonly Record<string, unknown>[] = []) {
 
 /**
  * A repo as the GitHub API lists it
- * @param name the repo name
- * @param isFork true for a fork
+ * @param name - the repo name
+ * @param isFork - true for a fork
  * @returns the API repo
  */
 export function apiRepo(name: string, isFork: boolean) {
@@ -30,8 +30,8 @@ export function apiRepo(name: string, isFork: boolean) {
 
 /**
  * Run the CLI and capture what it prints
- * @param argv the arguments
- * @param environment what to change in the environment
+ * @param argv - the arguments
+ * @param environment - what to change in the environment
  * @returns the exit code, the printed report and the progress lines
  */
 export async function cli(argv: readonly string[], environment: Partial<CliEnvironment> = {}) {
@@ -62,8 +62,8 @@ function noPage() {
 
 /**
  * Run `repo-check ui` in an empty folder with a fake server
- * @param argv the arguments after `ui`
- * @param gh the fake gh
+ * @param argv - the arguments after `ui`
+ * @param gh - the fake gh
  * @returns the exit code, the printed text, the fake server, and `scan` to request the scan stream and read its body
  */
 export async function ui(argv: readonly string[] = [], gh = fakeAccount()) {
@@ -93,7 +93,7 @@ export async function ui(argv: readonly string[] = [], gh = fakeAccount()) {
 
 /**
  * A gh whose login is `owner` and that has the repo `finga` under the owner of the given slug
- * @param slug the `owner/finga` slug
+ * @param slug - the `owner/finga` slug
  * @returns the fake runner
  */
 export function fakeCloneGh(slug: string) {

@@ -27,8 +27,8 @@ testRule(externalLinkRel, {
 
 /**
  * Make the start of a png file of a given size, as text
- * @param pngWidth the width
- * @param pngHeight the height
+ * @param pngWidth - the width
+ * @param pngHeight - the height
  * @returns the bytes read as latin1 text
  */
 function png(pngWidth: number, pngHeight: number) {

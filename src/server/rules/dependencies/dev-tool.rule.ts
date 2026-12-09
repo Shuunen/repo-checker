@@ -6,7 +6,7 @@ const devTools = new Set(['@tailwindcss/vite', 'knip', 'oxfmt', 'oxlint', 'tailw
 
 /**
  * Tell if a dependency is a tool that belongs in `devDependencies`
- * @param name the dependency name
+ * @param name - the dependency name
  * @returns true for a build, check or test tool, and for the `@types/*` packages
  * @example isDevTool('@types/node') // true
  */

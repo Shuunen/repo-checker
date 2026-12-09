@@ -47,7 +47,7 @@ interface NodeRelease {
 
 /**
  * Find the latest LTS version of Node
- * @param fetchText how to read a url
+ * @param fetchText - how to read a url
  * @returns the version without the `v`, the fallback when it cannot be read
  */
 async function latestNodeLts(fetchText: FactsDeps['fetchText']) {
@@ -62,7 +62,7 @@ async function latestNodeLts(fetchText: FactsDeps['fetchText']) {
 
 /**
  * Find the highest published version of repo-check, a release candidate included, from the dist-tags of npm like `{ "latest": "1.46.0", "rc": "2.0.0-rc.1" }`
- * @param fetchText how to read a url
+ * @param fetchText - how to read a url
  * @returns the version, undefined when npm cannot be read
  */
 async function publishedRepoCheckVersion(fetchText: FactsDeps['fetchText']) {
@@ -77,7 +77,7 @@ async function publishedRepoCheckVersion(fetchText: FactsDeps['fetchText']) {
 
 /**
  * Build the reader of the global facts, read once then kept
- * @param deps how to reach the outside
+ * @param deps - how to reach the outside
  * @returns the reader
  * @example const { globalFacts } = createFacts(realDeps)
  */
@@ -106,7 +106,7 @@ const { globalFacts } = createFacts(realDeps)
 
 /**
  * The flags that come from what GitHub says about a repo
- * @param repo the repo, undefined when GitHub could not say
+ * @param repo - the repo, undefined when GitHub could not say
  * @returns the flags
  */
 export function githubFlags(repo: Readonly<GithubRepo> | undefined): ProjectFlags {
@@ -127,8 +127,8 @@ const { statusOf } = createSiteStatus(realSiteDeps)
 
 /**
  * Tell if an url is the GitHub page of the repo itself, which is no deployed website
- * @param url the url to check
- * @param repo the repo, undefined when GitHub could not say
+ * @param url - the url to check
+ * @param repo - the repo, undefined when GitHub could not say
  * @returns true when the url points to the GitHub repo
  * @example isRepoPage('https://github.com/Shuunen/repo-checker', repo) // true
  */
@@ -141,8 +141,8 @@ function isRepoPage(url: string, repo: Readonly<GithubRepo> | undefined) {
 
 /**
  * Find the url of the deployed website of a project: the one it declares, else its GitHub Pages
- * @param files the files of the project
- * @param repo the repo, undefined when GitHub could not say
+ * @param files - the files of the project
+ * @param repo - the repo, undefined when GitHub could not say
  * @returns the url, undefined when the project has no website
  */
 async function websiteOf(files: Readonly<FileReader>, repo: Readonly<GithubRepo> | undefined) {
@@ -153,8 +153,8 @@ async function websiteOf(files: Readonly<FileReader>, repo: Readonly<GithubRepo>
 
 /**
  * The flags that come from what the outside says about the project itself: the npm registry for its dependencies, the web for its website, the other projects for its versions
- * @param scope the project files
- * @param repo the repo, undefined when GitHub could not say
+ * @param scope - the project files
+ * @param repo - the repo, undefined when GitHub could not say
  * @returns the flags, a fact the outside could not give is left out
  */
 async function projectFlags(scope: Readonly<ProjectScope>, repo: Readonly<GithubRepo> | undefined): Promise<ProjectFlags> {
@@ -167,8 +167,8 @@ async function projectFlags(scope: Readonly<ProjectScope>, repo: Readonly<Github
 
 /**
  * Every flag that is not read from the project files: the global facts, what GitHub says, and, given the project files, what the npm registry and the web say
- * @param repo the repo, undefined when GitHub could not say
- * @param scope the project files, leave it out for the facts that do not depend on the project
+ * @param repo - the repo, undefined when GitHub could not say
+ * @param scope - the project files, leave it out for the facts that do not depend on the project
  * @returns the flags
  */
 export async function externalFlags(repo: Readonly<GithubRepo> | undefined, scope?: Readonly<ProjectScope>): Promise<ProjectFlags> {

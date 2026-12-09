@@ -89,7 +89,7 @@ export type Refusable<Data extends object> = (Data & { ok: true }) | Refused
 
 /**
  * Refuse with a reason
- * @param reason why it is refused
+ * @param reason - why it is refused
  * @returns the refusal
  * @example refused('the clone is gone') // { ok: false, reason: 'the clone is gone' }
  */
@@ -100,7 +100,7 @@ export function refused(reason: string): Refused {
 /**
  * Run something that answers with a result, and turn anything it throws into a refusal with the message of the error
  * @template Result what it answers
- * @param run what to run
+ * @param run - what to run
  * @returns its answer, or the refusal
  * @example return attempt(async () => ({ message: 'done', ok: true }))
  */

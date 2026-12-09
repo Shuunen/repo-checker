@@ -5,7 +5,7 @@ const legacyBlock = /^onlyBuiltDependencies:[^\S\n]*\n(?<items>(?:[^\S\n]+-[^\n]
 
 /**
  * Move the `onlyBuiltDependencies` list of a pnpm-workspace.yaml into `allowBuilds`, the way pnpm 10 and above reads it: `name: true` for each package, the ones `allowBuilds` already has are kept
- * @param text the current text
+ * @param text - the current text
  * @returns the new text
  * @example migrateOnlyBuilt('onlyBuiltDependencies:\n  - esbuild\n') // 'allowBuilds:\n  esbuild: true\n'
  */

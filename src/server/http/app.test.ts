@@ -32,7 +32,7 @@ const result: ProjectResult = {
 
 /**
  * Read a server-sent events body
- * @param response the response
+ * @param response - the response
  * @returns the event names and their parsed data
  */
 async function readEvents(response: Readonly<Response>) {

@@ -5,7 +5,7 @@ const replacedPresets = new Set(['config:base', 'config:recommended'])
 
 /**
  * Make an `extends` list use `config:semverAllMonthly`: it replaces `config:recommended` or `config:base`, else it goes first. A list that has it already is kept
- * @param items the presets
+ * @param items - the presets
  * @returns the new presets
  * @example withSemverAllMonthly(['config:recommended', ':automergeAll']) // ['config:semverAllMonthly', ':automergeAll']
  */
@@ -17,7 +17,7 @@ export function withSemverAllMonthly(items: string[]) {
 
 /**
  * Tell if the `extends` list of a renovate.json text holds the same preset twice
- * @param text the renovate.json text
+ * @param text - the renovate.json text
  * @returns true when a preset is listed twice, false without an `extends` list
  * @example hasDuplicatePreset('{ "extends": ["a", "b", "a"] }') // true
  */
@@ -29,8 +29,8 @@ export function hasDuplicatePreset(text: string) {
 
 /**
  * Change the presets of the `extends` list of a renovate.json text, keeping the style of the list: one preset per line, or all on one line
- * @param text the renovate.json text, it must have an `extends` list
- * @param change turn the current presets into the new ones
+ * @param text - the renovate.json text, it must have an `extends` list
+ * @param change - turn the current presets into the new ones
  * @returns the new text
  * @example editExtends('{ "extends": ["a"] }', items => [...items, 'b']) // '{ "extends": ["a", "b"] }'
  */

@@ -5,9 +5,9 @@ import type { ScanState } from './scan-state.ts'
 
 /**
  * Open the project view when the scan is of a single project, only once so the back link still works
- * @param state the scan state
- * @param state.done set when the scan is over
- * @param state.projects the projects checked so far
+ * @param state - the scan state
+ * @param state.done - set when the scan is over
+ * @param state.projects - the projects checked so far
  */
 export function useOpenSingleProject({ done, projects }: Readonly<ScanState>) {
   const [location, navigate] = useLocation()

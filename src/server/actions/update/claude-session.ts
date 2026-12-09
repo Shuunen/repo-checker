@@ -44,8 +44,8 @@ const firstMessage = '/update-project'
 
 /**
  * Add an event to a session and tell the ones that follow it
- * @param session the session
- * @param event the event
+ * @param session - the session
+ * @param event - the event
  */
 function emit(session: Session, event: ChatEvent) {
   session.events.push(event)
@@ -54,8 +54,8 @@ function emit(session: Session, event: ChatEvent) {
 
 /**
  * End a session: nothing more is said or sent, and the last event tells why
- * @param session the session
- * @param message why it ended
+ * @param session - the session
+ * @param message - why it ended
  */
 function end(session: Session, message: string) {
   if (session.isEnded) return
@@ -65,8 +65,8 @@ function end(session: Session, message: string) {
 
 /**
  * Send a message of the user to Claude, as one line of the stream-json input
- * @param session the session
- * @param text the message
+ * @param session - the session
+ * @param text - the message
  */
 function say(session: Session, text: string) {
   session.process.write(`${JSON.stringify({ message: { content: text, role: 'user' }, type: 'user' })}\n`)
@@ -75,11 +75,11 @@ function say(session: Session, text: string) {
 
 /**
  * Start Claude on the update skill in a folder, refused while the project already has a session that runs
- * @param sessions the sessions
- * @param spawn starts `claude` in a folder
- * @param project the project to update
- * @param project.cwd the folder of the clone
- * @param project.name the project name
+ * @param sessions - the sessions
+ * @param spawn - starts `claude` in a folder
+ * @param project - the project to update
+ * @param project.cwd - the folder of the clone
+ * @param project.name - the project name
  * @returns the result
  */
 function start(sessions: Sessions, spawn: SpawnClaude, { cwd, name }: Readonly<{ cwd: string; name: string }>): ActionResult {
@@ -97,9 +97,9 @@ function start(sessions: Sessions, spawn: SpawnClaude, { cwd, name }: Readonly<{
 
 /**
  * Send a message of the user to the session of a project
- * @param sessions the sessions
- * @param name the project name
- * @param text the message
+ * @param sessions - the sessions
+ * @param name - the project name
+ * @param text - the message
  * @returns the result, refused when there is no session that runs or the message is empty
  */
 function send(sessions: Sessions, name: string, text: string): ActionResult {
@@ -112,8 +112,8 @@ function send(sessions: Sessions, name: string, text: string): ActionResult {
 
 /**
  * Close the session of a project: Claude is stopped, the ones that follow it are told, and it is forgotten
- * @param sessions the sessions
- * @param name the project name
+ * @param sessions - the sessions
+ * @param name - the project name
  * @returns the result, it works whether the session still ran or not
  */
 function close(sessions: Sessions, name: string): ActionResult {
@@ -128,9 +128,9 @@ function close(sessions: Sessions, name: string): ActionResult {
 
 /**
  * Follow the session of a project: the conversation so far is replayed to the listener, then each new event
- * @param sessions the sessions
- * @param name the project name
- * @param listener called with each event
+ * @param sessions - the sessions
+ * @param name - the project name
+ * @param listener - called with each event
  * @returns a function that stops following, undefined when the project has no session
  */
 function watch(sessions: Sessions, name: string, listener: ChatListener) {
@@ -143,7 +143,7 @@ function watch(sessions: Sessions, name: string, listener: ChatListener) {
 
 /**
  * The conversations with Claude of a server, one per project: each one runs `claude` in the clone of the project, which stays alive between the messages until it is closed
- * @param spawn starts `claude` in a folder
+ * @param spawn - starts `claude` in a folder
  * @returns the sessions
  * @example const sessions = createClaudeSessions(spawnClaude)
  */

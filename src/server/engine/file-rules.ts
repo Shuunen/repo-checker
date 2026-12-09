@@ -41,8 +41,8 @@ interface FoundFile {
 
 /**
  * Resolve the candidate files of a rule for a project
- * @param files the candidates, fixed or depending on the project
- * @param context the project context
+ * @param files - the candidates, fixed or depending on the project
+ * @param context - the project context
  * @returns the candidate paths
  */
 function candidatesOf(files: Candidates, context: Readonly<Context>) {
@@ -51,8 +51,8 @@ function candidatesOf(files: Candidates, context: Readonly<Context>) {
 
 /**
  * Read the first candidate that exists
- * @param reader the reader of the project files
- * @param candidates the candidate paths, in order of preference
+ * @param reader - the reader of the project files
+ * @param candidates - the candidate paths, in order of preference
  * @returns the file and its text, undefined when none exists
  */
 async function firstExisting(reader: Readonly<FileReader>, candidates: readonly string[]): Promise<FoundFile | undefined> {
@@ -63,11 +63,11 @@ async function firstExisting(reader: Readonly<FileReader>, candidates: readonly 
 
 /**
  * Tell if a content rule applies: its condition holds, one of its files exists, and that file matches `onlyIf` when given
- * @param context the project context
- * @param options the rule options
- * @param options.files the candidate files
- * @param options.onlyIf the pattern the file must match for the rule to apply
- * @param options.when the rule condition
+ * @param context - the project context
+ * @param options - the rule options
+ * @param options.files - the candidate files
+ * @param options.onlyIf - the pattern the file must match for the rule to apply
+ * @param options.when - the rule condition
  * @returns true when the rule applies
  */
 async function contentApplies(context: Readonly<Context>, { files, onlyIf, when = () => true }: Readonly<FileRuleOptions & { onlyIf?: RegExp }>) {
@@ -78,8 +78,8 @@ async function contentApplies(context: Readonly<Context>, { files, onlyIf, when 
 
 /**
  * Read the file a content rule checks, `contentApplies` guarantees it exists
- * @param context the project context
- * @param files the candidates
+ * @param context - the project context
+ * @param files - the candidates
  * @returns the file and its text
  */
 async function readChecked(context: Readonly<Context>, files: Candidates): Promise<FoundFile> {
@@ -90,14 +90,14 @@ async function readChecked(context: Readonly<Context>, files: Candidates): Promi
 
 /**
  * A rule that requires one of the files to exist, fixable when a content is given: the first candidate is created with it
- * @param options the options
- * @param options.content the text of the file to create when fixing, or a function of the project returning it (undefined means no fix), the rule is not fixable when left out
- * @param options.files the candidates, any of them is enough
- * @param options.id the check id
- * @param options.message the message when none exists, `{{file}}` is the first candidate
- * @param options.nitpick true for a nitpick check, only run in nitpick mode
- * @param options.severity the severity
- * @param options.when only check when it returns true
+ * @param options - the options
+ * @param options.content - the text of the file to create when fixing, or a function of the project returning it (undefined means no fix), the rule is not fixable when left out
+ * @param options.files - the candidates, any of them is enough
+ * @param options.id - the check id
+ * @param options.message - the message when none exists, `{{file}}` is the first candidate
+ * @param options.nitpick - true for a nitpick check, only run in nitpick mode
+ * @param options.severity - the severity
+ * @param options.when - only check when it returns true
  * @returns the rule
  * @example requireFile({ files: ['.nvmrc'], id: 'nvmrc-exists', message: 'no {{file}} file', severity: 'error' })
  */
@@ -117,12 +117,12 @@ export function requireFile({ content, files, id, message, nitpick = false, seve
 
 /**
  * A rule that reports each of the files that exists
- * @param options the options
- * @param options.files the files that should not exist
- * @param options.id the check id
- * @param options.message the message for each file found, `{{file}}` is its name
- * @param options.severity the severity
- * @param options.when only check when it returns true
+ * @param options - the options
+ * @param options.files - the files that should not exist
+ * @param options.id - the check id
+ * @param options.message - the message for each file found, `{{file}}` is its name
+ * @param options.severity - the severity
+ * @param options.when - only check when it returns true
  * @returns the rule
  * @example forbidFile({ files: ['.eslintrc.json'], id: 'eslint-no-deprecated-config', message: '{{file}} is deprecated', severity: 'warning' })
  */
@@ -140,15 +140,15 @@ export function forbidFile({ files, id, message, severity, when = () => true }: 
 
 /**
  * A rule that requires the first existing file to match a pattern, fixable when a transform is given. Skipped when no file exists
- * @param options the options
- * @param options.fix turn the file text into a fixed one
- * @param options.files the candidates, the first one that exists is checked
- * @param options.id the check id
- * @param options.message the message when it does not match, `{{file}}` is the checked file
- * @param options.onlyIf only check a file that matches this pattern
- * @param options.pattern the pattern, without the `g` flag, or a function of the project returning it
- * @param options.severity the severity
- * @param options.when only check when it returns true
+ * @param options - the options
+ * @param options.fix - turn the file text into a fixed one
+ * @param options.files - the candidates, the first one that exists is checked
+ * @param options.id - the check id
+ * @param options.message - the message when it does not match, `{{file}}` is the checked file
+ * @param options.onlyIf - only check a file that matches this pattern
+ * @param options.pattern - the pattern, without the `g` flag, or a function of the project returning it
+ * @param options.severity - the severity
+ * @param options.when - only check when it returns true
  * @returns the rule
  * @example requireInFile({ files: ['.gitignore'], id: 'gitignore-node-modules', message: '{{file}} does not list node_modules', pattern: /node_modules/u, severity: 'warning' })
  */
@@ -167,15 +167,15 @@ export function requireInFile(options: Readonly<Omit<ContentRuleOptions, 'patter
 
 /**
  * A rule that forbids a pattern in the first existing file, fixable when a transform is given. Skipped when no file exists
- * @param options the options
- * @param options.fix turn the file text into a fixed one
- * @param options.files the candidates, the first one that exists is checked
- * @param options.id the check id
- * @param options.message the message when it matches, `{{file}}` is the checked file
- * @param options.onlyIf only check a file that matches this pattern
- * @param options.pattern the pattern, without the `g` flag
- * @param options.severity the severity
- * @param options.when only check when it returns true
+ * @param options - the options
+ * @param options.fix - turn the file text into a fixed one
+ * @param options.files - the candidates, the first one that exists is checked
+ * @param options.id - the check id
+ * @param options.message - the message when it matches, `{{file}}` is the checked file
+ * @param options.onlyIf - only check a file that matches this pattern
+ * @param options.pattern - the pattern, without the `g` flag
+ * @param options.severity - the severity
+ * @param options.when - only check when it returns true
  * @returns the rule
  * @example forbidInFile({ files: ['.gitignore'], id: 'gitignore-keeps-pnpm-lock', message: '{{file}} excludes pnpm-lock.yaml', pattern: /pnpm-lock\.yaml/u, severity: 'warning' })
  */
@@ -194,12 +194,12 @@ export function forbidInFile(options: Readonly<ContentRuleOptions & { fix?: (tex
 
 /**
  * A rule that requires a JSON file to declare a `$schema`, fixable: the schema is set first in the file. Skipped when no file exists
- * @param options the options
- * @param options.files the candidates, the first one that exists is checked
- * @param options.id the check id
- * @param options.schema the expected schema url
- * @param options.severity the severity
- * @param options.when only check when it returns true
+ * @param options - the options
+ * @param options.files - the candidates, the first one that exists is checked
+ * @param options.id - the check id
+ * @param options.schema - the expected schema url
+ * @param options.severity - the severity
+ * @param options.when - only check when it returns true
  * @returns the rule
  * @example requireJsonSchema({ files: ['renovate.json'], id: 'renovate-schema', schema: 'https://docs.renovatebot.com/renovate-schema.json', severity: 'warning' })
  */
@@ -230,8 +230,8 @@ export interface JsonValue {
 
 /**
  * Read a value at a path of a parsed JSON
- * @param data the parsed JSON
- * @param path the path
+ * @param data - the parsed JSON
+ * @param path - the path
  * @returns the value, undefined when a key on the way is missing
  */
 function valueAt(data: unknown, path: JSONPath) {
@@ -252,8 +252,8 @@ interface JsonValuesOptions extends Omit<FileRuleOptions, 'message'> {
 
 /**
  * Tell if a JSON values rule applies: its file exists, and its section too when it has one
- * @param context the project context
- * @param options the rule options
+ * @param context - the project context
+ * @param options - the rule options
  * @returns true when the rule applies
  */
 async function jsonValuesApply(context: Readonly<Context>, options: Readonly<JsonValuesOptions>) {
@@ -264,9 +264,9 @@ async function jsonValuesApply(context: Readonly<Context>, options: Readonly<Jso
 
 /**
  * Keep the values that apply to the project and are not what they should be
- * @param context the project context
- * @param data the parsed JSON
- * @param values the values to check
+ * @param context - the project context
+ * @param data - the parsed JSON
+ * @param values - the values to check
  * @returns the wrong values
  */
 function wrongValues(context: Readonly<Context>, data: unknown, values: readonly JsonValue[]) {
@@ -275,14 +275,14 @@ function wrongValues(context: Readonly<Context>, data: unknown, values: readonly
 
 /**
  * A rule that requires a JSON file to set values at given paths, each wrong value is reported and fixable. Skipped when no file exists, or when the given section is absent
- * @param options the options
- * @param options.files the candidates, the first one that exists is checked
- * @param options.id the check id
- * @param options.isSorted sort the root keys of the file alphabetically when fixing
- * @param options.section only check when this root key exists, the rule that requires the section reports it
- * @param options.severity the severity
- * @param options.values the values to check
- * @param options.when only check when it returns true
+ * @param options - the options
+ * @param options.files - the candidates, the first one that exists is checked
+ * @param options.id - the check id
+ * @param options.isSorted - sort the root keys of the file alphabetically when fixing
+ * @param options.section - only check when this root key exists, the rule that requires the section reports it
+ * @param options.severity - the severity
+ * @param options.values - the values to check
+ * @param options.when - only check when it returns true
  * @returns the rule
  * @example requireJsonValues({ files: ['biome.json'], id: 'biome-vcs', section: 'vcs', severity: 'warning', values: [{ expected: true, path: ['vcs', 'enabled'] }] })
  */

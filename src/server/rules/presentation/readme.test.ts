@@ -4,7 +4,7 @@ import { readmeContentRules, readmeExists, readmeTodos } from './readme.rule.ts'
 
 /**
  * Get a rule of the table
- * @param id the check id
+ * @param id - the check id
  * @returns the rule
  */
 function byId(id: string) {

@@ -99,9 +99,9 @@ export const fallbackNodeVersion = '26.13.0'
 
 /**
  * The GitHub url of the project, from the `origin` of its git config
- * @param flags the project flags
- * @param flags.owner the GitHub owner
- * @param flags.repoId the repository name
+ * @param flags - the project flags
+ * @param flags.owner - the GitHub owner
+ * @param flags.repoId - the repository name
  * @returns the url, undefined when the project has no GitHub origin
  * @example repoUrl({ owner: 'Shuunen', repoId: 'app' }) // 'https://github.com/Shuunen/app'
  */
@@ -114,7 +114,7 @@ const configFile = '.repo-checker.json'
 
 /**
  * Detect what kind of project it is from the package.json text: a CLI, an ESM package, published to npm, published as a website
- * @param text the package.json text, empty when there is none
+ * @param text - the package.json text, empty when there is none
  * @returns the detected flags
  */
 function detectKind(text: string): ProjectFlags {
@@ -128,7 +128,7 @@ function detectKind(text: string): ProjectFlags {
 
 /**
  * Detect the flags from the package.json text, the same way the old tool did
- * @param text the package.json text, empty when there is none
+ * @param text - the package.json text, empty when there is none
  * @returns the detected flags
  */
 function detectFromPackageJson(text: string): ProjectFlags {
@@ -144,7 +144,7 @@ function detectFromPackageJson(text: string): ProjectFlags {
 
 /**
  * Detect the owner and the repository name from the `origin` url of a git config
- * @param text the `.git/config` text, empty when there is none
+ * @param text - the `.git/config` text, empty when there is none
  * @returns `owner` and `repoId` when an origin url was found
  */
 function detectFromGitConfig(text: string): ProjectFlags {
@@ -158,7 +158,7 @@ const scriptFile = /\.(?:[cm]?[jt]sx?|vue|svelte|astro)$/u
 
 /**
  * Tell if a project has at least one JavaScript or TypeScript file
- * @param files the reader of the project files
+ * @param files - the reader of the project files
  * @returns true when it has one
  */
 async function hasScriptFile(files: FileReader) {
@@ -168,7 +168,7 @@ async function hasScriptFile(files: FileReader) {
 
 /**
  * Detect the flags of a project, then apply what its `.repo-checker.json` declares
- * @param files the reader of the project files
+ * @param files - the reader of the project files
  * @returns the flags
  * @example const flags = await detectFlags(diskIo(folder))
  */

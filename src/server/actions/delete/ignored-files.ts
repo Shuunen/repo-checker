@@ -7,7 +7,7 @@ const rebuildable = new Set(['.cache', '.turbo', 'coverage', 'dist', 'node_modul
 
 /**
  * Tell if one of the folders holds a file that a build would not recreate, at any depth. Git collapses a folder that holds only ignored content into one entry, so `packages/` can hold nothing but `packages/a/node_modules/`. The folders are read one at a time and the walk stops at the first file found, so a big ignored tree like `.venv/` is neither walked in full nor opened all at once
- * @param directories the folders still to read
+ * @param directories - the folders still to read
  * @returns true when a file outside the rebuildable folders exists in one of them
  */
 async function holdsLosableFile(directories: readonly string[]): Promise<boolean> {
@@ -21,7 +21,7 @@ async function holdsLosableFile(directories: readonly string[]): Promise<boolean
 
 /**
  * List the files a delete of a clone would lose that git does not know: the ignored ones, like a `.env` or a local database, leaving out the folders that a build recreates. A folder is listed once, with a trailing slash
- * @param folder the clone
+ * @param folder - the clone
  * @returns the paths, relative to the clone, sorted
  * @throws {Error} when git cannot list them
  * @example await listIgnoredFiles('/home/me/projects/app') // ['.env', 'data/']

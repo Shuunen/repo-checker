@@ -6,7 +6,7 @@ import { cloneFolderRefusal, deleteRepoOnGithub, removeClone } from './remove-cl
 
 /**
  * Say what deleting the fork would remove: the fork on GitHub, and its clean local clone with the ignored files in it, after proving again that it is a pristine fork
- * @param options what to delete
+ * @param options - what to delete
  * @returns the parent, how many branches were compared, the clone to delete too, or the reason the delete is refused
  * @example const preview = await previewDeleteFork({ gh: ghCli, git: realGit, name: 'qbt-theme', owner: 'Shuunen', target })
  */
@@ -21,7 +21,7 @@ export function previewDeleteFork(options: Readonly<ActionOptions>): Promise<For
 
 /**
  * Delete a pristine fork on GitHub, for good, and then its clean local clone if it has one. It proves everything again first, from scratch: GitHub first, so a refused delete leaves the clone alone. If GitHub refuses with 403 the reason gives the command that adds the `delete_repo` scope
- * @param options what to delete
+ * @param options - what to delete
  * @returns the result, refused with the reason when the proof fails
  * @example const result = await deleteFork({ gh: ghCli, git: realGit, name: 'qbt-theme', owner: 'Shuunen', target })
  */

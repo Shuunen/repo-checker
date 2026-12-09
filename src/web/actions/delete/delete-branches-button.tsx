@@ -16,7 +16,7 @@ interface DeleteBranchesButtonProps {
 
 /**
  * The Delete local branches action: the button opens a confirmation that lists, read fresh, the local branches but the default one and the checked out one, and the delete only runs when it is confirmed, and only if the list is still the same. The scan runs again after it worked
- * @param props the props
+ * @param props - the props
  * @returns the button and its dialog
  */
 export function DeleteBranchesButton({ project }: Readonly<DeleteBranchesButtonProps>) {

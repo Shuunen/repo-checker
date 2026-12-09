@@ -15,8 +15,8 @@ const fallbackRange = '~7.0.2'
 
 /**
  * Get the range to write for TypeScript 7: the latest 7 published, with `~`
- * @param flags the project flags
- * @param flags.registry what the npm registry says
+ * @param flags - the project flags
+ * @param flags.registry - what the npm registry says
  * @returns the range
  * @example typescriptRange({}) // '~7.0.2'
  */

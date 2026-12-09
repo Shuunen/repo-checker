@@ -21,7 +21,7 @@ const iconLinks = [
 
 /**
  * Get the folder of a manifest, where the logo lives
- * @param file the path of the manifest
+ * @param file - the path of the manifest
  * @returns the folder, empty at the root of the project
  * @example manifestFolder('public/manifest.json') // 'public'
  */
@@ -31,7 +31,7 @@ function manifestFolder(file: string) {
 
 /**
  * Get the path of the logo of a manifest, next to it
- * @param file the path of the manifest
+ * @param file - the path of the manifest
  * @returns the path of `logo.svg`
  * @example logoOf('public/manifest.json') // 'public/logo.svg'
  */
@@ -42,7 +42,7 @@ function logoOf(file: string) {
 
 /**
  * Make the script that makes the icons from the logo
- * @param logo the path of the logo
+ * @param logo - the path of the logo
  * @returns the script
  * @example assetsCommand('public/logo.svg') // 'pwa-assets-generator --preset minimal-2023 public/logo.svg && echo build:assets completed successfully'
  */
@@ -89,7 +89,7 @@ const jsonIndent = 2
 
 /**
  * Make the config of the assets generator: the minimal-2023 preset, with the maskable and apple icons filling the whole image with the color of the app instead of a white frame around the logo. A config file wins over the `--preset` of the script
- * @param background the color of the app, `#rrggbb`
+ * @param background - the color of the app, `#rrggbb`
  * @returns the config
  * @example assetsConfigFor('#024eb8') // { preset: { apple: ..., maskable: ..., transparent: ... } }
  */
@@ -145,8 +145,8 @@ export const manifestHtmlOldIcons = defineRule({
 
 /**
  * Read the vite config of the project
- * @param files the reader of the project files
- * @param files.readText the reader of a file
+ * @param files - the reader of the project files
+ * @param files.readText - the reader of a file
  * @returns the text of the first config found, undefined when there is none
  */
 async function readViteConfig(files: { readText: (file: string) => Promise<string | undefined> }) {
@@ -157,7 +157,7 @@ async function readViteConfig(files: { readText: (file: string) => Promise<strin
 
 /**
  * Write the icons the way a vite config lists them
- * @param indent the indent of the `icons` key
+ * @param indent - the indent of the `icons` key
  * @returns the array, in the style of the vite config
  */
 function viteIcons(indent: string) {
@@ -167,7 +167,7 @@ function viteIcons(indent: string) {
 
 /**
  * Shrink the text of an icons array to what makes it the same list: no spaces, no trailing comma, single quotes
- * @param text the array
+ * @param text - the array
  * @returns the shrunk text
  */
 function shrink(text: string) {
@@ -179,7 +179,7 @@ function shrink(text: string) {
 
 /**
  * Find the name the vite config gives to the `VitePWA` plugin from `vite-plugin-pwa`
- * @param text the text of the vite config
+ * @param text - the text of the vite config
  * @returns the name, `VitePWA` or its alias, undefined when the plugin is not imported
  * @example pluginName("import { VitePWA as vitePwa } from 'vite-plugin-pwa'") // 'vitePwa'
  */

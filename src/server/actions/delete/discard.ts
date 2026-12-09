@@ -16,8 +16,8 @@ type Step = readonly string[]
 
 /**
  * Plan the git steps that bring the clone back to the remote state: drop the stashes, land on a branch that exists on GitHub, reset every branch that is ahead to its upstream, remove the uncommitted and untracked files (the ignored ones stay), delete the local-only branches
- * @param clone the clone
- * @param defaultBranch the default branch of GitHub, undefined when unknown
+ * @param clone - the clone
+ * @param defaultBranch - the default branch of GitHub, undefined when unknown
  * @returns the steps, or the reason there is nowhere to land
  */
 function planSteps(clone: Readonly<LocalClone>, defaultBranch: string | undefined): { steps: Step[] } | { reason: string } {
@@ -33,9 +33,9 @@ function planSteps(clone: Readonly<LocalClone>, defaultBranch: string | undefine
 
 /**
  * Run git steps one after the other in the clone, and stop at the first that fails
- * @param runGit runs git
- * @param folder the clone
- * @param steps the steps
+ * @param runGit - runs git
+ * @param folder - the clone
+ * @param steps - the steps
  * @returns the failure, undefined when every step worked
  */
 async function runSteps(runGit: GitRunner, folder: string, steps: readonly Step[]): Promise<string | undefined> {
@@ -47,7 +47,7 @@ async function runSteps(runGit: GitRunner, folder: string, steps: readonly Step[
 
 /**
  * Say what a discard would throw away, read fresh with a fetch: the exact list the dialog shows, with its fingerprint
- * @param options what to discard
+ * @param options - what to discard
  * @returns the list, or the reason the discard is refused
  * @example const preview = await previewDiscard({ gh: ghCli, name: 'jozzo', owner: 'Shuunen', target })
  */
@@ -62,7 +62,7 @@ export function previewDiscard(options: Readonly<ActionOptions>): Promise<Discar
 
 /**
  * Throw away the unsaved work of the clone of an archived repo, for good: stashes, uncommitted and untracked files, commits that are not on GitHub, local-only branches. Ignored files stay. It proves everything again first, from scratch with a fresh fetch, and refuses unless the clone holds exactly the work the user saw. Nothing is touched on GitHub
- * @param options what to discard, with the fingerprint of the list the user confirmed
+ * @param options - what to discard, with the fingerprint of the list the user confirmed
  * @returns the result, refused with the reason when the proof fails
  * @example const result = await discardClone({ fingerprint: preview.fingerprint, gh: ghCli, name: 'jozzo', owner: 'Shuunen', target })
  */

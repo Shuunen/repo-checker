@@ -4,7 +4,7 @@ import { requireRepoField } from '../presentation/github-metadata.utils.ts'
 
 /**
  * Make the test of a setting: the repo needs it fixed
- * @param id the setting
+ * @param id - the setting
  * @returns the test
  */
 function needs(id: SettingId) {

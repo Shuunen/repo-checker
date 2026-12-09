@@ -19,7 +19,7 @@ const buttons: Readonly<Record<ActionKind, (props: Readonly<ButtonProps>) => Rea
 
 /**
  * One action of a project, the button of its confirmation: each one asks the server to prove again before anything happens
- * @param props the props
+ * @param props - the props
  * @returns the button
  */
 export function ActionButton({ action, project, target }: Readonly<ButtonProps & { action: ActionKind }>) {

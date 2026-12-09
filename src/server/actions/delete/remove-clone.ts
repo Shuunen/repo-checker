@@ -7,8 +7,8 @@ import { missingDeleteScope, refreshCommand } from './delete-scope.ts'
 
 /**
  * Say why a folder cannot be removed as a clone: only a direct child of the folder of projects can be. Checked before anything is deleted, on GitHub or on disk
- * @param folder the clone folder
- * @param target the folder of projects
+ * @param folder - the clone folder
+ * @param target - the folder of projects
  * @returns the refusal, undefined when the folder can be removed
  * @example cloneFolderRefusal('/projects/app', '/projects') // undefined
  */
@@ -18,8 +18,8 @@ export function cloneFolderRefusal(folder: string, target: string): Refused | un
 
 /**
  * Remove the folder of a clone, for good, only when it is a direct child of the folder of projects
- * @param folder the clone folder
- * @param target the folder of projects
+ * @param folder - the clone folder
+ * @param target - the folder of projects
  * @example await removeClone('/projects/app', '/projects')
  */
 export async function removeClone(folder: string, target: string) {
@@ -29,8 +29,8 @@ export async function removeClone(folder: string, target: string) {
 
 /**
  * Delete a repo on GitHub, for good. It is refused before the call when the token has no `delete_repo` scope, and a 403 gives the command that adds it
- * @param gh runs gh
- * @param slug `owner/name` of the repo
+ * @param gh - runs gh
+ * @param slug - `owner/name` of the repo
  * @returns the refusal, undefined when the repo is deleted
  * @example const refusal = await deleteRepoOnGithub(ghCli, 'Shuunen/old-thing')
  */

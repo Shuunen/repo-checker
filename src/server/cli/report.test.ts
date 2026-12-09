@@ -7,8 +7,8 @@ const options = { durationMs: 1234, hasColors: false, isVerbose: false, owner: '
 
 /**
  * Build a finding
- * @param ruleId the rule id
- * @param severity the severity
+ * @param ruleId - the rule id
+ * @param severity - the severity
  * @returns the finding
  */
 function finding(ruleId: string, severity: Severity): Finding {
@@ -17,9 +17,9 @@ function finding(ruleId: string, severity: Severity): Finding {
 
 /**
  * Build a project result, each finding's rule failed, the other outcomes are given
- * @param name the project name
- * @param findings the findings
- * @param outcomes the outcomes of the rules that reported nothing
+ * @param name - the project name
+ * @param findings - the findings
+ * @param outcomes - the outcomes of the rules that reported nothing
  * @returns the result
  */
 function result(name: string, findings: readonly Finding[], outcomes: readonly RuleOutcome[] = []): ProjectResult {

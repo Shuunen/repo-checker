@@ -5,9 +5,9 @@ const files = ['.github/workflows/ci.yml']
 
 /**
  * Tell if Bun is the project's package manager, its workflow then sets up bun instead of pnpm. The packageManager field wins, a project can depend on bun and still install with pnpm
- * @param context the project context
- * @param context.flags the project flags
- * @param context.pkg the package.json
+ * @param context - the project context
+ * @param context.flags - the project flags
+ * @param context.pkg - the package.json
  * @returns true when Bun installs the dependencies
  */
 export function usesBun({ flags, pkg }: Readonly<Context>) {
@@ -17,7 +17,7 @@ export function usesBun({ flags, pkg }: Readonly<Context>) {
 
 /**
  * Tell if the workflow must pin the pnpm version itself: a pnpm project without packageManager, pnpm/action-setup reads it otherwise
- * @param context the project context
+ * @param context - the project context
  * @returns true when the version must be in the workflow
  */
 function pinsPnpmInWorkflow(context: Readonly<Context>) {

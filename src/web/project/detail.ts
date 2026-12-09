@@ -52,8 +52,8 @@ const problemTexts: Readonly<Record<NonNullable<LocalClone['problem']>, string>>
 
 /**
  * The link to the repo on GitHub
- * @param project the project
- * @param project.github the GitHub repo
+ * @param project - the project
+ * @param project.github - the GitHub repo
  * @returns the url, undefined when the project has no GitHub repo
  * @example githubUrl(project) // 'https://github.com/Shuunen/repo-checker'
  */
@@ -63,8 +63,8 @@ export function githubUrl({ github }: Readonly<Project>) {
 
 /**
  * Tell if a project can be archived: it is on GitHub and not archived yet
- * @param project the project
- * @param project.github the GitHub repo
+ * @param project - the project
+ * @param project.github - the GitHub repo
  * @returns true when the Archive action is offered
  * @example canArchive(project) // true
  */
@@ -74,8 +74,8 @@ export function canArchive({ github }: Readonly<Project>) {
 
 /**
  * Tell if a project can be unarchived: it is on GitHub and archived
- * @param project the project
- * @param project.github the GitHub repo
+ * @param project - the project
+ * @param project.github - the GitHub repo
  * @returns true when the Unarchive action is offered
  * @example canUnarchive(project) // false
  */
@@ -85,9 +85,9 @@ export function canUnarchive({ github }: Readonly<Project>) {
 
 /**
  * The `owner/name` of the project's GitHub repo, the project name when it has none
- * @param project the project
- * @param project.github the GitHub repo
- * @param project.name the project name
+ * @param project - the project
+ * @param project.github - the GitHub repo
+ * @param project.name - the project name
  * @returns like `Shuunen/repo-checker`
  */
 export function slugOf({ github, name }: Readonly<Project>) {
@@ -96,9 +96,9 @@ export function slugOf({ github, name }: Readonly<Project>) {
 
 /**
  * The badges of a project: archived, fork, private, other owner
- * @param project the project
- * @param project.github the GitHub repo
- * @param project.isOtherOwner true when the clone belongs to another owner
+ * @param project - the project
+ * @param project.github - the GitHub repo
+ * @param project.isOtherOwner - true when the clone belongs to another owner
  * @returns the badges, empty for a plain repo
  */
 export function identityBadges({ github, isOtherOwner }: Readonly<Project>) {
@@ -113,8 +113,8 @@ export function identityBadges({ github, isOtherOwner }: Readonly<Project>) {
 
 /**
  * List items in a sentence, `none` when there are none
- * @param items the items
- * @param separator what goes between them
+ * @param items - the items
+ * @param separator - what goes between them
  * @returns the text
  */
 function listOrNone(items: readonly string[], separator = ', ') {
@@ -123,9 +123,9 @@ function listOrNone(items: readonly string[], separator = ', ') {
 
 /**
  * How the checked out branch compares with its upstream
- * @param local the clone
- * @param local.branches the local branches
- * @param local.currentBranch the checked out branch
+ * @param local - the clone
+ * @param local.branches - the local branches
+ * @param local.currentBranch - the checked out branch
  * @returns like `2 ahead, 0 behind origin/master`, `none` when it is in sync
  */
 function upstreamText({ branches, currentBranch }: Readonly<LocalClone>) {
@@ -138,7 +138,7 @@ function upstreamText({ branches, currentBranch }: Readonly<LocalClone>) {
 
 /**
  * What a clone holds that a safe delete depends on
- * @param local the clone
+ * @param local - the clone
  * @returns the facts
  */
 function cloneFacts(local: Readonly<LocalClone>): Fact[] {
@@ -155,7 +155,7 @@ function cloneFacts(local: Readonly<LocalClone>): Fact[] {
 
 /**
  * The facts of a local folder: its path, then either why it cannot be compared with GitHub, or its git state
- * @param local the clone
+ * @param local - the clone
  * @returns the facts
  * @example localFacts(clone)[0] // { label: 'Path', value: '/home/me/projects/app' }
  */
@@ -168,7 +168,7 @@ export function localFacts(local: Readonly<LocalClone>): Fact[] {
 
 /**
  * The facts of a fork: what it was compared with, and anything that keeps it from being verified
- * @param status the fork status
+ * @param status - the fork status
  * @returns the facts
  */
 export function forkFacts(status: Readonly<ForkStatus>): Fact[] {
@@ -179,9 +179,9 @@ export function forkFacts(status: Readonly<ForkStatus>): Fact[] {
 
 /**
  * The fact cards of a project: its local folder, then its fork comparison, only those it has
- * @param project the project
- * @param project.github the GitHub repo
- * @param project.local the local clone
+ * @param project - the project
+ * @param project.github - the GitHub repo
+ * @param project.local - the local clone
  * @returns the cards
  */
 export function factGroups({ github, local }: Readonly<Project>): FactGroup[] {
@@ -191,7 +191,7 @@ export function factGroups({ github, local }: Readonly<Project>): FactGroup[] {
 
 /**
  * Group the findings by where they come from, the worst first, without the empty groups
- * @param findings the findings
+ * @param findings - the findings
  * @returns the groups: Sync with GitHub, then the project files
  */
 export function findingGroups(findings: readonly ScanFinding[]): FindingGroup[] {
@@ -205,7 +205,7 @@ export function findingGroups(findings: readonly ScanFinding[]): FindingGroup[] 
 
 /**
  * The distinct actions the findings offer
- * @param findings the findings
+ * @param findings - the findings
  * @returns the actions, in the order the findings offer them
  */
 export function offeredActions(findings: readonly ScanFinding[]): ActionKind[] {
@@ -220,9 +220,9 @@ const mergedBranchesMessage = 'merged'
 
 /**
  * Tell if a finding is one the git fixes can settle
- * @param finding the finding
- * @param finding.messageId the message id the rule reported
- * @param finding.ruleId the id of the rule that reported it
+ * @param finding - the finding
+ * @param finding.messageId - the message id the rule reported
+ * @param finding.ruleId - the id of the rule that reported it
  * @returns true for a git issue
  */
 export function isGitIssue({ messageId, ruleId }: Readonly<ScanFinding>) {
@@ -231,8 +231,8 @@ export function isGitIssue({ messageId, ruleId }: Readonly<ScanFinding>) {
 
 /**
  * Say what the fixes can do
- * @param fixable the findings that have a file fix
- * @param gitIssues the git issues
+ * @param fixable - the findings that have a file fix
+ * @param gitIssues - the git issues
  * @returns the sentence
  */
 export function summaryOf(fixable: readonly ScanFinding[], gitIssues: readonly ScanFinding[]) {
@@ -243,8 +243,8 @@ export function summaryOf(fixable: readonly ScanFinding[], gitIssues: readonly S
 
 /**
  * Describe what a finding would change when it has a fix
- * @param finding the finding
- * @param finding.fixFiles the files the fix would change
+ * @param finding - the finding
+ * @param finding.fixFiles - the files the fix would change
  * @returns like `fix available: package.json, README.md`, undefined without a fix
  */
 export function fixText({ fixFiles }: Readonly<ScanFinding>) {
@@ -253,7 +253,7 @@ export function fixText({ fixFiles }: Readonly<ScanFinding>) {
 
 /**
  * Say why unarchive and push cannot run: it only pushes and never creates a commit, so it needs a clone without uncommitted files and without a stash
- * @param local the clone
+ * @param local - the clone
  * @returns the reason, undefined when the clone holds only commits and branches
  */
 export function unarchiveBlocker(local: Readonly<LocalClone>) {
@@ -264,7 +264,7 @@ export function unarchiveBlocker(local: Readonly<LocalClone>) {
 
 /**
  * Count the findings by severity, the worst first, without the severities that have none
- * @param findings the findings
+ * @param findings - the findings
  * @returns one count per severity present
  * @example findingCounts(findings)[0] // { color: 'danger', label: '4 errors', severity: 'error' }
  */
@@ -276,7 +276,7 @@ export function findingCounts(findings: readonly ScanFinding[]): FindingCount[] 
 
 /**
  * Keep the facts that say something: the empty ones (`none`) are left out, there is nothing to warn about
- * @param facts the facts
+ * @param facts - the facts
  * @returns the facts that are not empty
  * @example dropQuietFacts([{ label: 'Stashes', value: 'none' }]) // []
  */
@@ -286,8 +286,8 @@ export function dropQuietFacts(facts: readonly Fact[]) {
 
 /**
  * Say when a project was last pushed, as an age and the date
- * @param pushedAt the ISO date of the last push
- * @param now the date to count from
+ * @param pushedAt - the ISO date of the last push
+ * @param now - the date to count from
  * @returns like `last push 4 weeks ago (2026-09-14)`
  */
 export function describePush(pushedAt: string, now = new Date()) {

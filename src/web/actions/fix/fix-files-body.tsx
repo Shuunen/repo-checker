@@ -21,7 +21,7 @@ interface FixFilesBodyProps {
 
 /**
  * What the file fixes would do: the step the fix is in while it runs, the plan is being redone, it is refused with its reason, or a diff per file, the dev dependencies installed after, and the files whose uncommitted changes get the fix merged in
- * @param props the props
+ * @param props - the props
  * @returns the body
  */
 export function FixFilesBody({ dialog }: Readonly<FixFilesBodyProps>) {

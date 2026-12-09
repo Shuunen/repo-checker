@@ -26,7 +26,7 @@ export const packageLicense = defineRule({
 
 /**
  * Get the url of a repository field
- * @param repository the field, a shorthand string or an object
+ * @param repository - the field, a shorthand string or an object
  * @returns the url, undefined when there is none
  */
 function repositoryUrl(repository: PackageJson['repository']) {

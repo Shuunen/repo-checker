@@ -14,7 +14,7 @@ const placeholder = '#ffffff'
 
 /**
  * Normalize a color found in a file and ignore the white placeholder
- * @param color anything, like the content of a meta tag
+ * @param color - anything, like the content of a meta tag
  * @returns the normalized color, undefined when it is not a color or the placeholder
  */
 function chosenColor(color: unknown) {
@@ -24,7 +24,7 @@ function chosenColor(color: unknown) {
 
 /**
  * Read the title bar color of the VS Code settings
- * @param files the reader of the project files
+ * @param files - the reader of the project files
  * @returns the normalized color, undefined when the settings do not set one
  */
 async function readTitleBar(files: Readonly<FileReader>) {
@@ -36,7 +36,7 @@ async function readTitleBar(files: Readonly<FileReader>) {
 
 /**
  * Detect the theme color of a project, nothing is guessed: it must be written somewhere, and not be the white placeholder
- * @param files the reader of the project files
+ * @param files - the reader of the project files
  * @returns the normalized color, undefined when no place gives one
  * @example await detectThemeColor(diskIo(folder)) // '#024eb8'
  */

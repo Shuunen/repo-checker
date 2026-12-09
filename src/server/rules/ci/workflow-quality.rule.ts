@@ -11,8 +11,8 @@ const hasPnpmAndNode = /(?=[\s\S]*actions\/setup-node)(?=[\s\S]*pnpm\/action-set
 
 /**
  * Tell if the project runs Playwright tests
- * @param context the project context
- * @param context.pkg the package.json
+ * @param context - the project context
+ * @param context.pkg - the package.json
  * @returns true when it depends on `@playwright/test`
  */
 function usesPlaywright({ pkg }: Readonly<Context>) {
@@ -21,7 +21,7 @@ function usesPlaywright({ pkg }: Readonly<Context>) {
 
 /**
  * Build the pattern of the step that runs a command
- * @param command the start of the command, like `pnpm run check`
+ * @param command - the start of the command, like `pnpm run check`
  * @returns the pattern, which matches from the start of the step
  */
 function stepRunning(command: string) {
@@ -30,9 +30,9 @@ function stepRunning(command: string) {
 
 /**
  * Add a step before the first step that runs one of the commands, at the end of the workflow when none does
- * @param text the workflow text
- * @param step the lines of the step, without indentation
- * @param commands the start of the commands to go before, tried in order
+ * @param text - the workflow text
+ * @param step - the lines of the step, without indentation
+ * @param commands - the start of the commands to go before, tried in order
  * @returns the new text
  */
 function addStepBefore(text: string, step: readonly string[], commands: readonly string[]) {

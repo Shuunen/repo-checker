@@ -8,8 +8,8 @@ import type { PackageJson } from '../../engine/package-json.ts'
 
 /**
  * Tell if the project is published as a website
- * @param context the project context
- * @param context.flags the project flags
+ * @param context - the project context
+ * @param context.flags - the project flags
  * @returns true for a website or a web app
  */
 export function isWebsite({ flags }: Readonly<Context>) {
@@ -36,7 +36,7 @@ const staticFiles = [
 
 /**
  * Find where a new static file goes: the `public` folder when it exists, else `static`, else the root of a plain site, else a new `public` folder
- * @param files the reader of the project files
+ * @param files - the reader of the project files
  * @returns the folder with its trailing slash, empty for the root
  */
 async function staticFolder(files: Readonly<FileReader>) {

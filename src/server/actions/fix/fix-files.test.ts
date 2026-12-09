@@ -49,8 +49,8 @@ interface Workspace {
 
 /**
  * Create a folder of projects with a clone `app` whose files say `old`
- * @param fields what to change in the clone as the inventory reads it
- * @param listed the clones the folder lists, the clone by default
+ * @param fields - what to change in the clone as the inventory reads it
+ * @param listed - the clones the folder lists, the clone by default
  * @returns the workspace
  */
 async function makeWorkspace(fields: Readonly<Partial<LocalClone>> = {}, listed?: readonly Partial<LocalClone>[]): Promise<Workspace> {
@@ -84,9 +84,9 @@ const gh = vi.fn<GhRunner>()
 
 /**
  * The preview of the fixes, read fresh, when it is offered
- * @param workspace the workspace
- * @param workspace.git the fake readers
- * @param workspace.target the folder of projects
+ * @param workspace - the workspace
+ * @param workspace.git - the fake readers
+ * @param workspace.target - the folder of projects
  * @returns the preview
  * @throws {Error} when the preview is refused
  */
@@ -98,7 +98,7 @@ async function okPreview({ git, target }: Readonly<Workspace>) {
 
 /**
  * The fingerprint of the plan, read fresh
- * @param workspace the workspace
+ * @param workspace - the workspace
  * @returns the fingerprint
  */
 async function fingerprintOf(workspace: Readonly<Workspace>) {

@@ -11,7 +11,7 @@ interface UpdateTranscriptProps {
 
 /**
  * The conversation with Claude, scrolled to its end whenever it changes
- * @param props the props
+ * @param props - the props
  * @returns the transcript, with what is going on and what went wrong
  */
 export function UpdateTranscript({ chat }: Readonly<UpdateTranscriptProps>) {

@@ -20,7 +20,7 @@ export const initialListView: ListView = { bucket: undefined, isArchivedShown: f
 
 /**
  * Tell if a project is archived, the kind of row that is folded
- * @param result the project result
+ * @param result - the project result
  * @returns true when archived
  */
 function isArchived(result: Readonly<ScanProject>) {
@@ -29,8 +29,8 @@ function isArchived(result: Readonly<ScanProject>) {
 
 /**
  * Tell if the archived projects can be folded: not in the Archived filter nor in the "all good" bucket, where the user asks for them
- * @param filterId the selected filter tab
- * @param view the view
+ * @param filterId - the selected filter tab
+ * @param view - the view
  * @returns true when they can be folded
  */
 function isFoldable(filterId: FilterId, view: Readonly<ListView>) {
@@ -39,9 +39,9 @@ function isFoldable(filterId: FilterId, view: Readonly<ListView>) {
 
 /**
  * How many archived projects are folded or could be folded, zero when the filter asks for them
- * @param results the project results of the filter tab
- * @param filterId the selected filter tab
- * @param view the view
+ * @param results - the project results of the filter tab
+ * @param filterId - the selected filter tab
+ * @param view - the view
  * @returns the count
  * @example foldableCount(inFilter, 'overview', view) // 32
  */
@@ -51,9 +51,9 @@ export function foldableCount(results: readonly ScanProject[], filterId: FilterI
 
 /**
  * Keep the projects of a view: the ones of its bucket, whose name holds the search, without the folded archived ones
- * @param results the project results, already filtered by the filter tab
- * @param filterId the selected filter tab
- * @param view the view
+ * @param results - the project results, already filtered by the filter tab
+ * @param filterId - the selected filter tab
+ * @param view - the view
  * @returns the projects to list
  * @example applyView(state.projects, 'overview', initialListView)
  */

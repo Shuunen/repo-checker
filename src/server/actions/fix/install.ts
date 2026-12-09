@@ -7,8 +7,8 @@ export type Installer = (folder: string, packages: readonly string[]) => Promise
 
 /**
  * Install dev dependencies with the package manager of the project: Bun when it has a Bun lockfile, pnpm otherwise. The version prefix is `~`, like the other dependencies of the owner's projects
- * @param folder the project folder
- * @param packages the package names
+ * @param folder - the project folder
+ * @param packages - the package names
  * @returns the outcome, it never throws
  * @example await realInstall('/home/me/app', ['knip'])
  */

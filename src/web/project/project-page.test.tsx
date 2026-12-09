@@ -26,7 +26,7 @@ const singleEvents: ScanEvent[] = [
 
 /**
  * The text of an element found by test id
- * @param testId the test id
+ * @param testId - the test id
  * @returns the text content
  */
 function textOf(testId: string) {

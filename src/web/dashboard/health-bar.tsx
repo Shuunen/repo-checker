@@ -19,7 +19,7 @@ interface HealthBarProps {
 
 /**
  * The health of the listed projects in one bar: one segment per bucket (every project counted once, by its worst finding), a legend of buttons that filter the table, and the facts that need action apart from the severity
- * @param props the props
+ * @param props - the props
  * @returns the bar, or nothing before the first project
  */
 export function HealthBar({ active, onSelect, projects, tiles }: Readonly<HealthBarProps>) {

@@ -9,7 +9,7 @@ const base = aProject('old').project
 
 /**
  * The scan events of an archived repo whose clone holds the given work
- * @param local what the clone holds
+ * @param local - what the clone holds
  * @returns the events
  */
 function eventsWith(local: Readonly<Partial<LocalClone>>): ScanEvent[] {
@@ -23,7 +23,7 @@ function eventsWith(local: Readonly<Partial<LocalClone>>): ScanEvent[] {
 
 /**
  * Open the project and the confirmation
- * @param request answers the scan request
+ * @param request - answers the scan request
  * @returns the scan request
  */
 async function openConfirmation(request: ReturnType<typeof scanRequest>) {

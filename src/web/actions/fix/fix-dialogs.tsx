@@ -19,7 +19,7 @@ interface FixDialogsProps {
 
 /**
  * The dialogs of the fixes: the file fixes, the git fixes, and both at once. While the dialog of both is open the two others stay closed, it shows their plans itself
- * @param props the props
+ * @param props - the props
  * @returns the dialogs
  */
 export function FixDialogs({ all, files, git, slug }: Readonly<FixDialogsProps>) {

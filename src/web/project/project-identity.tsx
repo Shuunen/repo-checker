@@ -14,7 +14,7 @@ interface ProjectIdentityProps {
 
 /**
  * Who a project is: its name and badges, the owner, the GitHub link and the last push, and how many findings of each severity it has
- * @param props the props
+ * @param props - the props
  * @returns the header
  */
 export function ProjectIdentity({ findings, project }: Readonly<ProjectIdentityProps>) {

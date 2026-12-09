@@ -26,7 +26,7 @@ interface LiveOptions extends ActionOptions {
 
 /**
  * Tell if GitHub's rate limit leaves enough calls to read a project again. When GitHub cannot say, it does
- * @param gh runs gh
+ * @param gh - runs gh
  * @returns true when the calls left are enough
  */
 async function hasCalls(gh: GhRunner) {
@@ -35,7 +35,7 @@ async function hasCalls(gh: GhRunner) {
 
 /**
  * Scan the project alone: GitHub, a fetch of the clone, the fork comparison, then every check
- * @param options what watching needs
+ * @param options - what watching needs
  * @returns the project as it is now, with the fingerprint taken before its clone was read
  */
 async function refreshAll(options: Readonly<LiveOptions>): Promise<LiveResult> {
@@ -46,10 +46,10 @@ async function refreshAll(options: Readonly<LiveOptions>): Promise<LiveResult> {
 
 /**
  * Check a project again on a fresh read of its clone, without fetch and without GitHub: the repo and the fork comparison stay as they were read
- * @param entry what is remembered about the project
- * @param options what watching needs
- * @param options.git how the clones are read
- * @param options.rules the rules split by flavor
+ * @param entry - what is remembered about the project
+ * @param options - what watching needs
+ * @param options.git - how the clones are read
+ * @param options.rules - the rules split by flavor
  * @returns the new result
  */
 async function checkAgain(entry: Readonly<MemoryEntry>, options: Readonly<Pick<LiveOptions, 'git' | 'rules'>>): Promise<ProjectResult> {
@@ -60,15 +60,15 @@ async function checkAgain(entry: Readonly<MemoryEntry>, options: Readonly<Pick<L
 
 /**
  * Watch a project: the page asks every few seconds, and the answer is cheap while nothing changed. The local side (files and git state) is fingerprinted with a few git calls, and when it changed the project is checked again from a fresh read of the clone, no GitHub call and no fetch. The GitHub side is read again only once the time to live passed and GitHub's rate limit allows it. Without anything remembered yet the project is scanned alone
- * @param options what to watch
- * @param options.gh runs gh
- * @param options.git how the clones are read
- * @param options.memory what the server remembers
- * @param options.name the repo name
- * @param options.owner the GitHub owner
- * @param options.rules the rules split by flavor
- * @param options.since the fingerprint the page got last time, empty on its first question
- * @param options.target the folder of projects
+ * @param options - what to watch
+ * @param options.gh - runs gh
+ * @param options.git - how the clones are read
+ * @param options.memory - what the server remembers
+ * @param options.name - the repo name
+ * @param options.owner - the GitHub owner
+ * @param options.rules - the rules split by flavor
+ * @param options.since - the fingerprint the page got last time, empty on its first question
+ * @param options.target - the folder of projects
  * @returns that nothing changed, or the project as it is now, with the fingerprint to send back
  * @example const answer = await liveProject({ gh: ghCli, git: realGit, memory, name: 'finga', owner: 'Shuunen', rules, since: '', target })
  */
@@ -89,8 +89,8 @@ export async function liveProject(options: Readonly<LiveOptions>): Promise<LiveR
 
 /**
  * Scan one project again, after an action changed it. The page puts the answer in place of the project, so the rest of the list stays and the scan of everything is not redone
- * @param options what to scan, see `rescanResult`
- * @param ignored the rules the user ignored, left out of the answer
+ * @param options - what to scan, see `rescanResult`
+ * @param ignored - the rules the user ignored, left out of the answer
  * @returns the project as it is now, undefined when it is gone, or the reason it could not be scanned
  * @example const result = await rescanProject({ gh: ghCli, git: realGit, name: 'finga', owner: 'Shuunen', rules, target })
  */

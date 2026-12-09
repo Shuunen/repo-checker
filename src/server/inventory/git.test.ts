@@ -10,8 +10,8 @@ const fetch = { shouldFetch: true }
 
 /**
  * Run git in a fixture folder, failing the test when git fails
- * @param folder the folder
- * @param args the git arguments
+ * @param folder - the folder
+ * @param args - the git arguments
  * @returns the output
  */
 async function git(folder: string, ...args: readonly string[]) {

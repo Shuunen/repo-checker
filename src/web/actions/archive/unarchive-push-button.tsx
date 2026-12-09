@@ -15,7 +15,7 @@ interface UnarchivePushButtonProps {
 
 /**
  * The Unarchive and push action of an archived repo whose clone holds unsaved work: the button opens a confirmation that says what happens in which order and lists that work, and nothing runs until it is confirmed. The scan runs again after it worked
- * @param props the props
+ * @param props - the props
  * @returns the button and its dialog
  */
 export function UnarchivePushButton({ project }: Readonly<UnarchivePushButtonProps>) {

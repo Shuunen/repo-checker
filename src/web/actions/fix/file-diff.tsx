@@ -20,7 +20,7 @@ interface FileDiffProps {
 
 /**
  * The change of one file as a diff: the lines that go are red with a minus, the lines that come are green with a plus, the others are dimmed. Only the changes are shown with 15 lines around them, the rest is one line that counts what was left out. A file that does not exist yet is all green
- * @param props the props
+ * @param props - the props
  * @returns the diff
  */
 export function FileDiff({ after, before, file }: Readonly<FileDiffProps>) {

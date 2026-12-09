@@ -7,7 +7,7 @@ const eslint = { devDependencies: { eslint: '^9.0.0' } }
 
 /**
  * Get a rule of the table
- * @param id the check id
+ * @param id - the check id
  * @returns the rule
  */
 function byId(id: string) {

@@ -67,7 +67,7 @@ const quietRank = 3
 
 /**
  * The visibility pill of a project, undefined without GitHub repo
- * @param project the project
+ * @param project - the project
  * @returns the pill
  */
 function visibilityPill(project: Readonly<Project>): Pill | undefined {
@@ -77,7 +77,7 @@ function visibilityPill(project: Readonly<Project>): Pill | undefined {
 
 /**
  * The state pill of a project, undefined without GitHub repo
- * @param project the project
+ * @param project - the project
  * @returns the pill
  */
 function statePill(project: Readonly<Project>): Pill | undefined {
@@ -87,8 +87,8 @@ function statePill(project: Readonly<Project>): Pill | undefined {
 
 /**
  * The pill of a branch worth a look: a GitHub repo that is not cloned, or a clone on a branch that is not the default one
- * @param project the project
- * @param branch the checked out branch, empty without clone or on a detached HEAD
+ * @param project - the project
+ * @param branch - the checked out branch, empty without clone or on a detached HEAD
  * @returns the pill, undefined when the branch is the default one or there is nothing to say
  */
 function branchPill(project: Readonly<Project>, branch: string): Pill | undefined {
@@ -100,7 +100,7 @@ function branchPill(project: Readonly<Project>, branch: string): Pill | undefine
 
 /**
  * The health pill of a project: the count of its worst severity, or "all good" when it has no finding
- * @param findings the findings
+ * @param findings - the findings
  * @returns the pill
  */
 function healthPill(findings: readonly ScanFinding[]): Pill {
@@ -112,7 +112,7 @@ function healthPill(findings: readonly ScanFinding[]): Pill {
 
 /**
  * The address of the project view
- * @param name the project name
+ * @param name - the project name
  * @returns the path, like `/project/jozzo`
  * @example projectHref('jozzo') // '/project/jozzo'
  */
@@ -122,8 +122,8 @@ export function projectHref(name: string) {
 
 /**
  * Turn a project result into a table row
- * @param result the project result
- * @param now the date the age of the last push is counted from
+ * @param result - the project result
+ * @param now - the date the age of the last push is counted from
  * @returns the row
  */
 function toRow(result: Readonly<ScanProject>, now: Date): ProjectRow {
@@ -152,8 +152,8 @@ function toRow(result: Readonly<ScanProject>, now: Date): ProjectRow {
 
 /**
  * Turn project results into rows, the worst first, then by name
- * @param results the project results
- * @param now the date the age of the last push is counted from
+ * @param results - the project results
+ * @param now - the date the age of the last push is counted from
  * @returns the sorted rows
  * @example const rows = toRows(state.projects)
  */

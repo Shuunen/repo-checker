@@ -28,14 +28,14 @@ interface RequirePropertyOptions {
 
 /**
  * A rule that requires a package.json property, with a given value when `expected` is set. Skipped when the project has no package.json
- * @param options the options
- * @param options.expected the value the property must have, makes the rule fixable
- * @param options.id the check id
- * @param options.isFirst insert the property first when it is fixed
- * @param options.key the property name
- * @param options.value get the value to set when the property is missing
- * @param options.severity the severity
- * @param options.when only check when it returns true
+ * @param options - the options
+ * @param options.expected - the value the property must have, makes the rule fixable
+ * @param options.id - the check id
+ * @param options.isFirst - insert the property first when it is fixed
+ * @param options.key - the property name
+ * @param options.value - get the value to set when the property is missing
+ * @param options.severity - the severity
+ * @param options.when - only check when it returns true
  * @returns the rule
  * @example export const packageName = requireProperty({ id: 'package-name', key: 'name', severity: 'error' })
  */

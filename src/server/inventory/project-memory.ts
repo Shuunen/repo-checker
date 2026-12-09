@@ -38,7 +38,7 @@ export interface ProjectMemory {
 
 /**
  * Fingerprint the clone of a project
- * @param local the clone, undefined for a project that is not cloned
+ * @param local - the clone, undefined for a project that is not cloned
  * @returns the fingerprint, empty without clone
  */
 export function fingerprintClone(local: Readonly<Pick<LocalClone, 'path'>> | undefined) {
@@ -47,7 +47,7 @@ export function fingerprintClone(local: Readonly<Pick<LocalClone, 'path'>> | und
 
 /**
  * Create the memory of a server
- * @param now gives the current time in milliseconds, replaced in tests
+ * @param now - gives the current time in milliseconds, replaced in tests
  * @returns the memory
  * @example const memory = createProjectMemory()
  */

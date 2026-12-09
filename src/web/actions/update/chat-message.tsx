@@ -11,7 +11,7 @@ interface ChatMessageProps {
 
 /**
  * One line of the conversation with Claude: what the user said, what Claude says, a tool it runs, a turn that failed, the end of the session
- * @param props the props
+ * @param props - the props
  * @returns the line, nothing for the end of a turn that went well
  */
 export function ChatMessage({ event, onChoose }: Readonly<ChatMessageProps>) {

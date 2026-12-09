@@ -4,8 +4,8 @@ import { hasUsableClone, isArchivedRepo, unsavedWork } from './sync.utils.ts'
 
 /**
  * Tell if the archive rules apply: an archived repo, not a fork, with a usable clone
- * @param context the project context
- * @param context.project the project
+ * @param context - the project context
+ * @param context.project - the project
  * @returns true when they apply
  */
 function isArchivedClone({ project }: Readonly<ProjectContext>) {

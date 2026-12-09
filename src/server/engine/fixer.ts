@@ -31,7 +31,7 @@ interface JsonUpdate {
 
 /**
  * Detect the indentation and line endings of a json text, two spaces and lf when nothing tells
- * @param text the json text
+ * @param text - the json text
  * @returns the jsonc-parser formatting options
  */
 function detectFormatting(text: string) {
@@ -42,7 +42,7 @@ function detectFormatting(text: string) {
 
 /**
  * Find where a new key goes in an object whose keys are sorted, so the file stays sorted. Appends when the keys are not sorted
- * @param key the new key
+ * @param key - the new key
  * @returns the insertion index getter for jsonc-parser
  */
 function sortedInsertionIndex(key: string) {
@@ -55,7 +55,7 @@ function sortedInsertionIndex(key: string) {
 
 /**
  * Sort the root keys of a json object alphabetically, each key keeping its own text. Comments between the keys are dropped
- * @param text the json text
+ * @param text - the json text
  * @returns the text with sorted root keys, the root is always an object here, as a key was just set
  */
 function sortRootKeys(text: string) {
@@ -70,7 +70,7 @@ function sortRootKeys(text: string) {
 
 /**
  * Get the key of a property node of a json object
- * @param property the property node, a key and a value
+ * @param property - the property node, a key and a value
  * @returns the key
  */
 function keyOf(property: Readonly<Node>) {
@@ -79,9 +79,9 @@ function keyOf(property: Readonly<Node>) {
 
 /**
  * Put back the original text of the sibling keys of a changed key. The jsonc-parser formatter reformats the whole line next to an insertion, so an inline `["a"]` before a new key would be expanded on several lines, and a formatter would then complain
- * @param before the json text before the change
- * @param after the json text after the change
- * @param path the path of the changed value
+ * @param before - the json text before the change
+ * @param after - the json text after the change
+ * @param path - the path of the changed value
  * @returns the text after the change, with the siblings of the changed key as they were
  */
 function keepSiblings(before: string, after: string, path: JSONPath) {
@@ -100,12 +100,12 @@ function keepSiblings(before: string, after: string, path: JSONPath) {
 
 /**
  * Build an edit that changes one json value, keeping the formatting, the key order and the comments of the file. An empty text becomes a new json object
- * @param update the update
- * @param update.file the file path, relative to the project folder
- * @param update.isFirst insert the key first in its object when it does not exist yet
- * @param update.isSorted sort the root keys alphabetically once the value is set
- * @param update.path the path of the value, like `['scripts', 'build']`
- * @param update.transform get the current value and return the new one, undefined removes the key
+ * @param update - the update
+ * @param update.file - the file path, relative to the project folder
+ * @param update.isFirst - insert the key first in its object when it does not exist yet
+ * @param update.isSorted - sort the root keys alphabetically once the value is set
+ * @param update.path - the path of the value, like `['scripts', 'build']`
+ * @param update.transform - get the current value and return the new one, undefined removes the key
  * @returns the edit
  */
 function updateJson({ file, isFirst = false, isSorted = false, path, transform }: Readonly<JsonUpdate>): Edit {
@@ -126,24 +126,24 @@ function updateJson({ file, isFirst = false, isSorted = false, path, transform }
 interface JsonEdits {
   /**
    * Remove a key, nothing happens when it is absent
-   * @param path the path of the key, like `['devDependencies', 'tslint']`
+   * @param path - the path of the key, like `['devDependencies', 'tslint']`
    * @returns the edit
    */
   remove: (path: JSONPath) => Edit
   /**
    * Set a value, creating the key and its parents when absent
-   * @param path the path of the value
-   * @param value the new value
-   * @param options the options
-   * @param options.isFirst insert the key first in its object when it does not exist yet
-   * @param options.isSorted sort the root keys alphabetically once the value is set
+   * @param path - the path of the value
+   * @param value - the new value
+   * @param options - the options
+   * @param options.isFirst - insert the key first in its object when it does not exist yet
+   * @param options.isSorted - sort the root keys alphabetically once the value is set
    * @returns the edit
    */
   set: (path: JSONPath, value: unknown, options?: Readonly<{ isFirst?: boolean; isSorted?: boolean }>) => Edit
   /**
    * Compute the new value from the current one, read when the edit is applied so it sees the edits of previous rules
-   * @param path the path of the value
-   * @param transform get the current value (undefined when absent) and return the new one (undefined removes the key)
+   * @param path - the path of the value
+   * @param transform - get the current value (undefined when absent) and return the new one (undefined removes the key)
    * @returns the edit
    */
   update: (path: JSONPath, transform: JsonUpdate['transform']) => Edit
@@ -151,7 +151,7 @@ interface JsonEdits {
 
 /**
  * The json edit builders of one file
- * @param file the file path, relative to the project folder
+ * @param file - the file path, relative to the project folder
  * @returns the edit builders: `remove`, `set` and `update`
  * @example
  * fixer.json('package.json').set(['$schema'], 'https://json.schemastore.org/package', { isFirst: true })
@@ -179,7 +179,7 @@ interface ConfigNode {
 
 /**
  * Find the options object in what a config file exports: the object itself, the last object given to a call like `defineConfig({})`, or the one inside a nested call like `mergeConfig(viteConfig, defineConfig({}))`
- * @param node the exported node
+ * @param node - the exported node
  * @returns the options, undefined when there is no object to edit, for example for an exported variable
  */
 function findOptions(node: Readonly<ConfigNode>): ConfigOptions | undefined {
@@ -200,7 +200,7 @@ interface ConfigProperty {
 
 /**
  * Get the keys of the properties of an object of a config file, undefined for one that has no key, like a spread
- * @param properties the properties
+ * @param properties - the properties
  * @returns the keys, in order
  */
 function keysOf(properties: readonly Readonly<ConfigProperty>[]) {
@@ -209,9 +209,9 @@ function keysOf(properties: readonly Readonly<ConfigProperty>[]) {
 
 /**
  * Set a key of an object of a config file. A new key goes at its sorted place when the keys of the object are sorted, at the end otherwise, so a lint rule that wants sorted keys keeps passing. A key that is there keeps its place
- * @param object the object, from the options given to `editConfig`
- * @param key the key
- * @param value the value
+ * @param object - the object, from the options given to `editConfig`
+ * @param key - the key
+ * @param value - the value
  * @example setOption(options.test, 'globals', true)
  */
 export function setOption(object: Record<string, unknown>, key: string, value: unknown) {
@@ -225,7 +225,7 @@ export function setOption(object: Record<string, unknown>, key: string, value: u
 
 /**
  * Tell which lines have a blank line between them in a text
- * @param lines the lines of the text
+ * @param lines - the lines of the text
  * @returns the pairs `previous line` and `next line`, trimmed, that had a blank line in between
  */
 function blankSeparated(lines: readonly string[]) {
@@ -236,8 +236,8 @@ function blankSeparated(lines: readonly string[]) {
 
 /**
  * Drop the blank lines the code generator added around the properties it rewrote, and keep the ones the file had
- * @param before the text before the change
- * @param after the generated text
+ * @param before - the text before the change
+ * @param after - the generated text
  * @returns the generated text without the blank lines that were not in the file
  */
 function dropAddedBlankLines(before: string, after: string) {
@@ -248,8 +248,8 @@ function dropAddedBlankLines(before: string, after: string) {
 
 /**
  * Change the options a JavaScript or TypeScript config file exports by default, like the object given to `defineConfig`, or to the `defineConfig` inside a `mergeConfig`. The text is left as is when the file does not export options in a way that can be read
- * @param text the text of the config file
- * @param update change the options
+ * @param text - the text of the config file
+ * @param update - change the options
  * @returns the new text
  * @example editConfig("export default defineConfig({})", options => { options.test = { pool: 'threads' } })
  */
@@ -270,8 +270,8 @@ export function editConfig(text: string, update: (options: ConfigOptions) => voi
 export const fixer = {
   /**
    * An edit of the options a config file exports by default, see `editConfig`
-   * @param file the file path, relative to the project folder
-   * @param update change the options
+   * @param file - the file path, relative to the project folder
+   * @param update - change the options
    * @returns the edit
    * @example fixer.config('vitest.config.ts', options => { options.test = { pool: 'threads' } })
    */
@@ -280,8 +280,8 @@ export const fixer = {
   json,
   /**
    * A plain text edit, for files that are not json
-   * @param file the file path, relative to the project folder
-   * @param transform get the current text (empty when the file does not exist) and return the new one
+   * @param file - the file path, relative to the project folder
+   * @param transform - get the current text (empty when the file does not exist) and return the new one
    * @returns the edit
    * @example fixer.text('.nvmrc', text => text.replace('22', '24'))
    */

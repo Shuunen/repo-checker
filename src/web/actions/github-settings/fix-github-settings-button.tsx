@@ -16,7 +16,7 @@ const noRepo = { isPrivate: false, settings: undefined } as const
 
 /**
  * The Fix the GitHub settings action: the button opens a confirmation that lists the settings that will be set, the action only runs when it is confirmed. The scan runs again after it worked
- * @param props the props
+ * @param props - the props
  * @returns the button and its dialog
  */
 export function FixGithubSettingsButton({ project }: Readonly<FixGithubSettingsButtonProps>) {

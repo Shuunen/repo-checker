@@ -3,7 +3,7 @@ import { createSiteStatus, realSiteDeps, type SiteDeps } from './site-status.ts'
 
 /**
  * Build fake dependencies
- * @param statuses the status of each url, a missing url fails
+ * @param statuses - the status of each url, a missing url fails
  * @returns the dependencies, with the clock
  */
 function fakeSites(statuses: Readonly<Record<string, number>>) {

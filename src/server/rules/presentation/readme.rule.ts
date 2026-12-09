@@ -6,8 +6,8 @@ import { forbidInReadme, hasReadme, requireInReadme } from './readme.utils.ts'
 
 /**
  * The text of a new README: a title, the description when known, and a Thanks section
- * @param title the project name
- * @param description what the project does, undefined when unknown
+ * @param title - the project name
+ * @param description - what the project does, undefined when unknown
  * @returns the text
  */
 function readmeStub(title: string, description: string | undefined) {

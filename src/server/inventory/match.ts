@@ -2,9 +2,9 @@ import type { GithubRepo, LocalClone, Project } from '../../shared/project.ts'
 
 /**
  * Turn one local clone into a project, with its GitHub repo when its origin points to one of the owner's repos. An origin that is not on GitHub counts as another owner
- * @param clone the local clone
- * @param repos the owner's repos, by slug
- * @param owner the owner login, lowercase, undefined when GitHub could not be read and no owner was given: every clone then counts as the owner's
+ * @param clone - the local clone
+ * @param repos - the owner's repos, by slug
+ * @param owner - the owner login, lowercase, undefined when GitHub could not be read and no owner was given: every clone then counts as the owner's
  * @returns the project
  */
 function cloneToProject(clone: Readonly<LocalClone>, repos: ReadonlyMap<string, GithubRepo>, owner: string | undefined): Project {
@@ -15,9 +15,9 @@ function cloneToProject(clone: Readonly<LocalClone>, repos: ReadonlyMap<string, 
 
 /**
  * Match the local clones with the owner's GitHub repos by origin. A clone whose origin points to the owner but to no repo keeps `github` undefined, it is a broken clone
- * @param clones the local clones
- * @param repos the owner's GitHub repos
- * @param owner the owner login, undefined when GitHub could not be read and no owner was given
+ * @param clones - the local clones
+ * @param repos - the owner's GitHub repos
+ * @param owner - the owner login, undefined when GitHub could not be read and no owner was given
  * @returns one project per clone, then one per repo that has no clone, sorted by name
  * @example const projects = matchProjects(await readClones(target, { shouldFetch: true }), await listRepos(ghCli, owner, login), owner)
  */

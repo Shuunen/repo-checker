@@ -11,8 +11,8 @@ const generatedPatterns = ['**/__snapshots__/**', '**/__generated__/**', '**/gen
 
 /**
  * Read the oxfmt config of the project
- * @param context the project context
- * @param context.files the project files reader
+ * @param context - the project context
+ * @param context.files - the project files reader
  * @returns the file and the ignore patterns it declares, undefined when there is no config
  */
 async function readConfig({ files: reader }: Readonly<Context>) {
@@ -26,7 +26,7 @@ async function readConfig({ files: reader }: Readonly<Context>) {
 
 /**
  * Reduce a folder pattern to its bare name, so `**\/dist`, `/dist/` and `dist/**` all give `dist`
- * @param pattern a gitignore line or an ignore pattern
+ * @param pattern - a gitignore line or an ignore pattern
  * @returns the bare name
  */
 function bareName(pattern: string) {
@@ -38,7 +38,7 @@ function bareName(pattern: string) {
 
 /**
  * Tell if the oxfmt ignore checks apply: the project uses oxfmt
- * @param context the project context
+ * @param context - the project context
  * @returns true when they do
  */
 function applies(context: Readonly<Context>) {

@@ -14,7 +14,7 @@ interface UpdateProjectDialogProps {
 
 /**
  * The chat with Claude on the update of a project, in a modal that only the Close session button closes
- * @param props the props
+ * @param props - the props
  * @returns the dialog
  */
 export function UpdateProjectDialog({ chat, slug }: Readonly<UpdateProjectDialogProps>) {

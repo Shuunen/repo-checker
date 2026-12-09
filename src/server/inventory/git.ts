@@ -13,7 +13,7 @@ const parallelClones = 8
 
 /**
  * Get the `owner/name` of a GitHub url
- * @param url an ssh or https remote url
+ * @param url - an ssh or https remote url
  * @returns `owner/name` lowercase, undefined when it is not a GitHub url
  * @example githubSlug('git@github.com:Shuunen/repo-checker.git') // 'shuunen/repo-checker'
  */
@@ -24,8 +24,8 @@ export function githubSlug(url: string) {
 
 /**
  * Run git in a folder and split its output in lines
- * @param folder the folder
- * @param args the git arguments
+ * @param folder - the folder
+ * @param args - the git arguments
  * @returns the non empty output lines, none when the command failed
  */
 async function gitLines(folder: string, args: readonly string[]) {
@@ -35,8 +35,8 @@ async function gitLines(folder: string, args: readonly string[]) {
 
 /**
  * Run git in a folder and split its output in lines, for what the safety checks rely on: a failure must never read as a clean clone
- * @param folder the folder
- * @param args the git arguments
+ * @param folder - the folder
+ * @param args - the git arguments
  * @returns the non empty output lines
  * @throws {Error} when the command failed
  */
@@ -54,7 +54,7 @@ const refFormat = '--format=%(refname)%09%(refname:short)%09%(upstream:short)%09
 
 /**
  * Split one line of `git for-each-ref` in the `refFormat`
- * @param line like `refs/heads/master\tmaster\torigin/master\t[ahead 1]\t2026-01-01T10:00:00+00:00\t0a1b2c…`
+ * @param line - like `refs/heads/master\tmaster\torigin/master\t[ahead 1]\t2026-01-01T10:00:00+00:00\t0a1b2c…`
  * @returns the fields
  */
 function splitRef(line: string) {
@@ -64,8 +64,8 @@ function splitRef(line: string) {
 
 /**
  * Parse one local branch line of `git for-each-ref` in the `refFormat`
- * @param line like `refs/heads/master\tmaster\torigin/master\t[ahead 1, behind 2]\t2026-01-01T10:00:00+00:00`
- * @param merged the full refs merged into the default branch of the remote
+ * @param line - like `refs/heads/master\tmaster\torigin/master\t[ahead 1, behind 2]\t2026-01-01T10:00:00+00:00`
+ * @param merged - the full refs merged into the default branch of the remote
  * @returns the branch state
  */
 function parseBranch(line: string, merged: ReadonlySet<string>): BranchState {
@@ -80,8 +80,8 @@ const remote = 'origin'
 
 /**
  * Parse one remote branch line of `git for-each-ref` in the `refFormat`
- * @param line like `refs/remotes/origin/feature\torigin/feature\t\t\t2026-01-01T10:00:00+00:00`
- * @param merged the full refs merged into the default branch of the remote
+ * @param line - like `refs/remotes/origin/feature\torigin/feature\t\t\t2026-01-01T10:00:00+00:00`
+ * @param merged - the full refs merged into the default branch of the remote
  * @returns the remote branch, undefined for the `HEAD` pointer of the remote
  */
 function parseRemoteBranch(line: string, merged: ReadonlySet<string>): RemoteBranch | undefined {
@@ -92,7 +92,7 @@ function parseRemoteBranch(line: string, merged: ReadonlySet<string>): RemoteBra
 
 /**
  * Read the most recent tag and how many commits came after it
- * @param folder the clone folder
+ * @param folder - the clone folder
  * @returns the tag, undefined when the clone has none
  */
 async function readLastTag(folder: string): Promise<LastTag | undefined> {
@@ -105,8 +105,8 @@ async function readLastTag(folder: string): Promise<LastTag | undefined> {
 
 /**
  * List the commits of each branch that are ahead of its upstream
- * @param folder the clone folder
- * @param branches the branch states
+ * @param folder - the clone folder
+ * @param branches - the branch states
  * @returns the unpushed commit subjects, per branch
  */
 function readUnpushed(folder: string, branches: readonly BranchState[]) {
@@ -116,8 +116,8 @@ function readUnpushed(folder: string, branches: readonly BranchState[]) {
 
 /**
  * List the commits of a detached HEAD that are on no branch, local or remote: they are lost as soon as HEAD moves
- * @param folder the clone folder
- * @param currentBranch the checked out branch, empty when the HEAD is detached
+ * @param folder - the clone folder
+ * @param currentBranch - the checked out branch, empty when the HEAD is detached
  * @returns one unpushed entry named `HEAD` when there are such commits, none otherwise
  */
 async function readDetached(folder: string, currentBranch: string) {
@@ -128,7 +128,7 @@ async function readDetached(folder: string, currentBranch: string) {
 
 /**
  * Read the local state of a usable clone: branches, changes, stash and unpushed commits
- * @param folder the clone folder
+ * @param folder - the clone folder
  * @returns the local state
  * @throws {Error} when git cannot read what the safety checks rely on
  */
@@ -153,7 +153,7 @@ async function readState(folder: string) {
 
 /**
  * Read the local state of a usable clone and its files, see `readState`
- * @param folder the clone folder
+ * @param folder - the clone folder
  * @returns the local state, or the reason it could not be read
  */
 async function tryReadState(folder: string) {
@@ -163,7 +163,7 @@ async function tryReadState(folder: string) {
 
 /**
  * Tell if a folder is the top of a git repo, a folder inside another repo is not
- * @param folder the absolute folder path
+ * @param folder - the absolute folder path
  * @returns true when it is a git repo root
  */
 async function isGitRoot(folder: string) {
@@ -176,7 +176,7 @@ type ClonePointer = Pick<LocalClone, 'folderName' | 'origin' | 'path' | 'problem
 
 /**
  * Point to one local folder: whether it is a usable clone and its origin, two git calls, its git state is not read
- * @param folder the absolute folder path
+ * @param folder - the absolute folder path
  * @returns where the folder is and which repo it is
  * @example const pointer = await pointTo('/projects/finga')
  */
@@ -191,11 +191,11 @@ async function pointTo(folder: string): Promise<ClonePointer> {
 
 /**
  * Fast forward the checked out branch to its upstream when that cannot conflict: only behind, nothing ahead, no uncommitted nor untracked file. `--ff-only` makes git refuse anything else.
- * @param folder the clone folder
- * @param state the state just read
- * @param state.branches the local branches
- * @param state.changedFiles the uncommitted files
- * @param state.currentBranch the checked out branch
+ * @param folder - the clone folder
+ * @param state - the state just read
+ * @param state.branches - the local branches
+ * @param state.changedFiles - the uncommitted files
+ * @param state.currentBranch - the checked out branch
  * @returns true when the branch moved
  */
 async function fastForward(folder: string, { branches, changedFiles, currentBranch }: Readonly<Pick<LocalClone, 'branches' | 'changedFiles' | 'currentBranch'>>) {
@@ -207,10 +207,10 @@ async function fastForward(folder: string, { branches, changedFiles, currentBran
 
 /**
  * Read one local folder: whether it is a usable clone, its origin, then its git state after an optional fetch
- * @param folder the absolute folder path
- * @param options the options
- * @param options.shouldFetch run `git fetch --prune` first, so the comparison with the remote is current
- * @param options.shouldPull after a successful fetch, fast forward the checked out branch when that cannot conflict: behind its upstream, nothing ahead, no uncommitted file
+ * @param folder - the absolute folder path
+ * @param options - the options
+ * @param options.shouldFetch - run `git fetch --prune` first, so the comparison with the remote is current
+ * @param options.shouldPull - after a successful fetch, fast forward the checked out branch when that cannot conflict: behind its upstream, nothing ahead, no uncommitted file
  * @returns what the scan knows about the folder
  */
 export async function readClone(folder: string, { shouldFetch, shouldPull = false }: Readonly<{ shouldFetch: boolean; shouldPull?: boolean }>): Promise<LocalClone> {
@@ -227,7 +227,7 @@ export async function readClone(folder: string, { shouldFetch, shouldPull = fals
 
 /**
  * The folders a target holds: the target itself when it is a git repo (single project mode), else every visible sub folder (folder mode)
- * @param target the absolute path of the target folder
+ * @param target - the absolute path of the target folder
  * @returns the folders, sorted
  */
 async function foldersOf(target: string) {
@@ -241,9 +241,9 @@ async function foldersOf(target: string) {
 
 /**
  * Read the clones of a target: the target itself when it is a git repo (single project mode), else every visible sub folder (folder mode)
- * @param target the absolute path of the target folder
- * @param options the options
- * @param options.shouldFetch run `git fetch --prune` in each clone first
+ * @param target - the absolute path of the target folder
+ * @param options - the options
+ * @param options.shouldFetch - run `git fetch --prune` in each clone first
  * @returns the clones, sorted by folder name
  */
 export async function readClones(target: string, options: Readonly<{ shouldFetch: boolean }>) {
@@ -252,7 +252,7 @@ export async function readClones(target: string, options: Readonly<{ shouldFetch
 
 /**
  * Point to the clones of a target without reading their git state, the cheap way to find one clone among many: two git calls per folder instead of a dozen
- * @param target the absolute path of the target folder
+ * @param target - the absolute path of the target folder
  * @returns where each clone is and which repo it is, sorted by folder name
  * @example const [match] = (await listClones(target)).filter(clone => clone.slug === 'shuunen/finga')
  */

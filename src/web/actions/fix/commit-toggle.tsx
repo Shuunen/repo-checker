@@ -10,7 +10,7 @@ interface CommitToggleProps {
 
 /**
  * The toggle that asks to commit and push the fixes once they pass the check of the project
- * @param props the props
+ * @param props - the props
  * @returns the toggle
  */
 export function CommitToggle({ isCommit, onChange }: Readonly<CommitToggleProps>) {

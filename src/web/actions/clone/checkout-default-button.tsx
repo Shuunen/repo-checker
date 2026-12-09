@@ -12,7 +12,7 @@ interface CheckoutDefaultButtonProps {
 
 /**
  * The Checkout action: the button opens a confirmation, the checkout only runs when it is confirmed. The scan runs again after it worked
- * @param props the props
+ * @param props - the props
  * @returns the button and its dialog
  */
 export function CheckoutDefaultButton({ project }: Readonly<CheckoutDefaultButtonProps>) {

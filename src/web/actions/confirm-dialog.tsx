@@ -26,7 +26,7 @@ interface ConfirmDialogProps {
 
 /**
  * The frame of every confirmation: a heading, what the dialog says, Cancel, and the confirm button. Nothing happens until the confirm button is pressed
- * @param props the props
+ * @param props - the props
  * @returns the dialog
  */
 export function ConfirmDialog({ children, confirmLabel, dialog, footerStart, heading, isBlocked = false, isDanger = false, isWide = false, prefix }: Readonly<ConfirmDialogProps>) {

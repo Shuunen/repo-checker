@@ -13,7 +13,7 @@ interface LinkItemProps {
 
 /**
  * One item of the Actions menu that goes somewhere instead of opening a confirmation: the project view or the repo on GitHub, the menu handles the choice by its id
- * @param props the props
+ * @param props - the props
  * @returns the item
  */
 export function LinkItem({ icon: Icon, id, label }: Readonly<LinkItemProps>) {

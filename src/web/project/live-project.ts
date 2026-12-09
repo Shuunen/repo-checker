@@ -6,8 +6,8 @@ export const pollMs = 3000
 
 /**
  * Ask the server whether a project changed since the last answer
- * @param name the project name
- * @param since the fingerprint of the last answer, empty the first time
+ * @param name - the project name
+ * @param since - the fingerprint of the last answer, empty the first time
  * @returns the answer, a refusal when the server could not be asked or did not answer with JSON
  * @example const answer = await getLive('finga', '')
  */

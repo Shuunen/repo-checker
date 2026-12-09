@@ -11,8 +11,8 @@ export type Proof = { clone: LocalClone; ok: true } | { ok: false; reason: strin
 
 /**
  * Prove the repo is still archived on GitHub and not a fork, the only case `archived-clone` offers a delete for
- * @param gh runs gh
- * @param slug `owner/name`
+ * @param gh - runs gh
+ * @param slug - `owner/name`
  * @returns the repo, or the reason to refuse
  * @throws {Error} when gh fails for a reason other than a 404
  */
@@ -26,9 +26,9 @@ async function findRepo(gh: GhRunner, slug: string): Promise<{ repo: GithubRepo 
 
 /**
  * Ask the Sync rules, the ones that offered the action, if it is still offered on the freshly fetched clone
- * @param repo the repo
- * @param clone the freshly fetched clone
- * @param action the action asked for
+ * @param repo - the repo
+ * @param clone - the freshly fetched clone
+ * @param action - the action asked for
  * @returns the reason to refuse, undefined when a rule still offers the action
  */
 async function refusalOf(repo: Readonly<GithubRepo>, clone: Readonly<LocalClone>, action: ActionKind) {
@@ -39,13 +39,13 @@ async function refusalOf(repo: Readonly<GithubRepo>, clone: Readonly<LocalClone>
 
 /**
  * Prove the action is still right, from scratch: a folder of projects, a repo still archived on GitHub, one clone, fetched again, on which a Sync rule still offers the action. Nothing the page said is trusted
- * @param options what to act on
- * @param options.gh runs gh
- * @param options.git how the clones are read
- * @param options.name the repo name
- * @param options.owner the GitHub owner
- * @param options.target the folder of projects
- * @param action the action asked for, a Sync rule must still offer it
+ * @param options - what to act on
+ * @param options.gh - runs gh
+ * @param options.git - how the clones are read
+ * @param options.name - the repo name
+ * @param options.owner - the GitHub owner
+ * @param options.target - the folder of projects
+ * @param action - the action asked for, a Sync rule must still offer it
  * @returns the clone to act on, or the reason to refuse
  * @throws {Error} when gh fails for a reason other than a 404
  * @example const proof = await proveArchived({ gh: ghCli, name: 'jozzo', owner: 'Shuunen', target }, 'delete-clone')

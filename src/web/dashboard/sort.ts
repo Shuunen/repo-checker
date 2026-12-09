@@ -19,8 +19,8 @@ export const initialSort: Sort = { column: 'health', direction: 'ascending' }
 
 /**
  * What a row is compared on for a column, undefined when the row has nothing there (a dash)
- * @param row the row
- * @param column the column
+ * @param row - the row
+ * @param column - the column
  * @returns the key
  */
 function sortKey(row: Readonly<ProjectRow>, column: SortColumn) {
@@ -37,8 +37,8 @@ function sortKey(row: Readonly<ProjectRow>, column: SortColumn) {
 
 /**
  * Compare two keys, text with locale rules
- * @param first the first key
- * @param second the second key
+ * @param first - the first key
+ * @param second - the second key
  * @returns negative when the first goes first
  */
 function compareKeys(first: number | string, second: number | string) {
@@ -47,8 +47,8 @@ function compareKeys(first: number | string, second: number | string) {
 
 /**
  * Order rows by a column: a row with nothing in the column goes last whatever the direction, ties go by name
- * @param rows the rows
- * @param sort the column and the direction
+ * @param rows - the rows
+ * @param sort - the column and the direction
  * @returns the ordered rows
  * @example sortRows(rows, { column: 'lastPush', direction: 'descending' })
  */

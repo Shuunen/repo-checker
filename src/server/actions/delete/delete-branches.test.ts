@@ -28,7 +28,7 @@ async function makeTarget() {
 
 /**
  * Preview the list of a clone
- * @param cloned the clone
+ * @param cloned - the clone
  * @returns the preview
  */
 async function previewOf(cloned: LocalClone) {
@@ -37,9 +37,9 @@ async function previewOf(cloned: LocalClone) {
 
 /**
  * Delete the branches of a clone with the fingerprint of its own preview, unless another is given
- * @param cloned the clone
- * @param runGit runs git
- * @param fingerprint the fingerprint to send
+ * @param cloned - the clone
+ * @param runGit - runs git
+ * @param fingerprint - the fingerprint to send
  * @returns the result
  */
 async function deleteOf(cloned: LocalClone, runGit: ReturnType<typeof fakeGit>, fingerprint?: string) {

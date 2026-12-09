@@ -43,7 +43,7 @@ export interface Io extends FileReader {
 
 /**
  * Read the size of an image from its bytes
- * @param bytes the content of the file
+ * @param bytes - the content of the file
  * @returns the size, undefined when the bytes are not an image
  */
 function sizeOfBytes(bytes: Uint8Array) {
@@ -53,7 +53,7 @@ function sizeOfBytes(bytes: Uint8Array) {
 
 /**
  * Convert a size in bytes to Ko, rounded like the old tool
- * @param bytes the size in bytes
+ * @param bytes - the size in bytes
  * @returns the size in Ko
  */
 function toKo(bytes: number) {
@@ -62,7 +62,7 @@ function toKo(bytes: number) {
 
 /**
  * Tell if a path goes through an ignored folder
- * @param file the path, relative to the project folder
+ * @param file - the path, relative to the project folder
  * @returns true when `search` must skip it
  */
 function isIgnored(file: string) {
@@ -71,9 +71,9 @@ function isIgnored(file: string) {
 
 /**
  * Keep the files whose text matches a pattern, outside `ignoredFolders`
- * @param files the candidate paths, relative to the project folder
- * @param read how to read a file
- * @param pattern the pattern, its `g` flag does not matter
+ * @param files - the candidate paths, relative to the project folder
+ * @param read - how to read a file
+ * @param pattern - the pattern, its `g` flag does not matter
  * @returns the matching paths, sorted
  */
 async function searchIn(files: readonly string[], read: FileReader['readText'], pattern: Readonly<RegExp>) {
@@ -84,7 +84,7 @@ async function searchIn(files: readonly string[], read: FileReader['readText'], 
 
 /**
  * Add up the sizes of every file under a folder on disk, nothing is skipped: a build output is measured as it is
- * @param folder the absolute path of the folder
+ * @param folder - the absolute path of the folder
  * @returns the size in bytes
  */
 async function folderBytes(folder: string) {
@@ -96,7 +96,7 @@ async function folderBytes(folder: string) {
 
 /**
  * Get the size of a file or of a whole folder on disk
- * @param file the absolute path of the file or folder
+ * @param file - the absolute path of the file or folder
  * @returns the size in Ko, undefined when it does not exist
  */
 async function sizeOnDisk(file: string) {
@@ -107,8 +107,8 @@ async function sizeOnDisk(file: string) {
 
 /**
  * List the files under a folder on disk, skipping `ignoredFolders`
- * @param root the absolute path of the project folder
- * @param folder the folder to list, relative to the project folder
+ * @param root - the absolute path of the project folder
+ * @param folder - the folder to list, relative to the project folder
  * @returns the file paths, relative to the project folder
  */
 async function listFiles(root: string, folder: string) {
@@ -118,8 +118,8 @@ async function listFiles(root: string, folder: string) {
 
 /**
  * List the files git knows under a folder: the tracked ones and the untracked ones that are not ignored, so a search sees what the fingerprint of the folder sees
- * @param root the absolute path of the project folder
- * @param folder the folder to list, relative to the project folder
+ * @param root - the absolute path of the project folder
+ * @param folder - the folder to list, relative to the project folder
  * @returns the file paths, relative to the project folder, undefined when the folder is not a git repo
  */
 async function listGitFiles(root: string, folder: string) {
@@ -129,7 +129,7 @@ async function listGitFiles(root: string, folder: string) {
 
 /**
  * Cache the reads of an io, so many rules can read the same file for the cost of one read. Writes update the cache
- * @param io the io to cache
+ * @param io - the io to cache
  * @returns the cached io
  */
 function withCache(io: Readonly<Io>): Io {
@@ -148,7 +148,7 @@ function withCache(io: Readonly<Io>): Io {
 
 /**
  * The files of a project with changes held in memory on top of a reader, nothing reaches the disk. Used to see what the checks say once fixes are applied
- * @param base the reader of the files as they are
+ * @param base - the reader of the files as they are
  * @returns the io, reads see the writes
  * @example const io = overlayIo(diskIo(folder))
  */
@@ -180,8 +180,8 @@ export function overlayIo(base: Readonly<FileReader>): Io {
 
 /**
  * Tell if a path is strictly inside a folder
- * @param folder the folder
- * @param full the path
+ * @param folder - the folder
+ * @param full - the path
  * @returns true when the path is in the folder, at any depth
  */
 function isInside(folder: string, full: string) {
@@ -191,7 +191,7 @@ function isInside(folder: string, full: string) {
 
 /**
  * Find the deepest folder of a path that exists, and where it really is once its symbolic links are followed
- * @param directory the folder the file goes in, it may not exist yet
+ * @param directory - the folder the file goes in, it may not exist yet
  * @returns the real path of its deepest existing folder
  */
 async function realExisting(directory: string): Promise<string> {
@@ -201,9 +201,9 @@ async function realExisting(directory: string): Promise<string> {
 
 /**
  * Write a file inside a project folder, creating the folders it needs. A path that leaves the project folder is refused, through `..` or through a symbolic link that points outside: a fix only ever changes the project it is fixing
- * @param folder the absolute path of the project folder
- * @param file the path, relative to the project folder
- * @param text the new content
+ * @param folder - the absolute path of the project folder
+ * @param file - the path, relative to the project folder
+ * @param text - the new content
  * @throws {Error} when the path is outside the project folder
  */
 async function writeInside(folder: string, file: string, text: string) {
@@ -223,7 +223,7 @@ async function writeInside(folder: string, file: string, text: string) {
 
 /**
  * The files of a project folder on disk, reads are cached
- * @param folder the absolute path of the project folder
+ * @param folder - the absolute path of the project folder
  * @returns the io
  * @example const io = diskIo('/home/me/projects/my-app')
  */
@@ -247,8 +247,8 @@ export function diskIo(folder: string) {
 
 /**
  * List the files of a fake project under a folder
- * @param files the file contents by path
- * @param folder the folder, relative to the project folder, empty for the whole project
+ * @param files - the file contents by path
+ * @param folder - the folder, relative to the project folder, empty for the whole project
  * @returns the file paths
  */
 function filesUnder(files: Readonly<Record<string, string>>, folder: string) {
@@ -257,7 +257,7 @@ function filesUnder(files: Readonly<Record<string, string>>, folder: string) {
 
 /**
  * The files of a fake project in memory, for tests
- * @param files the file contents by path, it is changed in place by writes so tests can read the result from it
+ * @param files - the file contents by path, it is changed in place by writes so tests can read the result from it
  * @returns the io
  * @example
  * const files = { 'package.json': '{}' }

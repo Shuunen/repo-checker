@@ -8,7 +8,7 @@ const deprecatedBadgeDomains = ['bettercodehub.com', 'david-dm.org', 'lgtm.com',
 
 /**
  * Tell if the project has a README and a known GitHub repo, the badges need its owner and name
- * @param context the project context
+ * @param context - the project context
  * @returns true when the badge rules apply
  */
 function hasReadmeAndRepo(context: Readonly<Context>) {
