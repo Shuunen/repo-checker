@@ -8,7 +8,7 @@
   "dependencies": {
     "@hono/node-server": "~2.1.6",
     "cac": "~7.1.0",
-    "es-toolkit": "~1.53.1",
+    "es-toolkit": "~1.54.0",
     "hono": "~5.0.0",
     "image-size": "^2.1.0",
     "jsonc-parser": "~3.3.1",
@@ -33,7 +33,7 @@
     "bun": "~1.4.2",
     "diff": "~9.0.0",
     "happy-dom": "~21.0.4",
-    "knip": "~6.53.0",
+    "knip": "~6.55.0",
     "oxfmt": "~0.82.0",
     "oxlint": "~1.97.0",
     "oxlint-tsgolint": "~7.0.2006",
@@ -61,7 +61,7 @@
   ],
   "license": "GPL-3.0",
   "name": "repo-check",
-  "packageManager": "pnpm@12.28.0",
+  "packageManager": "pnpm@12.29.0",
   "private": false,
   "repository": {
     "type": "git",
