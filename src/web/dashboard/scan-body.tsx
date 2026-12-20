@@ -1,9 +1,7 @@
-import { ArchivedFold } from './archived-fold.tsx'
-import { filterById, type FilterId, summaryTiles } from './filters.ts'
-import { HealthBar } from './health-bar.tsx'
+import { filterById, type FilterId } from './filters.ts'
 import { ListToolbar } from './list-toolbar.tsx'
-import { applyView, foldableCount, type ListView } from './list-view.ts'
-import { ProjectTable } from './project-table.tsx'
+import { applyView, type ListView } from './list-view.ts'
+import { ProjectsSection } from './projects-section.tsx'
 import { toRows } from './rows.ts'
 import { ScanFailure } from './scan-failure.tsx'
 import type { ScanState } from './scan-state.ts'
@@ -26,21 +24,19 @@ interface ScanBodyProps {
 }
 
 /**
- * The page body: the failure when the scan stopped, otherwise the health bar and the table of the selected filter
+ * The page body: the failure when the scan stopped, otherwise the search field and the table of the selected filter, titled after the filter
  * @param props - the props
  * @returns the body
  */
 export function ScanBody({ error, filterId, isScanning, onView, state, view }: Readonly<ScanBodyProps>) {
   const failure = state.failure ?? error?.message
   if (failure !== undefined) return <ScanFailure message={failure} />
-  const inFilter = state.projects.filter(filterById(filterId).matches)
-  const rows = sortRows(toRows(applyView(inFilter, filterId, view)), view.sort)
+  const inFilter = state.projects.filter(result => filterById(filterId).matches(result))
+  const rows = sortRows(toRows(applyView(inFilter, view)), view.sort)
   return (
     <>
-      <HealthBar active={view.bucket} onSelect={bucket => onView({ ...view, bucket })} projects={inFilter} tiles={summaryTiles(state.projects)} />
-      <ListToolbar onSearch={search => onView({ ...view, search })} search={view.search} shown={rows.length} total={inFilter.length} />
-      <ProjectTable isScanning={isScanning} onSort={sort => onView({ ...view, sort })} rows={rows} sort={view.sort} target={state.target} />
-      <ArchivedFold count={foldableCount(inFilter, filterId, view)} isShown={view.isArchivedShown} onToggle={() => onView({ ...view, isArchivedShown: !view.isArchivedShown })} />
+      <ListToolbar onSearch={search => onView({ ...view, search })} search={view.search} />
+      <ProjectsSection title={filterById(filterId).title} isScanning={isScanning} onSort={sort => onView({ ...view, sort })} rows={rows} sort={view.sort} target={state.target} />
     </>
   )
 }

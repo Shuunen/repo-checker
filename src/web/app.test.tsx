@@ -22,8 +22,20 @@ describe(App, () => {
     const row = await screen.findByTestId('row-jozzo')
     expect(row.textContent).toContain('1 error')
     expect(screen.getByTestId('scan-line').textContent).toBe('/projects · owner · scanned in 1.5s')
-    expect(screen.getByTestId('tile-at-risk').textContent).toBe('At risk 1')
     expect(screen.getByTestId('filter-not-cloned').textContent).toBe('Not cloned1')
+  })
+
+  it('opens on the Needs attention tab, which lists the info level too and not the projects with nothing to report', async () => {
+    expect.hasAssertions()
+    const events: ScanEvent[] = [...scanEvents.slice(0, -1), { result: aProject('fine'), type: 'project' }, { durationMs: 1500, isSingle: false, owner: 'owner', type: 'done' }]
+    renderApp(scanRequest(events), '/', { shouldKeepDefaultFilter: true })
+    await screen.findByTestId('row-jozzo')
+    expect(screen.getByTestId('row-finga')).toBeDefined()
+    expect(screen.queryByTestId('row-fine')).toBeNull()
+    expect(screen.getByTestId('filter-attention').getAttribute('aria-selected')).toBe('true')
+    fireEvent.click(screen.getByTestId('filter-all'))
+    expect(screen.getByTestId('filter-all').getAttribute('aria-selected')).toBe('true')
+    expect(screen.getByTestId('row-fine')).toBeDefined()
   })
 
   it('shows the projects of the selected filter', async () => {
@@ -35,45 +47,15 @@ describe(App, () => {
     expect(screen.getByTestId('row-finga').textContent).toContain('Actions')
   })
 
-  it('filters the table with the health bar and clears the filter on a second click', async () => {
-    expect.hasAssertions()
-    renderApp(scanRequest(scanEvents))
-    await screen.findByTestId('row-jozzo')
-    fireEvent.click(screen.getByTestId('bucket-error'))
-    expect(screen.queryByTestId('row-finga')).toBeNull()
-    expect(screen.getByTestId('row-jozzo')).toBeDefined()
-    fireEvent.click(screen.getByTestId('bucket-error'))
-    expect(screen.getByTestId('row-finga')).toBeDefined()
-  })
-
-  it('folds the archived projects in one row that shows them', async () => {
-    expect.hasAssertions()
-    const old = aProject('old', [], { github: { ...aProject('old').project.github, isArchived: true } as never })
-    renderApp(
-      scanRequest([
-        { isNitpick: false, target: '/projects', type: 'started' },
-        { result: jozzo, type: 'project' },
-        { result: old, type: 'project' },
-        { durationMs: 10, isSingle: false, owner: 'owner', type: 'done' },
-      ]),
-    )
-    await screen.findByTestId('row-jozzo')
-    expect(screen.queryByTestId('row-old')).toBeNull()
-    expect(screen.getByTestId('archived-fold').textContent).toContain('1 archived project')
-    fireEvent.click(screen.getByTestId('archived-toggle'))
-    expect(screen.getByTestId('row-old')).toBeDefined()
-    expect(screen.getByTestId('archived-toggle').textContent).toBe('Hide')
-  })
-
   it('searches the projects by name and counts the result', async () => {
     expect.hasAssertions()
     renderApp(scanRequest(scanEvents))
     await screen.findByTestId('row-jozzo')
-    expect(screen.getByTestId('result-count').textContent).toBe('2 of 2 projects')
+    expect(screen.getByTestId('projects-section').textContent).toContain('All projects (2 projects)')
     fireEvent.change(screen.getByTestId('search-input'), { target: { value: 'joz' } })
     expect(screen.queryByTestId('row-finga')).toBeNull()
     expect(screen.getByTestId('row-jozzo')).toBeDefined()
-    expect(screen.getByTestId('result-count').textContent).toBe('1 of 2 projects')
+    expect(screen.getByTestId('projects-section').textContent).toContain('All projects (1 project)')
   })
 
   it('leaves public and active blank and shows private and archived', async () => {
@@ -87,7 +69,6 @@ describe(App, () => {
         { durationMs: 10, isSingle: false, owner: 'owner', type: 'done' },
       ]),
     )
-    fireEvent.click(await screen.findByTestId('archived-toggle'))
     await screen.findByTestId('row-jozzo')
     expect(screen.getByTestId('row-jozzo').textContent).not.toMatch(/public|active/u)
     expect(screen.getByTestId('row-secret').textContent).toMatch(/private.*archived/u)

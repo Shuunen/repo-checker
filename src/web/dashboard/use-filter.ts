@@ -8,7 +8,7 @@ import type { FilterId } from './filters.ts'
  * @example const [filterId, selectFilter] = useFilter()
  */
 export function useFilter() {
-  const [filterId, setFilterId] = useState<FilterId>('overview')
+  const [filterId, setFilterId] = useState<FilterId>('attention')
   const [, navigate] = useLocation()
   const selectFilter = (id: FilterId) => {
     setFilterId(id)
