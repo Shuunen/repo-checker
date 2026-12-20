@@ -24,7 +24,7 @@ async function withPullRequests(gh: GhRunner, repos: readonly GithubRepo[], { cl
   if (counts === undefined) return [...repos]
   return mapLimit(repos, parallelRepos, async (repo): Promise<GithubRepo> => {
     const pullRequests = counts.get(repo.slug) ?? { other: 0, renovate: 0 }
-    const branch = clones.find(clone => clone.slug === repo.slug)?.currentBranch
+    const branch = clones.find(clone => clone.slug === repo.slug || clone.forkSlug === repo.slug)?.currentBranch
     if (branch === undefined || branch === '' || branch === repo.defaultBranch || pullRequests.other + pullRequests.renovate === 0) return { ...repo, pullRequests }
     return { ...repo, pullRequests: { ...pullRequests, onActiveBranch: await countBranchPullRequests(gh, repo, branch) } }
   })

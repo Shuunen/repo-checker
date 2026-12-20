@@ -184,6 +184,14 @@ describe('git inventory', () => {
     await expect(readClone(app, fetch)).resolves.toMatchObject({ fetchFailed: true, problem: undefined })
   })
 
+  it('reads the slug of the fork remote, when the clone has one', async () => {
+    expect.hasAssertions()
+    const { app } = await makeWorkspace()
+    await expect(readClone(app, fetch)).resolves.not.toHaveProperty('forkSlug')
+    await git(app, 'remote', 'add', 'fork', 'git@github.com:Shuunen/lib.git')
+    await expect(readClone(app, fetch)).resolves.toMatchObject({ forkSlug: 'shuunen/lib' })
+  })
+
   it('flags a folder that is not a git repo, and a repo without origin', async () => {
     expect.hasAssertions()
     const { workspace } = await makeWorkspace()

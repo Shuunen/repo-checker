@@ -78,6 +78,9 @@ function parseBranch(line: string, merged: ReadonlySet<string>): BranchState {
 /** The remote name of a clone, the checks only know `origin` */
 const remote = 'origin'
 
+/** The remote name of the owner's fork, for a clone whose origin is the upstream repo */
+const forkRemote = 'fork'
+
 /**
  * Parse one remote branch line of `git for-each-ref` in the `refFormat`
  * @param line - like `refs/remotes/origin/feature\torigin/feature\t\t\t2026-01-01T10:00:00+00:00`
@@ -172,7 +175,7 @@ async function isGitRoot(folder: string) {
 }
 
 /** Where a clone is and which repo it is, without its git state: what finding one clone among many needs */
-type ClonePointer = Pick<LocalClone, 'folderName' | 'origin' | 'path' | 'problem' | 'slug'>
+type ClonePointer = Pick<LocalClone, 'folderName' | 'forkSlug' | 'origin' | 'path' | 'problem' | 'slug'>
 
 /**
  * Point to one local folder: whether it is a usable clone and its origin, two git calls, its git state is not read
@@ -186,7 +189,8 @@ async function pointTo(folder: string): Promise<ClonePointer> {
   const url = await run('git', ['remote', 'get-url', remote], folder)
   if (!url.ok) return { ...base, problem: 'no-origin' }
   const origin = url.stdout.trim()
-  return { ...base, origin, problem: undefined, slug: githubSlug(origin) }
+  const fork = await run('git', ['remote', 'get-url', forkRemote], folder)
+  return { ...base, ...(fork.ok ? { forkSlug: githubSlug(fork.stdout.trim()) } : {}), origin, problem: undefined, slug: githubSlug(origin) }
 }
 
 /**

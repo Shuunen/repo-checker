@@ -1,15 +1,16 @@
 import type { GithubRepo, LocalClone, Project } from '../../shared/project.ts'
 
 /**
- * Turn one local clone into a project, with its GitHub repo when its origin points to one of the owner's repos. An origin that is not on GitHub counts as another owner
+ * Turn one local clone into a project, with its GitHub repo when its origin, or else its `fork` remote, points to one of the owner's repos. An origin that is not on GitHub counts as another owner
  * @param clone - the local clone
  * @param repos - the owner's repos, by slug
  * @param owner - the owner login, lowercase, undefined when GitHub could not be read and no owner was given: every clone then counts as the owner's
  * @returns the project
  */
 function cloneToProject(clone: Readonly<LocalClone>, repos: ReadonlyMap<string, GithubRepo>, owner: string | undefined): Project {
-  const github = clone.slug === undefined ? undefined : repos.get(clone.slug)
-  const isOtherOwner = owner !== undefined && clone.problem === undefined && (clone.slug === undefined || !clone.slug.startsWith(`${owner}/`))
+  const fork = clone.forkSlug === undefined ? undefined : repos.get(clone.forkSlug)
+  const github = (clone.slug === undefined ? undefined : repos.get(clone.slug)) ?? fork
+  const isOtherOwner = owner !== undefined && clone.problem === undefined && fork === undefined && !clone.slug?.startsWith(`${owner}/`)
   return { github, isOtherOwner, local: clone, name: github?.name ?? clone.folderName }
 }
 

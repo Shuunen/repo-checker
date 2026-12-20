@@ -64,6 +64,19 @@ describe('project matching', () => {
     expect(matchProjects([clone('gone', 'shuunen/gone')], [], 'shuunen')).toStrictEqual([{ github: undefined, isOtherOwner: false, local: clone('gone', 'shuunen/gone'), name: 'gone' }])
   })
 
+  it('matches a clone of an upstream repo with the owner fork of its fork remote, one project only', () => {
+    expect.hasAssertions()
+    const upstream = { ...clone('lib-local', 'someone/lib'), forkSlug: 'shuunen/lib' }
+    const projects = matchProjects([upstream], [repo('lib')], 'Shuunen')
+    expect(projects).toMatchObject([{ github: { name: 'lib' }, isOtherOwner: false, local: { folderName: 'lib-local' }, name: 'lib' }])
+  })
+
+  it('keeps a clone of another owner when its fork remote is not a repo of the owner', () => {
+    expect.hasAssertions()
+    const upstream = { ...clone('lib', 'someone/lib'), forkSlug: 'shuunen/missing' }
+    expect(matchProjects([upstream], [], 'Shuunen')).toMatchObject([{ github: undefined, isOtherOwner: true, name: 'lib' }])
+  })
+
   it('marks the clones of another owner', () => {
     expect.hasAssertions()
     expect(matchProjects([clone('lib', 'someone/lib')], [], 'Shuunen')).toMatchObject([{ github: undefined, isOtherOwner: true, name: 'lib' }])

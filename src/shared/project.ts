@@ -83,6 +83,8 @@ export interface LocalClone {
   problem: CloneProblem | undefined
   /** The branches of the remote as the last fetch saw them, the default branch included, undefined when they were not read */
   remoteBranches?: RemoteBranch[]
+  /** `owner/name` of the GitHub repo the `fork` remote points to, lowercase, set when the origin is another repo and the clone has a `fork` remote: it is the owner's fork of that origin */
+  forkSlug?: string | undefined
   /** `owner/name` of the GitHub repo the origin points to, lowercase, undefined when it is not a GitHub url */
   slug: string | undefined
   /** The stash entries, newest first */
