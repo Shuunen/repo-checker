@@ -96,8 +96,31 @@ testRule(scriptsRequiredTasks, {
   ],
 })
 
+const astroTsconfigs = { ...tsconfigs, 'tsconfig.site.json': '{ "contentMappers": [] }' }
+const astroTypes = `${typesCommand} && tsc -p tsconfig.site.json`
+
 testRule(scriptsCommands, {
   invalid: [
+    {
+      errors: ['wrong'],
+      files: astroTsconfigs,
+      name: 'tsgo with an Astro tsconfig gets the flags that run the mapper',
+      output: { scripts: { 'lint:types': `${astroTypes} --noEmit --runExternalCode && echo lint:types completed successfully` } },
+      pkg: { scripts: { 'lint:types': 'tsgo -p tsconfig.app.json' } },
+    },
+    {
+      errors: ['wrong'],
+      files: astroTsconfigs,
+      name: 'a flag on a tsconfig without a mapper is dropped',
+      output: { scripts: { 'lint:types': `${astroTypes} --noEmit --runExternalCode && echo lint:types completed successfully` } },
+      pkg: { scripts: { 'lint:types': `${typesCommand.replace('tsconfig.app.json', 'tsconfig.app.json --noEmit')} && tsc -p tsconfig.site.json` } },
+    },
+    {
+      errors: ['wrong'],
+      name: 'lint:issues with the nested config flag but no workspace',
+      output: { scripts: { 'lint:issues': 'oxlint --type-aware --deny-warnings --report-unused-disable-directives && echo lint:issues completed successfully || (echo Please run pnpm run lint:issues:fix to fix the lint issues && exit 1)' } },
+      pkg: { scripts: { 'lint:issues': 'oxlint --disable-nested-config --type-aware --deny-warnings --report-unused-disable-directives' } },
+    },
     {
       errors: ['wrong'],
       name: 'a formatter that does not check, the hint is kept',
@@ -131,6 +154,11 @@ testRule(scriptsCommands, {
     },
   ],
   valid: [
+    { files: astroTsconfigs, name: 'an Astro tsconfig with noEmit and runExternalCode', pkg: { scripts: { 'lint:types': `${astroTypes} --noEmit --runExternalCode` } } },
+    { files: astroTsconfigs, name: 'an Astro tsconfig with runExternalCode only', pkg: { scripts: { 'lint:types': `${astroTypes} --runExternalCode` } } },
+    { files: astroTsconfigs, name: 'an Astro tsconfig without flags', pkg: { scripts: { 'lint:types': astroTypes } } },
+    { files: { 'pnpm-workspace.yaml': 'packages:\n  - apps/*\n' }, name: 'lint:issues with the nested config flag in a pnpm workspace', pkg: { scripts: { 'lint:issues': 'oxlint --disable-nested-config --type-aware --deny-warnings --report-unused-disable-directives' } } },
+    { files: { 'pnpm-workspace.yaml': 'packages:\n  - apps/*\n' }, name: 'lint:issues without the flag in a pnpm workspace', pkg: { scripts: { 'lint:issues': 'oxlint --type-aware --deny-warnings --report-unused-disable-directives' } } },
     { files: tsconfigs, name: 'every tsconfig and the convex one', pkg: { scripts: { 'lint:types': `${typesCommand} && tsc -p convex/tsconfig.json && echo lint:types completed successfully` } } },
     { files: { 'tsconfig.json': '{}' }, name: 'a single tsconfig', pkg: { scripts: { 'lint:types': 'tsc -p tsconfig.json' } } },
     { name: 'no tsconfig, no opinion', pkg: { scripts: { 'lint:types': 'whatever' } } },
