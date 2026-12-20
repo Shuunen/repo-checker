@@ -3,7 +3,7 @@ import { Link } from 'wouter'
 import { ActionsMenu } from '../actions/actions-menu.tsx'
 import { ExceptionPill } from './exception-pill.tsx'
 import { PillView } from './pill-view.tsx'
-import type { ProjectRow } from './rows.ts'
+import { ignoredPill, type ProjectRow } from './rows.ts'
 
 /** What `ProjectRowView` shows and does */
 interface ProjectRowViewProps {
@@ -31,6 +31,7 @@ export function ProjectRowView({ row, target }: Readonly<ProjectRowViewProps>) {
       </Table.Cell>
       <Table.Cell className="text-center">
         <ExceptionPill pill={row.state} />
+        {row.isIgnored && <PillView pill={ignoredPill} />}
       </Table.Cell>
       <Table.Cell className="text-center">
         <PillView pill={row.health} />
@@ -42,7 +43,7 @@ export function ProjectRowView({ row, target }: Readonly<ProjectRowViewProps>) {
         </span>
       </Table.Cell>
       <Table.Cell className="text-center focus-visible:shadow-none! data-[focus-visible=true]:shadow-none!">
-        <ActionsMenu actions={row.actions} isMajorOutdated={row.hasMajorUpdate} project={row.project} target={target} />
+        <ActionsMenu actions={row.actions} isIgnored={row.isIgnored} isMajorOutdated={row.hasMajorUpdate} project={row.project} target={target} />
       </Table.Cell>
     </Table.Row>
   )

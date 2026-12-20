@@ -32,6 +32,8 @@ export interface ProjectRow {
   href: string
   /** The row key, the project name */
   id: string
+  /** True when the user ignores the project, the Actions menu then offers to stop ignoring it */
+  isIgnored: boolean
   /** The checked out branch, a dash when not cloned, without git or on a detached HEAD */
   branch: string
   /** The month of the last push, like `2026-10`, a dash without GitHub repo, it sorts the column and shows on hover */
@@ -55,6 +57,9 @@ export interface ProjectRow {
   /** Sort key: 0 for an error, 1 for a warning, 2 for info, 3 for nothing to report */
   rank: number
 }
+
+/** The pill of an ignored project, shown next to its state */
+export const ignoredPill: Pill = { color: 'default', hint: 'you ignore this project', label: 'ignored' }
 
 /** The pill color of each severity */
 export const severityColor: Readonly<Record<Severity, PillColor>> = { error: 'danger', info: 'accent', warning: 'warning' }
@@ -139,6 +144,7 @@ function toRow(result: Readonly<ScanProject>, now: Date): ProjectRow {
     health: healthPill(findings),
     href: projectHref(project.name),
     id: project.name,
+    isIgnored: result.isIgnored,
     isStale: age?.isStale ?? false,
     lastPush: project.github?.pushedAt.slice(0, 'yyyy-mm'.length) ?? '—',
     lastPushAge: age?.label ?? '—',

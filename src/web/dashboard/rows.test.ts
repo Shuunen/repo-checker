@@ -17,6 +17,7 @@ describe(toRows, () => {
       health: { color: 'danger', hint: expect.any(String), label: '2 errors' },
       href: '/project/jozzo',
       id: 'jozzo',
+      isIgnored: false,
       isStale: false,
       lastPush: '2026-10',
       lastPushAge: 'this month',
