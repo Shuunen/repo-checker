@@ -14,11 +14,12 @@ describe('a reload on a project page', () => {
   it('scans only that project, then every project once the list is opened', async () => {
     expect.hasAssertions()
     const fetchMock = stubApi({ rescan: Response.json({ ok: true, project: aProject('finga'), target: '/projects' }) })
-    const request = renderApp(scanRequest(events), '/project/finga', true)
+    const request = renderApp(scanRequest(events), '/project/finga', { isReload: true })
     await screen.findByTestId('back')
     await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/projects/finga/rescan'))
     expect(request).not.toHaveBeenCalled()
     fireEvent.click(screen.getByTestId('back'))
+    fireEvent.click(screen.getByTestId('filter-all'))
     await screen.findByTestId('row-other')
     expect(request).toHaveBeenCalledOnce()
   })
@@ -26,7 +27,7 @@ describe('a reload on a project page', () => {
   it('says when the scan has no such project', async () => {
     expect.hasAssertions()
     stubApi({ rescan: Response.json({ ok: true, target: '/projects' }) })
-    const request = renderApp(scanRequest(events), '/project/gone', true)
+    const request = renderApp(scanRequest(events), '/project/gone', { isReload: true })
     await waitFor(() => expect(screen.getByTestId('project-missing').textContent).toBe('No project named gone in this scan'))
     expect(request).not.toHaveBeenCalled()
   })
@@ -34,7 +35,7 @@ describe('a reload on a project page', () => {
   it('scans every project when the project cannot be scanned alone', async () => {
     expect.hasAssertions()
     stubApi({ rescan: Response.json({ ok: false, reason: 'the target is a single project' }, { status: 409 }) })
-    const request = renderApp(scanRequest(events), '/project/finga', true)
+    const request = renderApp(scanRequest(events), '/project/finga', { isReload: true })
     await waitFor(() => expect(request).toHaveBeenCalledOnce())
     await screen.findByTestId('back')
     expect(request).toHaveBeenCalledOnce()

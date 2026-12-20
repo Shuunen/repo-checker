@@ -109,7 +109,6 @@ describe('archive', () => {
     stubApi({ action: Response.json({ ok: false, reason: 'GitHub refused' }, { status: 409 }) })
     const github = { ...aProject('finga').project.github, isArchived: true } as never
     renderApp(scanRequest(eventsOf({ github })), '/')
-    fireEvent.click(await screen.findByTestId('archived-toggle'))
     fireEvent.click(await screen.findByTestId('actions-finga'))
     const item = await screen.findByTestId('menu-unarchive')
     expect(item.textContent).toBe('Unarchive on GitHub')

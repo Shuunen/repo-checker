@@ -36,6 +36,8 @@ function columnHeader(label: string, isCentered: boolean, sortDirection: Sort['d
 interface ProjectTableProps {
   /** True while the scan streams, the empty table then says it is scanning */
   isScanning: boolean
+  /** The accessible name of the table */
+  label?: string
   /** Called with the new sort */
   onSort: (sort: Sort) => void
   rows: readonly ProjectRow[]
@@ -48,12 +50,12 @@ interface ProjectTableProps {
  * @param props - the props
  * @returns the table
  */
-export function ProjectTable({ isScanning, onSort, rows, sort, target }: Readonly<ProjectTableProps>) {
+export function ProjectTable({ isScanning, label = 'Projects', onSort, rows, sort, target }: Readonly<ProjectTableProps>) {
   const handleSort = (descriptor: { column: Key; direction: Sort['direction'] }) => onSort({ column: descriptor.column as SortColumn, direction: descriptor.direction })
   return (
     <Table>
       <Table.ScrollContainer className="overflow-visible">
-        <Table.Content aria-label="Projects" onSortChange={handleSort} sortDescriptor={sort}>
+        <Table.Content aria-label={label} onSortChange={handleSort} sortDescriptor={sort}>
           <Table.Header className="sticky top-4 z-10 shadow-[0_-1rem_0_0_var(--background)]">
             {columns.map(column => (
               <Table.Column allowsSorting className={`${column.className} text-sm`} data-testid={`column-${column.id}`} id={column.id} isRowHeader={column.id === 'project'} key={column.id}>
@@ -64,7 +66,7 @@ export function ProjectTable({ isScanning, onSort, rows, sort, target }: Readonl
               Actions
             </Table.Column>
           </Table.Header>
-          <Table.Body items={rows} renderEmptyState={() => (isScanning ? 'Scanning…' : 'No project here')}>
+          <Table.Body items={rows} renderEmptyState={() => <p className="px-4 py-4">{isScanning ? 'Scanning…' : 'No project here'}</p>}>
             {row => <ProjectRowView row={row} target={target} />}
           </Table.Body>
         </Table.Content>

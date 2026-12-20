@@ -37,7 +37,6 @@ describe('project view', () => {
   it('opens from the name of a row, with its identity and findings', async () => {
     expect.hasAssertions()
     renderApp(scanRequest(listEvents))
-    fireEvent.click(await screen.findByTestId('archived-toggle'))
     fireEvent.click(await screen.findByTestId('open-jozzo'))
     await screen.findByTestId('findings')
     expect(textOf('badges')).toBe('archived')
@@ -131,7 +130,7 @@ describe('project view', () => {
     renderApp(scanRequest(listEvents), '/project/jozzo')
     fireEvent.click(await screen.findByTestId('filter-forks'))
     await screen.findByTestId('row-lib')
-    expect(screen.queryByTestId('row-jozzo')).toBeNull()
+    expect(screen.queryByTestId('findings')).toBeNull()
   })
 
   it('opens straight on the project of a single project scan, once', async () => {
@@ -140,7 +139,6 @@ describe('project view', () => {
     await screen.findByTestId('findings')
     expect(globalThis.location.pathname).toBe('/project/jozzo')
     fireEvent.click(screen.getByTestId('back'))
-    await screen.findByTestId('archived-toggle')
     expect(globalThis.location.pathname).toBe('/')
   })
 
