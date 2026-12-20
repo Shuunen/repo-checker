@@ -1,6 +1,6 @@
 import type { Project } from '../../shared/project.ts'
 import type { ProjectResult } from './check-projects.ts'
-import type { IgnoredRules } from './ignored-rules.ts'
+import { type IgnoredRules, neverIgnored } from './ignored-rules.ts'
 import { toScanProject } from './to-scan-project.ts'
 
 const project: Project = { github: undefined, isOtherOwner: false, local: undefined, name: 'finga' }
@@ -25,10 +25,16 @@ describe(toScanProject, () => {
     expect(scanned.outcomes.map(outcome => outcome.status)).toStrictEqual(['failed', 'failed'])
   })
 
+  it('tells whether the project is ignored', () => {
+    expect.hasAssertions()
+    expect(toScanProject(result).isIgnored).toBe(false)
+    expect(toScanProject(result, { ...neverIgnored, isProjectIgnored: name => name === 'finga' }).isIgnored).toBe(true)
+  })
+
   it('leaves out an ignored rule and skips its outcome', () => {
     expect.hasAssertions()
     const ignoredKeys = new Set(['finga/deploy-down'])
-    const ignored: IgnoredRules = { ignore: () => Promise.resolve(), isIgnored: (name, ruleId) => ignoredKeys.has(`${name}/${ruleId}`) }
+    const ignored: IgnoredRules = { ...neverIgnored, ignore: () => Promise.resolve(), isIgnored: (name, ruleId) => ignoredKeys.has(`${name}/${ruleId}`) }
     const scanned = toScanProject(result, ignored)
     expect(scanned.findings.map(finding => finding.ruleId)).toStrictEqual(['stale'])
     expect(scanned.outcomes).toStrictEqual([

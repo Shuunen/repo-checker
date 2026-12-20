@@ -15,6 +15,7 @@ export function toScanProject({ findings, outcomes, project }: Readonly<ProjectR
   const isShown = (ruleId: string) => !ignored.isIgnored(project.name, ruleId)
   return {
     findings: findings.filter(finding => isShown(finding.ruleId)).map(({ edits, ...finding }) => Object.assign(finding, { fixFiles: [...new Set(edits.map(edit => edit.file))] })),
+    isIgnored: ignored.isProjectIgnored(project.name),
     outcomes: outcomes.map(outcome => (isShown(outcome.ruleId) ? outcome : { ...outcome, status: 'skipped' as const })),
     project,
   }

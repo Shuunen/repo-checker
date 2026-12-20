@@ -24,6 +24,8 @@ export interface Actions {
   clone: (name: string) => Promise<ActionResult>
   /** Delete the local clone of an archived repo, after proving again that it holds nothing that is not on GitHub */
   deleteClone: (name: string) => Promise<ActionResult>
+  /** Ignore a project, or stop ignoring it, saved on disk: the dashboard lists it apart */
+  ignoreProject: (name: string, isIgnored: boolean) => Promise<ActionResult>
   /** Ignore a rule on a project for 24 hours, saved on disk, refused for a rule id that is not one */
   ignoreRule: (name: string, ruleId: string) => Promise<ActionResult>
   /** Watch a project: say that nothing changed since the fingerprint the page holds, or give the project as it is now. A change of the clone is checked again at once, GitHub is read again only when its data is old */

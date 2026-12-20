@@ -160,6 +160,7 @@ export function actionRoutes(actions: Actions) {
       if (typeof body?.description !== 'string' || typeof body.homepage !== 'string') return reply(context, refused('the description and the homepage to set are missing'))
       return reply(context, await actions.syncGithubMetadata(context.req.param('name'), { description: body.description, homepage: body.homepage }))
     })
+    .post('/api/projects/:name/ignore-project', async context => reply(context, await actions.ignoreProject(context.req.param('name'), context.req.query('ignored') !== 'false')))
     .post('/api/projects/:name/ignore-rule', async context => reply(context, await actions.ignoreRule(context.req.param('name'), context.req.query('rule') ?? '')))
     .get('/api/projects/:name/live', async context => reply(context, await actions.live(context.req.param('name'), context.req.query('since') ?? '')))
     .get('/api/projects/:name/rescan', async context => reply(context, await actions.rescan(context.req.param('name'))))

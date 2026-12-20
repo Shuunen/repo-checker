@@ -38,7 +38,7 @@ export function aProject(name: string, findings: readonly ScanFinding[] = [], pr
     topics: ['tool'],
   }
   const local = { branches: [], changedFiles: [], currentBranch: 'master', fetchFailed: false, folderName: name, localOnlyBranches: [], origin: `git@github.com:owner/${name}.git`, path: `/projects/${name}`, problem: undefined, slug: `owner/${name}`, stashes: [], unpushed: [] }
-  return { findings: [...findings], outcomes: [], project: { github, isOtherOwner: false, local, name, ...project } }
+  return { findings: [...findings], isIgnored: false, outcomes: [], project: { github, isOtherOwner: false, local, name, ...project } }
 }
 
 /**

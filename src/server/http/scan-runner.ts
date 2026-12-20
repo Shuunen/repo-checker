@@ -1,6 +1,8 @@
+import path from 'node:path'
 import type { AnyRule } from '../engine/define-project-rule.ts'
 import type { RuleSet } from '../engine/load-rules.ts'
 import type { GhRunner } from '../inventory/github.ts'
+import { createIgnoredProjects } from '../inventory/ignored-projects.ts'
 import { createIgnoredRules, ignoredRulesFile } from '../inventory/ignored-rules.ts'
 import { createProjectMemory, type ProjectMemory } from '../inventory/project-memory.ts'
 import { scan } from '../inventory/scan.ts'
@@ -28,11 +30,12 @@ export function scanRunner({ fetch, gh, memory, owner, ruleSet, rules, target }:
 }
 
 /**
- * Open what the server keeps between requests: the results of the projects in memory, and the rules the user ignored, read from the disk
+ * Open what the server keeps between requests: the results of the projects in memory, and the rules and projects the user ignored, read from the disk
  * @param ignoredFile - where the ignored rules are saved, the state folder of the user when omitted
- * @returns the memory and the ignored rules
+ * @param projectsFile - where the ignored projects are saved, next to the ignored rules when omitted
+ * @returns the memory and the ignored rules and projects
  * @example const { ignored, memory } = await openState()
  */
-export async function openState(ignoredFile = ignoredRulesFile()) {
-  return { ignored: await createIgnoredRules(ignoredFile), memory: createProjectMemory() }
+export async function openState(ignoredFile = ignoredRulesFile(), projectsFile = path.join(path.dirname(ignoredFile), 'ignored-projects.json')) {
+  return { ignored: await createIgnoredRules(ignoredFile, Date.now, await createIgnoredProjects(projectsFile)), memory: createProjectMemory() }
 }

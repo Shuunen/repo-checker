@@ -29,8 +29,12 @@ export interface WatchContext {
  * @returns the actions
  * @example const { live, rescan } = createWatchActions(options, { memory, rules })
  */
-export function createWatchActions(options: (name: string) => Promise<ActionOptions>, { ignored = neverIgnored, memory, rules }: Readonly<WatchContext>): Pick<Actions, 'ignoreRule' | 'live' | 'rescan'> {
+export function createWatchActions(options: (name: string) => Promise<ActionOptions>, { ignored = neverIgnored, memory, rules }: Readonly<WatchContext>): Pick<Actions, 'ignoreProject' | 'ignoreRule' | 'live' | 'rescan'> {
   return {
+    ignoreProject: async (name, isIgnored) => {
+      await ignored.setProjectIgnored(repoNameOf(name), isIgnored)
+      return { message: isIgnored ? `ignoring ${name}` : `${name} is not ignored any more`, ok: true }
+    },
     ignoreRule: async (name, ruleId) => {
       if (!ruleIdPattern.test(ruleId)) return refused(`${ruleId} is not a rule id`)
       await ignored.ignore(repoNameOf(name), ruleId)

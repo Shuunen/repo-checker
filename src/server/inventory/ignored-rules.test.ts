@@ -43,6 +43,8 @@ describe('never ignoring', () => {
     expect.hasAssertions()
     await expect(neverIgnored.ignore('finga', 'deploy-down')).resolves.toBeUndefined()
     expect(neverIgnored.isIgnored('finga', 'deploy-down')).toBe(false)
+    await expect(neverIgnored.setProjectIgnored('finga', true)).resolves.toBeUndefined()
+    expect(neverIgnored.isProjectIgnored('finga')).toBe(false)
   })
 })
 
