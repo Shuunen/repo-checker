@@ -2,6 +2,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import path from 'node:path'
 import { Result } from 'shuutils'
+import { type IgnoredProjects, neverIgnoredProjects } from './ignored-projects.ts'
 
 /** How long an ignored rule stays ignored, in milliseconds: 24 hours */
 const ignoreMs = 86_400_000
@@ -13,7 +14,7 @@ const indent = 2
 type Expiries = Record<string, Record<string, number>>
 
 /** The rules the user ignored for a while, one project at a time */
-export interface IgnoredRules {
+export interface IgnoredRules extends IgnoredProjects {
   /** Ignore a rule on a project for 24 hours, resolves once it is saved on disk */
   ignore: (project: string, ruleId: string) => Promise<void>
   /** Tell if a rule is ignored on a project right now */
@@ -21,7 +22,7 @@ export interface IgnoredRules {
 }
 
 /** Ignores nothing and saves nothing, the default where no ignore is wanted */
-export const neverIgnored: IgnoredRules = { ignore: () => Promise.resolve(), isIgnored: () => false }
+export const neverIgnored: IgnoredRules = { ...neverIgnoredProjects, ignore: () => Promise.resolve(), isIgnored: () => false }
 
 /**
  * Where the ignored rules are saved: in the state folder of the user, so they survive a crash and a restart
@@ -69,10 +70,11 @@ async function readExpiries(file: string) {
  * Open the ignored rules saved on disk. Every change is written at once, to a temporary file that replaces the real one, so a crash never leaves a half written file
  * @param file - the path of the file, see `ignoredRulesFile`
  * @param now - gives the current time in milliseconds, replaced in tests
- * @returns the ignored rules
+ * @param projects - the projects the user ignores, none by default
+ * @returns the ignored rules, with the ignored projects
  * @example const ignored = await createIgnoredRules(ignoredRulesFile())
  */
-export async function createIgnoredRules(file: string, now: () => number = Date.now): Promise<IgnoredRules> {
+export async function createIgnoredRules(file: string, now: () => number = Date.now, projects: IgnoredProjects = neverIgnoredProjects): Promise<IgnoredRules> {
   let expiries = stillIgnored(await readExpiries(file), now())
   let saving = Promise.resolve()
   const save = (content: string) => {
@@ -86,6 +88,7 @@ export async function createIgnoredRules(file: string, now: () => number = Date.
     return saving
   }
   return {
+    ...projects,
     ignore(project, ruleId) {
       expiries = stillIgnored({ ...expiries, [project]: { ...expiries[project], [ruleId]: now() + ignoreMs } }, now())
       return save(`${JSON.stringify(expiries, undefined, indent)}\n`)

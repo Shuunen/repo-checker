@@ -15,6 +15,7 @@ export const worksFine: Actions = {
   fixFiles: () => Promise.resolve({ message: 'fixed', ok: true }),
   fixGit: () => Promise.resolve({ message: 'fixed', ok: true }),
   fixGithubSettings: () => Promise.resolve({ message: 'fixed the settings', ok: true }),
+  ignoreProject: () => Promise.resolve({ message: 'ignoring', ok: true }),
   ignoreRule: () => Promise.resolve({ message: 'ignored', ok: true }),
   live: () => Promise.resolve({ changed: false, fingerprint: 'abc', ok: true, remote: 'fresh' }),
   previewDeleteBranches: () => Promise.resolve({ branches: ['old'], fingerprint: 'ghi', ok: true, path: '/projects/app' }),

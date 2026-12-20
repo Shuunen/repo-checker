@@ -43,6 +43,8 @@ export interface ScanFinding {
 export interface ScanProject {
   /** The findings, project rules first */
   findings: ScanFinding[]
+  /** True when the user ignores the project, the dashboard lists it apart */
+  isIgnored: boolean
   /** One outcome per rule that could run on the project */
   outcomes: RuleOutcome[]
   /** The project */
