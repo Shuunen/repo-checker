@@ -5,6 +5,7 @@
 import { escapeRegExp } from 'es-toolkit'
 import type { Context } from '../../engine/context.ts'
 import { hasDependency, type PackageJson } from '../../engine/package-json.ts'
+import { typesCommands } from './types-commands.utils.ts'
 
 /** A task split into the command it runs and the echo that ends it */
 export interface ParsedTask {
@@ -113,16 +114,16 @@ export function endTask(task: string, script: string) {
 }
 
 /**
- * List the tsconfig files `lint:types` must check: every `tsconfig.<name>.json` of the root, or `tsconfig.json` when there is no other
+ * Accept the `--disable-nested-config` flag of oxlint in a monorepo, where each package has its own .oxlintrc that the root run must not load. One file read, no scan
  * @param context - the project context
  * @param context.files - the project files reader
- * @returns the file names, sorted, empty when the project has no tsconfig
+ * @param commands - the accepted commands of the task
+ * @returns the commands, with the flag variant of each one first when the project is a pnpm workspace
+ * @example await withNestedConfigFlag(context, ['oxlint --type-aware']) // ['oxlint --disable-nested-config --type-aware', 'oxlint --type-aware']
  */
-async function tsconfigFiles({ files }: Readonly<Context>) {
-  const all = await files.search(/\S/u)
-  const variants = all.filter(file => /^tsconfig\.[\w-]+\.json$/u.test(file))
-  if (variants.length > 0) return variants
-  return all.includes('tsconfig.json') ? ['tsconfig.json'] : []
+async function withNestedConfigFlag({ files }: Readonly<Context>, commands: readonly string[]) {
+  if ((await files.readText('pnpm-workspace.yaml')) === undefined) return commands
+  return [...commands.map(command => command.replace('oxlint ', 'oxlint --disable-nested-config ')), ...commands]
 }
 
 /**
@@ -132,14 +133,12 @@ async function tsconfigFiles({ files }: Readonly<Context>) {
  * @returns the accepted commands, the first one is the one to write, empty when there is no opinion on this task
  * @example await taskCommands(context, 'up:deps') // ['pnpm update --recursive --latest']
  */
-export async function taskCommands(context: Readonly<Context>, task: string): Promise<readonly string[]> {
-  if (task === 'lint:repo' && context.flags.repoId === selfId) return []
-  if (task === 'lint:types') {
-    const names = await tsconfigFiles(context)
-    return names.length === 0 ? [] : [names.map(name => `tsc -p ${name}`).join(' && ')]
-  }
-  if (task === 'test') return [hasDependency(context.pkg, '@playwright/test') ? 'turbo run test:unit test:e2e' : 'turbo run test:unit']
-  return acceptedCommands[task] ?? []
+export function taskCommands(context: Readonly<Context>, task: string): Promise<readonly string[]> {
+  if (task === 'lint:repo' && context.flags.repoId === selfId) return Promise.resolve([])
+  if (task === 'lint:types') return typesCommands(context)
+  if (task === 'lint:issues' || task === 'lint:issues:fix') return withNestedConfigFlag(context, acceptedCommands[task] as readonly string[])
+  if (task === 'test') return Promise.resolve([hasDependency(context.pkg, '@playwright/test') ? 'turbo run test:unit test:e2e' : 'turbo run test:unit'])
+  return Promise.resolve(acceptedCommands[task] ?? [])
 }
 
 /** The tasks of a Vite project */
