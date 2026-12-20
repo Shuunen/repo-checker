@@ -28,7 +28,7 @@ export function PreviewBody<Preview extends AnyPreview>({ checking, children, cl
   const { error, isLoading, preview, previewError } = dialog
   if (isLoading) return <p data-testid={`${prefix}-checking`}>{checking}</p>
   if (previewError !== undefined) return <p data-testid={`${prefix}-refused`}>{previewError}</p>
-  if (preview === undefined || !preview.ok) return <p data-testid={`${prefix}-refused`}>{preview?.reason}</p>
+  if (!preview?.ok) return <p data-testid={`${prefix}-refused`}>{preview?.reason}</p>
   return (
     <div className={className} data-testid={`${prefix}-preview`}>
       {children(preview as Extract<Preview, { ok: true }>)}

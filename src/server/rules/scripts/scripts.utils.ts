@@ -124,7 +124,7 @@ export function forbidCommand({ id, message, names, pattern, severity, skipNamed
     check({ pkg, report }) {
       const found = scriptsMatching(pkg, pattern)
         .filter(([name]) => names === undefined || names.includes(name))
-        .filter(([name]) => skipNamed === undefined || !skipNamed.test(name))
+        .filter(([name]) => !skipNamed?.test(name))
       for (const [name] of found) report({ data: { name }, messageId: 'found' })
     },
     meta: { id, messages: { found: message }, severity },
