@@ -1,19 +1,19 @@
 # UI
 
-Status: the project list and the project view are built, and the open project is refreshed live. Every action works behind a confirmation dialog: Clone, Checkout the default branch, Archive, Unarchive, Unarchive & push, Discard, Delete clone, Delete branches, Delete fork, Fix the files, Fix git, Fix the GitHub settings, Sync infos, Update with Claude, and the trash icon of a row that deletes a whole project (its GitHub repo and its clone, whatever they hold; the dialog lists the unsaved work and ignored files lost, and the delete is refused if they changed since). Open in VS Code and Ignore for 24h need no confirmation.
+Status: the project list and the project view are built, and the open project is refreshed live. Every action works behind a confirmation dialog: Clone, Checkout the default branch, Archive, Unarchive, Unarchive & push, Discard, Delete clone, Delete branches, Delete fork, Fix the files, Fix git, Fix the GitHub settings, Sync infos, Update with Claude, and the trash icon of a row that deletes a whole project (its GitHub repo and its clone, whatever they hold; the dialog lists the unsaved work and ignored files lost, and the delete is refused if they changed since). Open in VS Code, Ignore for 24h and Ignore project need no confirmation.
 
 ## Library and theme
 
 - **HeroUI v3** (installed package) on React 19 and Tailwind 4. Custom pieces use plain Tailwind classes.
 - Look: calm and modern. Neutral palette, small text, subtle borders, understated motion.
-- Light and dark themes, following the OS setting. The "At risk" color stays clearly red in both.
+- Light and dark themes, following the OS setting.
 - HeroUI v3 requires React 19 and Tailwind 4. Its animations are CSS based (data attributes such as `data-entering` and `data-exiting`, `tw-animate-css`) and respect `prefers-reduced-motion`. `motion` can be added for custom effects.
 
 ## Mockups
 
 These sketches show the intended feel with real data. They are drawings, not HeroUI output. The "behind" and "uncommitted" statuses are the `behind-remote` and `uncommitted-files` checks, built since (they show as pills in the list).
 
-The built tiles are At risk (Sync errors), With file errors, Not cloned and Pristine forks. "Behind remote" comes with its check.
+The mockups show a summary tiles row, which the built page does not have any more.
 
 Dark: ![dark](ui/mockup-dark.png)
 
@@ -24,10 +24,11 @@ Light: ![light](ui/mockup-light.png)
 ### Project list (folder mode)
 
 - Header: target folder, owner, time of the last scan, a Rescan button.
-- Summary tiles (built): at risk (Sync errors), with file errors, not cloned, pristine forks.
+- A search field on the project name filters the table. Its title says what the selected tab lists, with the count of its rows, like "All projects (11 projects)".
 - Table, one row per project: name, status pills, branch, last push, one primary action.
 - Rows arrive live while the scan runs, and the table says "Scanning…" until the first one. After an action only the project it changed is scanned again and replaced in place.
-- Filter tabs with counts: overview, needs attention, not cloned, forks, archived.
+- Filter tabs with counts, as a segmented control whose colored background slides to the tab picked, so the list reads as a filtered view. The page opens on Needs attention, which lists the projects that have a finding, whatever its level (error, warning or info), and not the ignored ones. The tabs are: needs attention, all projects, not cloned, forks, archived, ignored. Every tab but the first lists everything it matches, the archived and ignored projects too, in one table.
+- A project the user ignores (Actions menu, "Ignore project") gets an "ignored" pill, and its menu has "Stop ignoring project". The choice is saved on the server and never expires.
 - Clicking a project name opens the project view, and the action button of a row opens its confirmation right there.
 
 ### Project view (single-project mode opens here directly)

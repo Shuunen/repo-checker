@@ -5,11 +5,18 @@
 ### Added
 
 - Clone forks from the dashboard.
+- Ignore a project from its Actions menu: it gets an "ignored" pill, is left out of Needs attention and listed in the other tabs and in a new Ignored tab, and is saved in `ignored-projects.json`.
 - `changelog-groups-versioned` check: the `###` headings of a released version end with ` in <version>`, the ones of `[Unreleased]` are bare. It fixes the headings.
 - `manifest-images-exist`, `manifest-assets-generator`, `manifest-assets-config`, `manifest-logo`, `manifest-html-icons`, `manifest-html-old-icons`, `vite-pwa-plugin` and `vite-pwa-icons` checks: PWA icons are made from `logo.svg` by `@vite-pwa/assets-generator` (`build:assets`), the manifest lists the 4 generated icons and `index.html` links the favicon, the svg logo and the apple touch icon.
 
 ### Changed
 
+- The health bar (the colored bar with the error, warning and info filters) and the summary tiles (at risk, not cloned, pristine forks) are removed from the list.
+- The "N of M projects" count is replaced by a title above the table, named after the selected tab, with the count of the rows it lists.
+- The Not cloned tab and tile count every repo that has no local clone, the archived and long untouched ones too, which the `not-cloned` check leaves out.
+- The filter tabs are a segmented control with a colored background that slides to the selected tab. They are Needs attention, which lists the projects with a finding of any level, the info one included, and is where the page opens, All projects (the old Overview), Not cloned, Forks, Archived and Ignored.
+- The empty table message ("No project here", "Scanning…") has a padding.
+- The archived projects are listed with the others, the fold row that hid them is gone.
 - Update the dependencies, pnpm to 12.28.0 and Node to 26.15.0.
 - Turn off the oxlint `vitest/padding-around-all` and `vitest/padding-around-expect-groups` rules and put a hyphen before the `@param` descriptions.
 - Override `glob` and `minimatch` under vite-plugin-pwa to fix 4 moderate advisories.
