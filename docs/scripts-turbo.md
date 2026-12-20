@@ -39,6 +39,11 @@ The command of a task is what comes before the first `&& echo`.
 | `test`            | `turbo run test:unit`, plus ` test:e2e` with Playwright (raw `vitest` is refused)                                     |
 | `check`, `lint`   | `turbo run <tasks>`, `lint` runs `lint:install lint:types lint:knip lint:format lint:issues lint:repo`                |
 
+Two setups accept more than the table says:
+
+- In a pnpm workspace (a `pnpm-workspace.yaml` exists), `lint:issues` and `lint:issues:fix` may run `oxlint --disable-nested-config ...`, so the root run does not load the `.oxlintrc` of each package. The fix writes that form there.
+- A `tsconfig.*.json` with `contentMappers` (the Astro pages) may get `--noEmit --runExternalCode` or `--runExternalCode` in `lint:types`, without it its files are not type checked. The fix writes both flags.
+
 TypeScript is `typescript ~7` (native `tsc`), without `@typescript/native-preview`: no `tsgo`.
 
 ## End of each task
